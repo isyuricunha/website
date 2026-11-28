@@ -23,7 +23,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 type User = GetUsersOutput['users'][number]
 

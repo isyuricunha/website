@@ -11,7 +11,7 @@ import {
   CardTitle,
   Input,
   Label
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 // Simple parser for Spotify extended streaming history JSON files (array of plays)
 // This runs entirely client-side; no upload.

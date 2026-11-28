@@ -12,7 +12,7 @@ import {
   Input,
   Button,
   Textarea
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { Send, MessageSquare, Loader2, CheckCircle, AlertCircle } from 'lucide-react'
 import { Turnstile } from '@marsidev/react-turnstile'
 

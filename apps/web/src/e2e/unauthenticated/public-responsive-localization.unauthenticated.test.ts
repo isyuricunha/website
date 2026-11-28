@@ -13,6 +13,31 @@ const expectNoPageOverflow = async (page: import('@playwright/test').Page) => {
 }
 
 test.describe('public responsive and localized routes', () => {
+  test('keeps the Portuguese home hero text inside the mobile column', async ({ page }) => {
+    await page.setViewportSize(mobileViewport)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/pt')
+
+    const heading = page.getByRole('heading', { level: 1 })
+    await expect(heading).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    const textFits = await heading.evaluate((node) => {
+      const section = node.closest('section')
+      if (!section) return false
+
+      const column = section.getBoundingClientRect()
+      return [...section.querySelectorAll('h1, p, .code-block')].every((element) => {
+        const range = document.createRange()
+        range.selectNodeContents(element)
+        return [...range.getClientRects()].every(
+          (rect) => rect.left >= column.left - 1 && rect.right <= column.right + 1
+        )
+      })
+    })
+
+    expect(textFits).toBe(true)
+  })
+
   test('localizes the Portuguese blog RSS link exactly once', async ({ page }) => {
     await page.setViewportSize(mobileViewport)
     await page.goto('/pt/blog')

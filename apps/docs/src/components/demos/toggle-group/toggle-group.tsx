@@ -1,4 +1,4 @@
-import { ToggleGroup, ToggleGroupItem } from '@isyuricunha/yutheme'
+import { ToggleGroup, ToggleGroupItem } from '@isyuricunha/ui'
 import { BoldIcon, ItalicIcon, UnderlineIcon } from 'lucide-react'
 
 const ToggleGroupDemo = () => {

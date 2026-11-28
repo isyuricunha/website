@@ -13,7 +13,7 @@ import {
   DialogTitle,
   Input,
   toast
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { useEffect, useState } from 'react'
 
 import { signIn, signUp } from '@/lib/auth-client'

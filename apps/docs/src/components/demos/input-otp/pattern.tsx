@@ -3,7 +3,7 @@ import {
   InputOTPGroup,
   InputOTPSlot,
   REGEXP_ONLY_DIGITS_AND_CHARS
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 const InputOTPPatternDemo = () => {
   return (

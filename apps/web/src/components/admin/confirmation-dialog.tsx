@@ -12,7 +12,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   Button
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 interface ConfirmationDialogProps {
   open: boolean

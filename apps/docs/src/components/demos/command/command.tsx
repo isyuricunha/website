@@ -10,7 +10,7 @@ import {
   CommandSeparator,
   Kbd,
   Logo
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import {
   CalculatorIcon,
   CalendarIcon,

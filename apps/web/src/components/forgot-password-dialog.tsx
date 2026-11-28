@@ -11,7 +11,7 @@ import {
   Input,
   Button,
   toast
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { Mail, ArrowLeft, CheckCircle2 } from 'lucide-react'
 
 import { api } from '@/trpc/react'

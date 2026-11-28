@@ -1,4 +1,4 @@
-import { Kbd } from '@isyuricunha/yutheme'
+import { Kbd } from '@isyuricunha/ui'
 
 const KbdDemo = () => {
   return (

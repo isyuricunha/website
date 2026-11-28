@@ -1,4 +1,4 @@
-import { Button } from '@isyuricunha/yutheme'
+import { Button } from '@isyuricunha/ui'
 
 const ButtonSecondaryDemo = () => {
   return <Button variant='secondary'>Secondary</Button>

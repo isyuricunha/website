@@ -12,7 +12,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 const ContextMenuDemo = () => {
   return (

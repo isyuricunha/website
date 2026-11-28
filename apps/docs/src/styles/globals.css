@@ -1,8 +1,5 @@
 @import 'tailwindcss';
-@import '@isyuricunha/yutheme/styles/preset.css';
-@import '@isyuricunha/yutheme/styles/shiki.css';
-@import '@isyuricunha/yutheme/styles/typography.css';
-@source '../../node_modules/@isyuricunha/yutheme/dist/**/*.{js,mjs}';
+@import '@isyuricunha/ui/styles/website.css';
 
 @theme {
   --max-width-8xl: 92rem;

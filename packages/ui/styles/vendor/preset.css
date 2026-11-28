@@ -1,0 +1,7 @@
+/*
+ * Compatibility entry point. Imports the theme core (yutheme.css) and the
+ * website add-ons (site.css). The website keeps importing this file until it
+ * migrates to the explicit entries.
+ */
+@import './yutheme.css';
+@import './site.css';

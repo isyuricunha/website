@@ -1,4 +1,4 @@
-import { Button } from '@isyuricunha/yutheme'
+import { Button } from '@isyuricunha/ui'
 import { CopyIcon } from 'lucide-react'
 
 const ButtonIconDemo = () => {

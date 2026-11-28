@@ -9,7 +9,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
   Button
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 const AlertDialogDemo = () => {
   return (

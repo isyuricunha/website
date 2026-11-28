@@ -137,10 +137,7 @@ export const generateMetadata = async (props: LayoutProps): Promise<Metadata> =>
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#1a1813' },
-    { media: '(prefers-color-scheme: dark)', color: '#1a1813' }
-  ]
+  themeColor: '#17191c'
 }
 
 const Layout = async (props: LayoutProps) => {
@@ -177,7 +174,7 @@ const Layout = async (props: LayoutProps) => {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(website_json_ld) }}
         />
       </head>
-      <body className='relative flex min-h-screen flex-col'>
+      <body className='relative isolate flex min-h-screen flex-col'>
         {react_scan_api_key && env.NODE_ENV === 'development' ? (
           <Script
             id='react-scan-auto'

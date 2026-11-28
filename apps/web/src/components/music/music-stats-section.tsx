@@ -8,7 +8,7 @@ import {
   CardHeader,
   CardTitle,
   Skeleton
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { BarChart3, Clock, Music, TrendingUp, Headphones, Calendar } from 'lucide-react'
 import { useState, useMemo } from 'react'
 

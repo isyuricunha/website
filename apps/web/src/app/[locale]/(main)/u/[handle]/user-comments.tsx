@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from '@isyuricunha/i18n/client'
-import { Button } from '@isyuricunha/yutheme'
+import { Button } from '@isyuricunha/ui'
 import { useEffect } from 'react'
 import { useInView } from 'react-intersection-observer'
 

@@ -5,7 +5,7 @@ Inspired by: https://framer.university/resources/like-button-component
 */
 import NumberFlow, { continuous } from '@number-flow/react'
 import { useTranslations } from '@isyuricunha/i18n/client'
-import { Separator, toast } from '@isyuricunha/yutheme'
+import { Separator, toast } from '@isyuricunha/ui'
 import { motion } from 'motion/react'
 import { useState } from 'react'
 import { useDebouncedCallback } from 'use-debounce'

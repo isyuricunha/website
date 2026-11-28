@@ -5,7 +5,7 @@ import {
   SliderRange,
   SliderThumb,
   SliderTrack
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 const SliderWithLabelDemo = () => {
   return (

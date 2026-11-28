@@ -6,7 +6,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { range } from '@isyuricunha/utils'
 
 const CarouselDemo = () => {

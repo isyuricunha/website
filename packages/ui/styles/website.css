@@ -1,0 +1,13 @@
+@import './vendor/yutheme.css';
+@import './vendor/site.css';
+@import './vendor/shiki.css';
+@import './vendor/typography.css';
+
+@source '../src';
+
+.site-starfield {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}

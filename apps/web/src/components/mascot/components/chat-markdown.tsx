@@ -2,7 +2,7 @@
 
 import { Fragment, memo, type ReactNode } from 'react'
 import MarkdownToJSX from 'markdown-to-jsx'
-import { CodeBlock } from '@isyuricunha/yutheme'
+import { CodeBlock } from '@isyuricunha/ui'
 
 import { is_safe_internal_path } from '../chat-link-policy'
 import { isPublicRepositoryHref, publicContactHrefs } from '@/lib/public-contact'

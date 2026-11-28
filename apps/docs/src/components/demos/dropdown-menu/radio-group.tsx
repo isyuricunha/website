@@ -9,7 +9,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { useState } from 'react'
 
 const DropdownMenuRadioGroupDemo = () => {

@@ -34,7 +34,7 @@ import {
   DialogTitle,
   DialogTrigger,
   ScrollArea
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 import {
   Megaphone,

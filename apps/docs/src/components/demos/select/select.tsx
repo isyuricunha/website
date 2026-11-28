@@ -6,7 +6,7 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 const SelectDemo = () => {
   return (

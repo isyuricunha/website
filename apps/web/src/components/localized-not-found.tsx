@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
   buttonVariants
-} from '@isyuricunha/yutheme/server'
+} from '@isyuricunha/ui/server'
 import { ArrowRight, FileText, Code, FolderGit2 } from 'lucide-react'
 import { getRecentNotFoundContent } from '@/lib/not-found-content'
 

@@ -1,4 +1,4 @@
-import { Callout } from '@isyuricunha/yutheme'
+import { Callout } from '@isyuricunha/ui'
 
 const CalloutErrorDemo = () => {
   return (

@@ -2,5 +2,9 @@ pnpm-lock.yaml
 **/migrations/**
 **/*.hbs
 
+# Keep the upstream YuTheme snapshot byte-for-byte.
+packages/ui/styles/vendor/
+packages/ui/effects/vendor/
+
 # For CI
 .pnpm-store/

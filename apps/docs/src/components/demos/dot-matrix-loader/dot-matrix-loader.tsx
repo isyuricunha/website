@@ -1,4 +1,4 @@
-import { DotMatrixLoader } from '@isyuricunha/yutheme'
+import { DotMatrixLoader } from '@isyuricunha/ui'
 
 const DotMatrixLoaderDemo = () => {
   return (

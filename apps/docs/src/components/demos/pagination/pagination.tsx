@@ -7,7 +7,7 @@ import {
   PaginationItem,
   PaginationNextTrigger,
   PaginationPrevTrigger
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 const PaginationDemo = () => {
   return (

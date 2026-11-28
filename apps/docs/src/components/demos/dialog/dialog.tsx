@@ -9,7 +9,7 @@ import {
   DialogTrigger,
   Input,
   Label
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 const DialogDemo = () => {
   return (

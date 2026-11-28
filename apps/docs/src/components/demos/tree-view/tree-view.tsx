@@ -1,6 +1,6 @@
 'use client'
 
-import { createTreeCollection, type Node, TreeView } from '@isyuricunha/yutheme'
+import { createTreeCollection, type Node, TreeView } from '@isyuricunha/ui'
 
 const collection = createTreeCollection<Node>({
   nodeToValue: (node) => node.id,

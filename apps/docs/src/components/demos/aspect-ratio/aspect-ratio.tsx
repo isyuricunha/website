@@ -1,4 +1,4 @@
-import { AspectRatio } from '@isyuricunha/yutheme'
+import { AspectRatio } from '@isyuricunha/ui'
 import Image from 'next/image'
 
 const AspectRatioDemo = () => {

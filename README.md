@@ -82,7 +82,7 @@ scripts/
   clean-cache.mjs     Turborepo cache cleaner
 ```
 
-Reusable UI primitives live in `apps/web/src/components`; the warm visual system comes from the published [`@isyuricunha/yutheme`](https://www.npmjs.com/package/@isyuricunha/yutheme) package.
+The website and docs share the [local YuTheme primitives](packages/ui/styles/README.md) in `packages/ui`. Product-specific components live in each app.
 
 ## Tech stack
 
@@ -97,7 +97,7 @@ Reusable UI primitives live in `apps/web/src/components`; the warm visual system
 | Email         | React Email, Resend                                                          |
 | i18n          | next-intl (localized routes under `apps/web/src/app/[locale]`)               |
 | Content       | content-collections + MDX                                                    |
-| Styling       | Tailwind CSS v4 + shared Cursor-inspired UI preset                           |
+| Styling       | Tailwind CSS v4 and [YuTheme Dark](packages/ui/styles/README.md)             |
 | Testing       | Vitest (unit), Playwright (e2e)                                              |
 | Hosting       | Vercel                                                                       |
 

@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@isyuricunha/yutheme'
+import { Avatar, AvatarFallback, AvatarImage } from '@isyuricunha/ui'
 
 const AvatarDemo = () => {
   return (

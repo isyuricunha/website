@@ -1,10 +1,4 @@
-import {
-  Button,
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger
-} from '@isyuricunha/yutheme'
+import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@isyuricunha/ui'
 
 const TooltipDemo = () => {
   return (

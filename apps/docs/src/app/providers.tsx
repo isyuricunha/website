@@ -1,6 +1,8 @@
 'use client'
 
-import { Toaster } from '@isyuricunha/yutheme'
+import { Toaster } from '@isyuricunha/ui'
+
+import { mountSiteStarfield } from '@isyuricunha/ui/effects/starfield'
 
 type ProvidesProps = {
   children: React.ReactNode
@@ -11,6 +13,12 @@ const Providers = (props: ProvidesProps) => {
 
   return (
     <>
+      <div
+        ref={mountSiteStarfield}
+        className='site-starfield'
+        data-testid='site-starfield'
+        aria-hidden='true'
+      />
       {children}
       <Toaster
         toastOptions={{

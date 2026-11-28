@@ -1,4 +1,4 @@
-import { Logo } from '@isyuricunha/yutheme'
+import { Logo } from '@isyuricunha/ui'
 
 const LogoDemo = () => {
   return (

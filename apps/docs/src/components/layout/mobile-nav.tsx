@@ -9,7 +9,7 @@ import {
   SheetTitle,
   SheetTrigger,
   VisuallyHidden
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { MenuIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'

@@ -1,4 +1,4 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@isyuricunha/yutheme'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@isyuricunha/ui'
 
 const AccordionDemo = () => {
   return (

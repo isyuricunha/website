@@ -12,7 +12,7 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 const MenubarDemo = () => {
   return (

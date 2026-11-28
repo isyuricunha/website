@@ -1,4 +1,4 @@
-import { Label, Switch } from '@isyuricunha/yutheme'
+import { Label, Switch } from '@isyuricunha/ui'
 
 const SwitchDemo = () => {
   return (

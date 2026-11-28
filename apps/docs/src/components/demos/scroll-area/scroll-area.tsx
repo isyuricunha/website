@@ -1,4 +1,4 @@
-import { ScrollArea } from '@isyuricunha/yutheme'
+import { ScrollArea } from '@isyuricunha/ui'
 
 const TAGS = Array.from({ length: 50 }).map((_, i, a) => `v1.2.0-beta.${a.length - i}`)
 

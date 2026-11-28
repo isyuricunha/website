@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
   ScrollArea,
   Badge
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { Bell, Check } from 'lucide-react'
 import { useState } from 'react'
 

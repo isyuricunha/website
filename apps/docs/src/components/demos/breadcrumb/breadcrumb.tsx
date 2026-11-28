@@ -10,7 +10,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 const BreadcrumbDemo = () => {
   return (

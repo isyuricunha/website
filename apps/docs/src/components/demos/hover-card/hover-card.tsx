@@ -6,7 +6,7 @@ import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { CalendarDaysIcon } from 'lucide-react'
 
 const HoverCardDemo = () => {

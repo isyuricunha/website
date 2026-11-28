@@ -1,4 +1,4 @@
-import { Button } from '@isyuricunha/yutheme'
+import { Button } from '@isyuricunha/ui'
 
 const ButtonOutlineDemo = () => {
   return <Button variant='outline'>Outline</Button>

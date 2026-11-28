@@ -1,4 +1,4 @@
-import { Link } from '@isyuricunha/yutheme'
+import { Link } from '@isyuricunha/ui'
 
 const LinkMutedDemo = () => {
   return (

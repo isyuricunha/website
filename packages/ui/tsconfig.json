@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "declaration": false,
+    "declarationMap": false
+  },
+  "exclude": ["node_modules"],
+  "extends": "../tsconfig/react-library.json",
+  "include": ["src/**/*.ts", "src/**/*.tsx", "effects/**/*.ts", "eslint.config.mjs"]
+}

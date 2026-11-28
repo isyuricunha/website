@@ -1,4 +1,4 @@
-import { BlurFade } from '@isyuricunha/yutheme'
+import { BlurFade } from '@isyuricunha/ui'
 
 const BlurFadeDemo = () => {
   return (

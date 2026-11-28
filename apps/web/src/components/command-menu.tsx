@@ -20,7 +20,7 @@ import {
   DialogTitle,
   Kbd,
   Logo
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import {
   CodeIcon,
   CommandIcon,

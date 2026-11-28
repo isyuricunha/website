@@ -7,7 +7,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { LanguagesIcon } from 'lucide-react'
 import { useTransition } from 'react'
 

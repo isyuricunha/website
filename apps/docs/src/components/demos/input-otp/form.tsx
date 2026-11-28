@@ -14,7 +14,7 @@ import {
   InputOTPGroup,
   InputOTPSlot,
   toast
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 

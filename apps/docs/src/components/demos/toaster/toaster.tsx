@@ -1,6 +1,6 @@
 'use client'
 
-import { Button, toast } from '@isyuricunha/yutheme'
+import { Button, toast } from '@isyuricunha/ui'
 
 const ToasterDemo = () => {
   return (

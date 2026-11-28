@@ -1,6 +1,6 @@
 'use client'
 
-import { Button, Tabs, TabsContent, TabsList, TabsTrigger } from '@isyuricunha/yutheme'
+import { Button, Tabs, TabsContent, TabsList, TabsTrigger } from '@isyuricunha/ui'
 import { RotateCcwIcon } from 'lucide-react'
 import { useState } from 'react'
 

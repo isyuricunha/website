@@ -1,4 +1,4 @@
-import { Separator } from '@isyuricunha/yutheme'
+import { Separator } from '@isyuricunha/ui'
 
 const SeparatorDemo = () => {
   return (

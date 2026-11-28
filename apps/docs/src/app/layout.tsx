@@ -101,10 +101,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#1a1813' },
-    { media: '(prefers-color-scheme: dark)', color: '#1a1813' }
-  ]
+  themeColor: '#17191c'
 }
 
 const Layout = (props: LayoutProps) => {
@@ -117,12 +114,10 @@ const Layout = (props: LayoutProps) => {
       data-theme='yu-dark'
       suppressHydrationWarning
     >
-      <body>
+      <body className='isolate'>
         <Providers>
           {/* eslint-disable-next-line @eslint-react/dom-no-unknown-property -- custom attribute */}
-          <div vaul-drawer-wrapper='' className='bg-bg-base'>
-            {children}
-          </div>
+          <div vaul-drawer-wrapper=''>{children}</div>
         </Providers>
       </body>
     </html>

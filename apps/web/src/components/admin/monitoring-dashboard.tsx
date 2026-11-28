@@ -18,7 +18,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 import { Activity, AlertTriangle, Zap } from 'lucide-react'
 import { useTranslations } from '@isyuricunha/i18n/client'

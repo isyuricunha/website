@@ -13,7 +13,7 @@ import {
   Input,
   Label,
   ScrollArea
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { cn } from '@isyuricunha/utils'
 import {
   CheckIcon,

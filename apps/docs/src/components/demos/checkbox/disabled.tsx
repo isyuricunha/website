@@ -1,4 +1,4 @@
-import { Checkbox, Label } from '@isyuricunha/yutheme'
+import { Checkbox, Label } from '@isyuricunha/ui'
 
 const CheckboxDisabledDemo = () => {
   return (

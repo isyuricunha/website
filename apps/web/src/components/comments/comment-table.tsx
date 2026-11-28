@@ -1,4 +1,4 @@
-import { Table } from '@isyuricunha/yutheme'
+import { Table } from '@isyuricunha/ui'
 import { cn } from '@isyuricunha/utils'
 
 type CommentTableProps = React.ComponentProps<'table'>

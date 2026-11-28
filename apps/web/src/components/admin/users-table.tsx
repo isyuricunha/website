@@ -24,7 +24,7 @@ import {
   DropdownMenuTrigger,
   Input,
   toast
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import {
   BanIcon,
   Download,

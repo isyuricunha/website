@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test.describe('theme', () => {
-  test('should render the fixed warm theme shell', async ({ page }) => {
+  test('renders the YuTheme Dark canvas and browser chrome', async ({ page }) => {
     await page.goto('/')
 
     const theme = await page.evaluate(() => {
@@ -9,22 +9,66 @@ test.describe('theme', () => {
       const body = getComputedStyle(document.body)
 
       return {
-        accent: root.getPropertyValue('--accent').trim(),
+        action: root.getPropertyValue('--action-primary').trim(),
         background: body.backgroundColor,
-        bgBase: root.getPropertyValue('--bg-base').trim(),
-        themeName: document.documentElement.dataset.theme,
-        textPrimary: root.getPropertyValue('--text-primary').trim()
+        canvas: root.getPropertyValue('--yu-bg-canvas').trim(),
+        textPrimary: root.getPropertyValue('--text-primary').trim(),
+        themeColors: Array.from(document.querySelectorAll('meta[name="theme-color"]'), (meta) =>
+          meta.getAttribute('content')
+        )
       }
     })
 
-    await expect(page.locator('html')).toHaveClass(/dark/)
+    await expect(page.locator('html')).toHaveClass(/\bdark\b/)
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'yu-dark')
     await expect(page.getByTestId('theme-toggle')).toHaveCount(0)
     expect(theme).toEqual({
-      accent: '#d6a84f',
-      background: 'rgb(26, 24, 19)',
-      bgBase: '#1a1813',
-      themeName: 'yu-dark',
-      textPrimary: '#f4f1e8'
+      action: '#46c2b3',
+      background: 'rgb(23, 25, 28)',
+      canvas: '#17191c',
+      textPrimary: '#e8e4dc',
+      themeColors: ['#17191c']
     })
+  })
+
+  test('renders one animated Starfield Depth layer behind the home', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('/pt')
+
+    const layer = page.getByTestId('site-starfield')
+    const canvas = layer.locator('canvas')
+    await expect(layer).toHaveAttribute('aria-hidden', 'true')
+    await expect(canvas).toHaveCount(1)
+    await expect(canvas).toHaveCSS('pointer-events', 'none')
+    await page.getByRole('link', { name: 'Ver Projetos', exact: true }).click({ trial: true })
+
+    const isAnimated = await canvas.evaluate(async (node) => {
+      if (!(node instanceof HTMLCanvasElement)) return false
+
+      const before = node.toDataURL()
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+      )
+      return node.toDataURL() !== before
+    })
+    expect(isAnimated).toBe(true)
+  })
+
+  test('keeps the Starfield visible and still with reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+
+    const canvas = page.getByTestId('site-starfield').locator('canvas')
+    await expect(canvas).toBeVisible()
+    const isStill = await canvas.evaluate(async (node) => {
+      if (!(node instanceof HTMLCanvasElement)) return false
+
+      const before = node.toDataURL()
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+      )
+      return node.toDataURL() === before
+    })
+    expect(isStill).toBe(true)
   })
 })

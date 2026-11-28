@@ -7,7 +7,7 @@ import {
   ProgressCircleTrack,
   ProgressLabel,
   ProgressValueText
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { useEffect, useState } from 'react'
 
 const ProgressCircularDemo = () => {

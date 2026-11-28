@@ -13,7 +13,7 @@ import {
   Label,
   buttonVariants,
   toast
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { DownloadIcon, ShieldCheckIcon, Trash2Icon } from 'lucide-react'
 import { useState } from 'react'
 

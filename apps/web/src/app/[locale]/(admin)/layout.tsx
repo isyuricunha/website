@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { redirect } from '@isyuricunha/i18n/routing'
-import { SidebarProvider } from '@isyuricunha/yutheme'
+import { SidebarProvider } from '@isyuricunha/ui'
 
 import AdminBreadcrumb from '@/components/admin/admin-breadcrumb'
 import AdminErrorBoundary from '@/components/admin/admin-error-boundary'
@@ -42,7 +42,7 @@ const Layout = async (props: LayoutProps) => {
   return (
     <SidebarProvider>
       <AdminSidebar />
-      <div className='bg-bg-base text-text-primary flex min-h-svh w-full flex-col overflow-x-hidden px-4 sm:px-6 lg:px-8'>
+      <div className='text-text-primary flex min-h-svh w-full flex-col overflow-x-hidden px-4 sm:px-6 lg:px-8'>
         <AdminHeader />
         <main className='mx-auto w-full max-w-7xl border-t-[0.5px] border-[var(--border-faint)] py-8'>
           <AdminBreadcrumb />

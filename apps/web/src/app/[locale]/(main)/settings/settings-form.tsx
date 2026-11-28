@@ -16,7 +16,7 @@ import {
   SelectValue,
   Textarea,
   toast
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { useMemo, useState } from 'react'
 
 import PrivacyControls from '@/components/account/privacy-controls'

@@ -1,7 +1,7 @@
 'use client'
 
 import { useLocale, useTranslations } from '@isyuricunha/i18n/client'
-import { BlurImage } from '@isyuricunha/yutheme'
+import { BlurImage } from '@isyuricunha/ui'
 import { motion } from 'motion/react'
 
 import Link from '../link'
@@ -12,7 +12,7 @@ const Hero = () => {
   const t_metadata = useTranslations('metadata')
 
   return (
-    <section className='relative grid min-h-[calc(100vh-10rem)] items-center gap-12 overflow-x-clip py-16 sm:py-20 lg:grid-cols-[1fr_0.7fr] lg:py-24'>
+    <section className='relative grid min-h-[calc(100vh-10rem)] grid-cols-1 items-center gap-12 overflow-x-clip py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] lg:py-24'>
       <motion.div
         className='yu-rise yu-d1 flex flex-col items-start gap-6'
         initial={false}

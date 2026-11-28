@@ -12,7 +12,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import {
   SearchIcon,
   SlidersHorizontal,

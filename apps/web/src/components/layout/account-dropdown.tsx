@@ -14,7 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   Skeleton
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { PencilIcon, SettingsIcon, UserIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 

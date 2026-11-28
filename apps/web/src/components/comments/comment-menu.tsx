@@ -16,7 +16,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
   toast
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { MoreVerticalIcon } from 'lucide-react'
 
 import { useCommentContext } from '@/contexts/comment'

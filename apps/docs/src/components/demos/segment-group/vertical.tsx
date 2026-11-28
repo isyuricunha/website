@@ -1,4 +1,4 @@
-import { SegmentGroup, SegmentGroupItem } from '@isyuricunha/yutheme'
+import { SegmentGroup, SegmentGroupItem } from '@isyuricunha/ui'
 
 const frameworks = [
   { label: 'React', value: 'react' },

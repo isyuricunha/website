@@ -1,6 +1,6 @@
 import type { Auth } from './auth'
 
-import { toast } from '@isyuricunha/yutheme'
+import { toast } from '@isyuricunha/ui'
 import {
   adminClient,
   anonymousClient,

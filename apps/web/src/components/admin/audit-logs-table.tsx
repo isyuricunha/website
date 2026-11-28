@@ -19,7 +19,7 @@ import {
   type DataTableFilterField,
   DataTableToolbar,
   Input
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { Search, X } from 'lucide-react'
 import { useMemo } from 'react'
 

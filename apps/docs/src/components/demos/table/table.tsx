@@ -7,7 +7,7 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 const invoices = [
   {

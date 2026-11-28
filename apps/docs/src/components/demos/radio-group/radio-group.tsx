@@ -1,4 +1,4 @@
-import { Label, RadioGroup, RadioGroupItem } from '@isyuricunha/yutheme'
+import { Label, RadioGroup, RadioGroupItem } from '@isyuricunha/ui'
 
 const RadioGroupDemo = () => {
   return (

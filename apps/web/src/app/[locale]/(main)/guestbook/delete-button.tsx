@@ -12,7 +12,7 @@ import {
   Button,
   buttonVariants,
   toast
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 import { useMessageContext } from '@/contexts/message'
 import { api } from '@/trpc/react'

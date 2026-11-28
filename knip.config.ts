@@ -1,6 +1,7 @@
 import type { KnipConfig } from 'knip'
 
 const config: KnipConfig = {
+  compilers: { css: true },
   ignore: [
     'apps/web/public/sw.js',
     'apps/web/scripts/vercel-ignore.js',
@@ -26,6 +27,9 @@ const config: KnipConfig = {
     'apps/web': {
       entry: ['content-collections.ts', 'src/app/**/*.{ts,tsx}', 'src/e2e/auth.setup.ts'],
       ignoreDependencies: ['@mistralai/mistralai']
+    },
+    'packages/ui': {
+      entry: ['styles/vendor/typography.css']
     },
     'packages/eslint-config': {
       // @see https://github.com/francoismassart/eslint-plugin-tailwindcss/issues/325

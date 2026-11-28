@@ -1,5 +1,5 @@
 {
-  "background_color": "#14120b",
+  "background_color": "#17191c",
   "display": "standalone",
   "icons": [
     {
@@ -15,5 +15,5 @@
   ],
   "name": "Docs",
   "short_name": "Docs",
-  "theme_color": "#14120b"
+  "theme_color": "#17191c"
 }

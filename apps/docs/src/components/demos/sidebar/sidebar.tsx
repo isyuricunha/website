@@ -11,7 +11,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { CalendarIcon, HomeIcon, InboxIcon, SearchIcon, SettingsIcon } from 'lucide-react'
 
 import TeamSwitcher from './components/team-switcher'

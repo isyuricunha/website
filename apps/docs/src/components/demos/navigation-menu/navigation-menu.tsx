@@ -9,7 +9,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
   navigationMenuTriggerVariants
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { cn } from '@isyuricunha/utils'
 import Link from 'next/link'
 

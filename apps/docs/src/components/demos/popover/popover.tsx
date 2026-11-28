@@ -1,4 +1,4 @@
-import { Button, Input, Label, Popover, PopoverContent, PopoverTrigger } from '@isyuricunha/yutheme'
+import { Button, Input, Label, Popover, PopoverContent, PopoverTrigger } from '@isyuricunha/ui'
 
 const PopoverDemo = () => {
   return (

@@ -5,7 +5,7 @@ import {
   SliderThumb,
   SliderTrack,
   SliderValueText
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 const SliderDemo = () => {
   return (

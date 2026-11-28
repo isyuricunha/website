@@ -10,7 +10,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 const SheetDemo = () => {
   return (

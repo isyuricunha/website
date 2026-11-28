@@ -33,7 +33,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 import {
   Copy,

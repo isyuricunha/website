@@ -1,4 +1,4 @@
-import { BlurImage } from '@isyuricunha/yutheme'
+import { BlurImage } from '@isyuricunha/ui'
 
 const BlurImageDemo = () => {
   return (

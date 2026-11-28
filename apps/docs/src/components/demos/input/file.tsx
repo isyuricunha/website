@@ -1,4 +1,4 @@
-import { Input, Label } from '@isyuricunha/yutheme'
+import { Input, Label } from '@isyuricunha/ui'
 
 const InputFileDemo = () => {
   return (

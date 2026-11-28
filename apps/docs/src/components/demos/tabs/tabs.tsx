@@ -12,7 +12,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 
 const TabsDemo = () => {
   return (

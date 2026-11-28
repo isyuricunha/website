@@ -1,4 +1,4 @@
-import { Toggle } from '@isyuricunha/yutheme'
+import { Toggle } from '@isyuricunha/ui'
 import { UnderlineIcon } from 'lucide-react'
 
 const ToggleDisabledDemo = () => {

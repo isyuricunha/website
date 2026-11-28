@@ -12,7 +12,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import {
   AudioWaveformIcon,
   ChevronsUpDownIcon,

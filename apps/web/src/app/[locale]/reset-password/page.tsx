@@ -10,7 +10,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { useTranslations } from '@isyuricunha/i18n/client'
 
 import { toast } from 'sonner'

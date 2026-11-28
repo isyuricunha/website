@@ -1,4 +1,4 @@
-import { Skeleton } from '@isyuricunha/yutheme'
+import { Skeleton } from '@isyuricunha/ui'
 import { cn, range } from '@isyuricunha/utils'
 
 const Placeholder = () => (

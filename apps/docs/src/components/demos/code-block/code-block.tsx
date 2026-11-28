@@ -1,4 +1,4 @@
-import { CodeBlock } from '@isyuricunha/yutheme'
+import { CodeBlock } from '@isyuricunha/ui'
 
 const CodeBlockDemo = () => {
   return (

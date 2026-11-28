@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
   Skeleton
-} from '@isyuricunha/yutheme'
+} from '@isyuricunha/ui'
 import { api } from '@/trpc/react'
 
 // Day keys for i18n lookups (Sun..Sat)

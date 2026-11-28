@@ -1,4 +1,4 @@
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@isyuricunha/yutheme'
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@isyuricunha/ui'
 
 const InputOTPDemo = () => {
   return (

@@ -1,4 +1,4 @@
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@isyuricunha/yutheme'
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@isyuricunha/ui'
 
 const ResizableHandleDemo = () => {
   return (
