@@ -217,3 +217,9 @@ browser hydration, navigation and unchanged valid routes before production.
 ### Rate limit degradation
 
 The tRPC rate-limit guard denies protected operations when Redis times out or fails (503), while exhausted windows remain 429. Development uses a distinct Upstash prefix; production retains its original prefix and thresholds. Queries do not retry 4xx responses and retry 503 once. Optional post counters preserve cached values or remain absent on failure; no synthetic zero counts are rendered. Expected 429/503 client failures are logged as warnings without request payloads.
+
+### Static public shells and latest-post data
+
+The guestbook page no longer reads request cookies or server sessions during rendering. Its composer resolves the existing Better Auth client session and displays the original authenticated form or sign-in action. Mutation authorization remains server-side. The public message query stops pagination when a short page is returned; message cards share one session subscription.
+
+The mascot fetches a locale-specific prerendered route at `/api/mascot/latest-post/[locale]`. All supported locales are built from compiled posts; the legacy query-string route remains compatible. Both use the same selector. A known rate-limit rejection no longer makes an unnecessary telemetry limiter call. No authentication cache policy or security threshold was changed.

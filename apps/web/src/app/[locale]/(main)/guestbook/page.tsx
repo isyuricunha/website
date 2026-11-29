@@ -6,15 +6,13 @@ import { i18n } from '@isyuricunha/i18n/config'
 import { getTranslations, setRequestLocale } from '@isyuricunha/i18n/server'
 
 import PageTitle from '@/components/page-title'
-import { getSession } from '@/lib/auth'
 import { SITE_URL } from '@/lib/constants'
 import { build_alternates } from '@/lib/seo'
 import { getLocalizedPath } from '@/utils/get-localized-path'
 
-import MessageBox from './message-box'
+import GuestbookComposer from './guestbook-composer'
 import Messages from './messages'
 import Pinned from './pinned'
-import SignIn from './sign-in'
 
 type PageProps = {
   params: Promise<{
@@ -22,6 +20,9 @@ type PageProps = {
   }>
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }
+
+// This public shell must not read request-specific data.
+export const dynamic = 'error'
 
 export const generateStaticParams = (): Array<{ locale: string }> => {
   return i18n.locales.map((locale) => ({ locale }))
@@ -63,8 +64,7 @@ const Page = async (props: PageProps) => {
 
   const { locale } = await props.params
   setRequestLocale(locale)
-  const session = await getSession()
-  const t = await getTranslations()
+  const t = await getTranslations({ locale })
   const title = t('guestbook.title')
   const description = t('guestbook.description')
   const url = `${SITE_URL}${getLocalizedPath({ slug: '/guestbook', locale })}`
@@ -91,7 +91,7 @@ const Page = async (props: PageProps) => {
       <PageTitle title={title} description={description} />
       <div className='mx-auto max-w-xl space-y-10'>
         <Pinned />
-        {session ? <MessageBox user={session.user} /> : <SignIn />}
+        <GuestbookComposer />
         <Messages />
       </div>
     </>

@@ -62,3 +62,26 @@ describe('/api/mascot/latest-post locale handling', () => {
     expect((await res.json()).post.slug).toBe('newest')
   })
 })
+
+describe('prerendered mascot latest post routes', () => {
+  beforeEach(() => mockedPosts.splice(0))
+
+  it('enumerates all supported locales and returns the same payload as the legacy endpoint', async () => {
+    const { GET, generateStaticParams, dynamic, dynamicParams } =
+      await import('@/app/api/mascot/latest-post/[locale]/route')
+    const { GET: legacy } = await import('@/app/api/mascot/latest-post/route')
+    const { i18n } = await import('@isyuricunha/i18n/config')
+    expect(generateStaticParams()).toEqual(i18n.locales.map((locale) => ({ locale })))
+    expect(dynamic).toBe('force-static')
+    expect(dynamicParams).toBe(false)
+    for (const locale of i18n.locales) {
+      mockedPosts.push({ ...fakePost, locale })
+      const req = new Request('https://yuricunha.com/api/mascot/latest-post/' + locale)
+      const result = await GET(req, { params: Promise.resolve({ locale }) })
+      const old = await legacy(
+        new Request('https://yuricunha.com/api/mascot/latest-post?locale=' + locale)
+      )
+      expect(await result.json()).toEqual(await old.json())
+    }
+  })
+})

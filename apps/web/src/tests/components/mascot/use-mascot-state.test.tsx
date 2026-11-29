@@ -83,7 +83,7 @@ describe('useMascotState', () => {
     await waitFor(() => expect(result.current.mounted).toBe(true))
     expect(fetch).not.toHaveBeenCalled()
     act(() => result.current.restoreMascot())
-    await waitFor(() => expect(fetch).toHaveBeenCalledWith('/api/mascot/latest-post?locale=en'))
+    await waitFor(() => expect(fetch).toHaveBeenCalledWith('/api/mascot/latest-post/en'))
   })
 
   it('retains saved preferences independently of the old static pose cache', async () => {

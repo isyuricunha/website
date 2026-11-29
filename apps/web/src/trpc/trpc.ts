@@ -142,7 +142,7 @@ const timingMiddleware = t.middleware(async ({ next, path, ctx }) => {
       // which would put the entire site in one bucket; skip the cap there
       // (non-platform/dev deployments) rather than throttle everyone at once.
       let telemetry_allowed = false
-      if (!is_bot) {
+      if (!is_bot && !is_flood_rejection) {
         if (resolved_ip === '0.0.0.0') {
           telemetry_allowed = true
         } else {

@@ -1,3 +1,5 @@
+'use client'
+
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { Skeleton } from '@isyuricunha/ui'
 

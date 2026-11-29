@@ -27,6 +27,7 @@ type UpdatedDateProps = {
 
 type MessageProps = {
   message: GetInfiniteMessagesOutput['messages'][number]
+  viewerId?: string
 }
 
 const UpdatedDate = (props: UpdatedDateProps) => {
@@ -63,6 +64,7 @@ const Messages = () => {
     )
   const t = useTranslations()
 
+  const { data: session } = useSession()
   const { ref, inView } = useInView()
 
   useEffect(() => {
@@ -88,7 +90,7 @@ const Messages = () => {
                   duration: 0.4
                 }}
               >
-                <Message message={message} />
+                <Message message={message} viewerId={session?.user.id} />
               </motion.div>
             ))
           )
@@ -120,8 +122,7 @@ const Messages = () => {
 }
 
 const Message = (props: MessageProps) => {
-  const { message } = props
-  const { data: session } = useSession()
+  const { message, viewerId } = props
 
   const { id, user, updatedAt, body } = message
   const { name, image, id: userId, username, nameColor, nameEffect } = user
@@ -133,7 +134,7 @@ const Message = (props: MessageProps) => {
     [message]
   )
 
-  const isAuthor = session?.user && userId === session.user.id
+  const isAuthor = viewerId === userId
 
   return (
     <MessageProvider value={context}>

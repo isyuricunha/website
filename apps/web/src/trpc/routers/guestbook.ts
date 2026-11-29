@@ -77,7 +77,7 @@ export const guestbookRouter = createTRPCRouter({
 
       return {
         messages: result,
-        nextCursor: result.at(-1)?.updatedAt ?? null
+        nextCursor: result.length === input.limit ? (result.at(-1)?.updatedAt ?? null) : null
       }
     }),
   create: protectedProcedure.input(messageCreateSchema).mutation(async ({ ctx, input }) => {

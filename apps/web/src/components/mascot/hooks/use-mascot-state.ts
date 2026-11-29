@@ -703,7 +703,7 @@ export function useMascotState() {
         const checkKey = `${LATEST_POST_CHECK_KEY}:${locale}`
         if (sessionStorage.getItem(checkKey) === '1') return
 
-        const res = await fetch(`/api/mascot/latest-post?locale=${locale}`)
+        const res = await fetch(`/api/mascot/latest-post/${encodeURIComponent(locale)}`)
         if (!res.ok) return
 
         sessionStorage.setItem(checkKey, '1')
