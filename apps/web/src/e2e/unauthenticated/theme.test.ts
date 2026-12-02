@@ -84,9 +84,8 @@ test.describe('theme', () => {
       await expect(starfield.locator('canvas')).toBeVisible()
 
       const post = page.locator(`main a[href^="${blogPath}/"]:visible`).first()
-      await expect(post).toBeVisible()
+      await expect(post).toHaveAttribute('href', /\/blog\/[^/]+$/)
       const articlePath = await post.getAttribute('href')
-      expect(articlePath).toBeTruthy()
 
       await post.click()
       await expect(page).toHaveURL((url) => url.pathname === articlePath, { timeout: 30_000 })
