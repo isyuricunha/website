@@ -1,13 +1,29 @@
 'use client'
 
 import { Toaster, TooltipProvider } from '@isyuricunha/ui'
+import { mountSiteStarfield } from '@isyuricunha/ui/effects/starfield'
+import { useSelectedLayoutSegments } from 'next/navigation'
 
 import { TRPCReactProvider } from '@/trpc/react'
 
-import { mountSiteStarfield } from '@isyuricunha/ui/effects/starfield'
-
 type ProvidesProps = {
   children: React.ReactNode
+}
+
+const SiteStarfield = () => {
+  const [section, slug] = useSelectedLayoutSegments().filter((segment) => !segment.startsWith('('))
+
+  // Keep article pages still without starting the background animation.
+  if (section === 'blog' && slug) return null
+
+  return (
+    <div
+      ref={mountSiteStarfield}
+      className='site-starfield'
+      data-testid='site-starfield'
+      aria-hidden='true'
+    />
+  )
 }
 
 const Providers = (props: ProvidesProps) => {
@@ -16,12 +32,7 @@ const Providers = (props: ProvidesProps) => {
   return (
     <TRPCReactProvider>
       <TooltipProvider>
-        <div
-          ref={mountSiteStarfield}
-          className='site-starfield'
-          data-testid='site-starfield'
-          aria-hidden='true'
-        />
+        <SiteStarfield />
         {children}
         <Toaster
           toastOptions={{

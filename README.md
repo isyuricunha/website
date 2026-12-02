@@ -178,7 +178,7 @@ NEXT_PUBLIC_WEBSITE_URL="https://yuricunha.com"
 
 ## Public site design
 
-Órbita is scoped to the public website layout. The public palette extends the existing YuTheme roles without modifying the vendored theme or the admin palette. Shared page titles, navigation, and the archive use that palette; long-form content retains its reading layout.
+Órbita is scoped to the public website layout. The public palette extends the existing YuTheme roles without modifying the vendored theme or the admin palette. Shared page titles, navigation, and the archive use that palette. Blog articles keep the same palette and reading layout without mounting the animated site background.
 
 The home gallery reads localized project metadata. Scene links support browser history, while the drawing is decorative and runs only while visible. The gallery respects reduced motion and has an explicit pause control. No APIs, database migrations, or route changes are required to enable the design.
 
