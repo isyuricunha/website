@@ -134,6 +134,19 @@ const projects = defineCollection({
   name: 'Project',
   directory: 'src/content/projects',
   include: '**/*.mdx',
+  // Preserve the source translations, but do not publish projects without a public destination.
+  exclude: [
+    '**/aster.mdx',
+    '**/beta-website.mdx',
+    '**/dbeaver-proxy-to-mistral.mdx',
+    '**/ella.mdx',
+    '**/list-all-followers-and-following.mdx',
+    '**/whatsapp-ai-bot.mdx',
+    '**/yuagentroom.mdx',
+    '**/yuarc-garmin-watchface.mdx',
+    '**/yuflow.mdx',
+    '**/yumate.mdx'
+  ],
   schema: contentSchema.merge(projectFieldsSchema),
   transform: async (document, context) => {
     const baseTransform = await transform(document, context)

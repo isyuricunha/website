@@ -19,15 +19,18 @@ test.describe('homepage', () => {
     const heading = page.getByRole('heading', { level: 1 })
     await expect(heading).toHaveText('Yuri Cunha')
     await page.getByRole('link', { name: 'Ver Projetos', exact: true }).click()
-    await expect(heading).toHaveText('Aster')
-    await expect(page.getByRole('link', { name: 'Conhecer Aster' })).toHaveAttribute(
+    await expect(heading).toHaveText('YuPomo')
+    await expect(page.getByRole('link', { name: 'Conhecer YuPomo' })).toHaveAttribute(
       'href',
-      '/pt/projects/aster'
+      '/pt/projects/yupomo'
     )
-    await page.getByRole('button', { name: /Aster/ }).press('ArrowRight')
+    await page.getByRole('button', { name: /YuPomo/ }).press('ArrowRight')
     await expect(heading).toHaveText('Gitflect')
     await expect(page.getByRole('button', { name: 'Retomar animação' })).toBeEnabled()
     await page.goBack()
-    await expect(heading).toHaveText('Aster')
+    await expect(heading).toHaveText('YuPomo')
+    await page.getByRole('link', { name: 'Conhecer YuPomo' }).click()
+    await expect(page).toHaveURL(/\/pt\/projects\/yupomo$/)
+    await expect(page.getByRole('heading', { name: 'YuPomo', exact: true })).toBeVisible()
   })
 })

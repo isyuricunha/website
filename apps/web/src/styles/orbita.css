@@ -120,7 +120,7 @@ html[data-theme='yu-dark']:has(.orbita-site) {
   --orbit-rgb: 122, 137, 255;
   padding-block: 0.25rem 2rem;
 }
-.orbita-aster {
+.orbita-yupomo {
   --tone: #9ff8d7;
   --orbit-rgb: 68, 218, 176;
 }

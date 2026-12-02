@@ -38,9 +38,9 @@ const Page = async (props: PageProps) => {
   setRequestLocale(locale)
 
   const t = await getTranslations({ locale })
-  const featured = (slug: 'aster' | 'gitflect'): OrbitaScene => {
+  const featured = (slug: 'yupomo' | 'gitflect'): OrbitaScene => {
     const project = allProjects.find((item) => item.slug === slug && item.locale === locale)
-    const name = project?.name ?? (slug === 'aster' ? 'Aster' : 'Gitflect')
+    const name = project?.name ?? (slug === 'yupomo' ? 'YuPomo' : 'Gitflect')
     return {
       key: slug,
       title: name,
@@ -65,7 +65,7 @@ const Page = async (props: PageProps) => {
         <AnnouncementBanner />
       </div>
       <Orbita
-        scenes={[intro, featured('aster'), featured('gitflect')]}
+        scenes={[intro, featured('yupomo'), featured('gitflect')]}
         galleryLabel={t('orbita.gallery')}
         pauseLabel={t('orbita.pause')}
         resumeLabel={t('orbita.resume')}

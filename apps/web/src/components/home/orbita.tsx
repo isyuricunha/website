@@ -22,7 +22,7 @@ type OrbitaProps = {
   galleryLabel: string
 }
 
-const tones = ['orbita-intro', 'orbita-aster', 'orbita-gitflect']
+const tones = ['orbita-intro', 'orbita-yupomo', 'orbita-gitflect']
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
 const sceneEvent = 'orbita-scene-change'
 const subscribeMotion = (listener: () => void) => {
