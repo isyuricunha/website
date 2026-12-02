@@ -24,8 +24,8 @@ const Header = () => {
   const is_admin = !isPending && session?.user.role === 'admin'
 
   return (
-    <header className='bg-bg-base fixed inset-x-0 top-0 z-40 border-b border-[var(--border-faint)]'>
-      <div className='mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-8'>
+    <header className='orbita-header fixed inset-x-0 top-0 z-40'>
+      <div className='orbita-shell flex items-center justify-between'>
         <a
           href='#skip-nav'
           className='bg-bg-elevated focus-visible:ring-ring fixed top-4 left-4 -translate-y-20 rounded-sm border border-[var(--border-default)] p-2 text-sm font-medium transition-transform focus-visible:translate-y-0 focus-visible:ring-2 focus-visible:ring-offset-2'
@@ -34,10 +34,11 @@ const Header = () => {
         </a>
         <Link
           href='/'
-          className='focus-visible:ring-ring flex items-center justify-center gap-1 rounded-lg p-1 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none'
+          className='focus-visible:ring-ring flex items-center justify-center gap-2 rounded-lg p-1 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none'
           aria-label={t('layout.home')}
         >
           <Logo width={24} height={24} className='sm:h-7 sm:w-7' aria-hidden='true' />
+          <span className='hidden text-sm font-semibold 2xl:inline'>Yuri Cunha</span>
         </Link>
         <div className='flex min-w-0 flex-1 items-center justify-end gap-1 sm:gap-2'>
           <div className='hidden w-64 shrink-0 md:block'>

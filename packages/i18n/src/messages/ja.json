@@ -1732,6 +1732,14 @@
     "submit": "送信",
     "title": "ゲストブック"
   },
+  "orbita": {
+    "gallery": "注目のプロジェクト",
+    "pause": "アニメーションを停止",
+    "resume": "アニメーションを再開",
+    "aster": "セルフホスト型 AI",
+    "gitflect": "インフラ",
+    "project": "{name} を見る"
+  },
   "homepage": {
     "about-me": {
       "coding-hours": "コーディング時間",

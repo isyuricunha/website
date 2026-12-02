@@ -204,9 +204,7 @@ const UsesPageClient = ({ title, description, mdxContent }: UsesPageClientProps)
       {/* Header with last updated */}
       <div className='mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center'>
         <div>
-          <h1 className='mb-2 text-[clamp(32px,4vw,52px)] leading-[1.08] font-normal tracking-tighter'>
-            {title}
-          </h1>
+          <h1 className='orbita-uses-title mb-3 text-balance'>{title}</h1>
           <p className='text-muted-foreground text-sm sm:text-base'>{description}</p>
         </div>
         <Badge variant='outline' className='self-start sm:self-auto'>

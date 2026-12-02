@@ -53,12 +53,14 @@ test.describe('public responsive and localized routes', () => {
     await expectNoPageOverflow(page)
   })
 
-  test('keeps the music top artists grid within the mobile viewport', async ({ page }) => {
-    await page.setViewportSize(mobileViewport)
-    await page.goto('/music')
+  test('keeps the music grids within the mobile viewport', async ({ page }) => {
+    for (const width of [320, 375, 390]) {
+      await page.setViewportSize({ width, height: mobileViewport.height })
+      await page.goto('/pt/music')
 
-    await expect(page.locator('main')).toBeVisible()
-    await expectNoPageOverflow(page)
+      await expect(page.getByRole('heading', { name: 'Música', level: 1 })).toBeVisible()
+      await expectNoPageOverflow(page)
+    }
   })
 
   test('renders the Portuguese 404 in Portuguese without mobile overflow', async ({ page }) => {

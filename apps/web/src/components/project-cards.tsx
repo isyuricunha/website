@@ -163,7 +163,7 @@ const ProjectCards = (props: ProjectCardsProps) => {
             <Star className='text-accent-earth-text h-5 w-5' />
             <h2 className='text-lg font-medium sm:text-xl'>{t('projects.featured')}</h2>
           </div>
-          <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-3'>
+          <div className='grid gap-5 md:grid-cols-2 xl:grid-cols-3'>
             {featuredProjects.map((project, index) => (
               <motion.div
                 key={project.slug}
@@ -191,6 +191,7 @@ const ProjectCards = (props: ProjectCardsProps) => {
             <div className='relative flex-1'>
               <Input
                 type='text'
+                aria-label={t('projects.search.placeholder')}
                 placeholder={t('projects.search.placeholder')}
                 value={filters.search}
                 onChange={(e) => setFilters((prev) => ({ ...prev, search: e.target.value }))}
@@ -331,7 +332,7 @@ const ProjectCards = (props: ProjectCardsProps) => {
             )}
           </div>
         ) : (
-          <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-3'>
+          <div className='grid gap-5 md:grid-cols-2 xl:grid-cols-3'>
             {regularProjects.map((project, index) => (
               <motion.div
                 key={project.slug}
@@ -367,7 +368,7 @@ const ProjectCard = (props: ProjectCardProps) => {
   const t = useTranslations()
 
   return (
-    <EnhancedCard className='group relative overflow-hidden' accentLine>
+    <EnhancedCard className='orbita-project group relative overflow-hidden' accentLine>
       {/* Make the whole card clickable to the in-site project page */}
       <Link
         href={`/projects/${slug}`}

@@ -1732,6 +1732,14 @@
     "submit": "Envoyer",
     "title": "Livre d'or"
   },
+  "orbita": {
+    "gallery": "Projets à la une",
+    "pause": "Mettre en pause",
+    "resume": "Reprendre l’animation",
+    "aster": "IA auto-hébergée",
+    "gitflect": "Infrastructure",
+    "project": "Découvrir {name}"
+  },
   "homepage": {
     "about-me": {
       "coding-hours": "Heures de codage",

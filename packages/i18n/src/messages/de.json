@@ -1732,6 +1732,14 @@
     "submit": "Absenden",
     "title": "Gästebuch"
   },
+  "orbita": {
+    "gallery": "Ausgewählte Projekte",
+    "pause": "Animation pausieren",
+    "resume": "Animation fortsetzen",
+    "aster": "Selbst gehostete KI",
+    "gitflect": "Infrastruktur",
+    "project": "{name} ansehen"
+  },
   "homepage": {
     "about-me": {
       "coding-hours": "Programmierstunden",

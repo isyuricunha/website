@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test.describe('theme', () => {
-  test('renders the YuTheme Dark canvas and browser chrome', async ({ page }) => {
+  test('renders the public Órbita palette and browser chrome', async ({ page }) => {
     await page.goto('/')
 
     const theme = await page.evaluate(() => {
@@ -23,11 +23,11 @@ test.describe('theme', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'yu-dark')
     await expect(page.getByTestId('theme-toggle')).toHaveCount(0)
     expect(theme).toEqual({
-      action: '#46c2b3',
-      background: 'rgb(23, 25, 28)',
-      canvas: '#17191c',
-      textPrimary: '#e8e4dc',
-      themeColors: ['#17191c']
+      action: '#b8c1ff',
+      background: 'rgb(8, 9, 12)',
+      canvas: '#08090c',
+      textPrimary: '#f4f5f9',
+      themeColors: ['#08090c']
     })
   })
 

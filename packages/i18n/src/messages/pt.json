@@ -1732,6 +1732,14 @@
     "submit": "Enviar",
     "title": "Livro de Visitas"
   },
+  "orbita": {
+    "gallery": "Trabalhos em destaque",
+    "pause": "Pausar animação",
+    "resume": "Retomar animação",
+    "aster": "IA auto-hospedada",
+    "gitflect": "Infraestrutura",
+    "project": "Conhecer {name}"
+  },
   "homepage": {
     "about-me": {
       "coding-hours": "Horas de programação",

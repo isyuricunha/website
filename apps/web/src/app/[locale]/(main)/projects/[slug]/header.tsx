@@ -29,7 +29,7 @@ const Header = (props: HeaderProps) => {
   const repo = github.split('/').pop()
 
   return (
-    <div className='space-y-8 border-b border-[var(--border-faint)] pt-10 pb-12'>
+    <div className='orbita-detail space-y-8 border-b border-[var(--border-faint)] pt-10 pb-12'>
       <motion.div
         className='flex items-center gap-3'
         initial={animation.hide}

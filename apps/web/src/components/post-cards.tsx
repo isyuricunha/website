@@ -3,7 +3,7 @@
 import type { Post } from 'content-collections'
 
 import { useTranslations } from '@isyuricunha/i18n/client'
-import { BlurImage, Badge, Skeleton } from '@isyuricunha/ui'
+import { Badge, Skeleton } from '@isyuricunha/ui'
 import { Star } from 'lucide-react'
 
 import { useFormattedDate } from '@/hooks/use-formatted-date'
@@ -28,7 +28,7 @@ const PostCards = (props: PostCardsProps) => {
   )
 
   return (
-    <div className='grid gap-4 md:grid-cols-2'>
+    <div className='orbita-archive'>
       {posts.map((post) => (
         <PostCard
           key={post.slug}
@@ -49,53 +49,37 @@ const PostCard = (props: PostCardProps) => {
   return (
     <Link
       href={`/blog/${slug}`}
-      className='group bg-bg-surface shadow-feature-card hover:bg-bg-hover relative overflow-hidden rounded-lg border border-[var(--border-subtle)] transition-colors'
+      className='orbita-post focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none'
     >
-      {featured && (
-        <div className='absolute top-2 right-2 z-10'>
+      <time dateTime={date} className='orbita-post-meta'>
+        {formattedDate}
+      </time>
+      <div className='orbita-post-copy min-w-0 space-y-2'>
+        <h3>{title}</h3>
+        <p className='line-clamp-2 text-sm'>{summary}</p>
+        {featured ? (
           <Badge
             variant='secondary'
-            className='text-accent-earth-text border-[var(--accent-border)] bg-[var(--accent-dim)] px-1.5 py-0.5 text-[10px]'
+            className='text-accent-earth-text border-[var(--accent-border)] bg-[var(--accent-dim)]'
           >
-            <Star className='mr-0.5 h-2 w-2' />
+            <Star className='mr-1 size-3' />
             {t('component.filtered-posts.featured')}
           </Badge>
-        </div>
-      )}
-
-      <BlurImage
-        src={`/images/blog/${slug}/cover.png`}
-        className='aspect-[16/9] w-full overflow-hidden'
-        width={1200}
-        height={630}
-        imageClassName='object-cover brightness-[0.78] saturate-[0.85] transition-transform group-hover:scale-[1.03]'
-        alt={title}
-      />
-
-      <div className='p-4'>
-        <div className='text-text-tertiary mb-2 flex items-center justify-between gap-1.5 font-mono text-[10px]'>
-          {formattedDate}
-          <div className='flex gap-1.5'>
-            {stats ? (
-              <>
-                <div>{t('common.likes', { count: stats.likes })}</div>
-                <div>&middot;</div>
-                <div>{t('common.views', { count: stats.views })}</div>
-              </>
-            ) : null}
-            {!stats && statsStatus === 'pending' ? (
-              <>
-                <Skeleton data-testid='counter-skeleton' className='h-3 w-10' />
-                <div>&middot;</div>
-                <Skeleton data-testid='counter-skeleton' className='h-3 w-10' />
-              </>
-            ) : null}
+        ) : null}
+      </div>
+      <div className='orbita-post-meta text-end'>
+        {stats ? (
+          <>
+            <div>{t('common.likes', { count: stats.likes })}</div>
+            <div>{t('common.views', { count: stats.views })}</div>
+          </>
+        ) : null}
+        {!stats && statsStatus === 'pending' ? (
+          <div className='flex justify-end gap-2'>
+            <Skeleton data-testid='counter-skeleton' className='h-3 w-10' />
+            <Skeleton data-testid='counter-skeleton' className='h-3 w-10' />
           </div>
-        </div>
-        <h3 className='group-hover:text-accent-earth-text mb-1 text-sm font-medium transition-colors duration-150'>
-          {title}
-        </h3>
-        <p className='text-muted-foreground line-clamp-2 text-xs'>{summary}</p>
+        ) : null}
       </div>
     </Link>
   )

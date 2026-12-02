@@ -27,6 +27,7 @@ Please use your own AI/mascot name, model and provider credentials when adapting
 - [Tech stack](#tech-stack)
 - [Local development](#local-development)
 - [Environment variables](#environment-variables)
+- [Public site design](#public-site-design)
 - [Localization and translation](#localization-and-translation)
 - [SEO and indexing](#seo-and-indexing)
 - [Scripts](#scripts)
@@ -174,6 +175,12 @@ For production URLs (used in emails, canonical links, etc.), set:
 ```env
 NEXT_PUBLIC_WEBSITE_URL="https://yuricunha.com"
 ```
+
+## Public site design
+
+Órbita is scoped to the public website layout. The public palette extends the existing YuTheme roles without modifying the vendored theme or the admin palette. Shared page titles, navigation, and the archive use that palette; long-form content retains its reading layout.
+
+The home gallery reads localized project metadata. Scene links support browser history, while the drawing is decorative and runs only while visible. The gallery respects reduced motion and has an explicit pause control. No APIs, database migrations, or route changes are required to enable the design.
 
 ## Localization and translation
 
