@@ -22,7 +22,7 @@ const Navbar = () => {
   const pathname = usePathname()
   const t = useTranslations()
 
-  const [visibleCount, setVisibleCount] = useState<number>(HEADER_LINKS.length)
+  const [visibleCount, setVisibleCount] = useState(3)
   const containerRef = useRef<HTMLUListElement | null>(null)
   const measureLinksRef = useRef<HTMLUListElement | null>(null)
   const measureMoreRef = useRef<HTMLLIElement | null>(null)
@@ -35,7 +35,9 @@ const Navbar = () => {
   }, [visibleCount])
 
   const isOverflowActive = useMemo(() => {
-    return overflowLinks.some((link) => link.href === pathname)
+    return overflowLinks.some(
+      (link) => link.href === pathname || pathname.startsWith(link.href + '/')
+    )
   }, [overflowLinks, pathname])
 
   useEffect(() => {
@@ -55,12 +57,15 @@ const Navbar = () => {
       const itemWidths = Array.from(measureLinks.children, (el) => el.getBoundingClientRect().width)
       const moreWidth = measureMore.getBoundingClientRect().width
 
-      const nextVisibleCount = calculate_visible_count({
-        availableWidth,
-        itemWidths,
-        moreWidth,
-        gapPx
-      })
+      const nextVisibleCount = Math.min(
+        3,
+        calculate_visible_count({
+          availableWidth,
+          itemWidths,
+          moreWidth,
+          gapPx
+        })
+      )
       setVisibleCount((prev) => (prev === nextVisibleCount ? prev : nextVisibleCount))
     }
 
@@ -76,7 +81,7 @@ const Navbar = () => {
     <nav className='hidden min-w-0 flex-1 items-center md:flex'>
       <ul ref={containerRef} className='flex w-full min-w-0 justify-end gap-2 overflow-hidden'>
         {visibleLinks.map((link) => {
-          const isActive = link.href === pathname
+          const isActive = link.href === pathname || pathname.startsWith(link.href + '/')
 
           return (
             <li key={link.key} className='flex h-16 items-center justify-center'>
@@ -86,6 +91,7 @@ const Navbar = () => {
                   'text-accent-earth-text': isActive
                 })}
                 href={link.href}
+                aria-current={isActive ? 'page' : undefined}
               >
                 {t(`layout.${link.key}`)}
               </Link>
@@ -102,7 +108,7 @@ const Navbar = () => {
                   className={cn(
                     'h-auto rounded-sm px-3 py-2 text-sm font-medium transition-colors',
                     'hover:bg-transparent',
-                    'focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none',
+                    'focus-visible:ring-ring focus-visible:ring-2',
                     {
                       'text-muted-foreground hover:text-foreground': !isOverflowActive,
                       'text-accent-earth-text': isOverflowActive
@@ -115,7 +121,7 @@ const Navbar = () => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align='end'>
                 {overflowLinks.map((link) => {
-                  const isActive = link.href === pathname
+                  const isActive = link.href === pathname || pathname.startsWith(link.href + '/')
 
                   return (
                     <DropdownMenuItem
@@ -125,7 +131,11 @@ const Navbar = () => {
                         'bg-accent text-accent-foreground': isActive
                       })}
                     >
-                      <Link href={link.href} className='w-full'>
+                      <Link
+                        href={link.href}
+                        className='w-full'
+                        aria-current={isActive ? 'page' : undefined}
+                      >
                         {t(`layout.${link.key}`)}
                       </Link>
                     </DropdownMenuItem>

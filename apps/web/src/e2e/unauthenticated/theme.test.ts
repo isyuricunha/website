@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test.describe('theme', () => {
-  test('renders the YuTheme Dark canvas and browser chrome', async ({ page }) => {
+  test('renders the public Órbita palette and browser chrome', async ({ page }) => {
     await page.goto('/')
 
     const theme = await page.evaluate(() => {
@@ -23,11 +23,11 @@ test.describe('theme', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'yu-dark')
     await expect(page.getByTestId('theme-toggle')).toHaveCount(0)
     expect(theme).toEqual({
-      action: '#46c2b3',
-      background: 'rgb(23, 25, 28)',
-      canvas: '#17191c',
-      textPrimary: '#e8e4dc',
-      themeColors: ['#17191c']
+      action: '#b8c1ff',
+      background: 'rgb(8, 9, 12)',
+      canvas: '#08090c',
+      textPrimary: '#f4f5f9',
+      themeColors: ['#08090c']
     })
   })
 
@@ -71,4 +71,35 @@ test.describe('theme', () => {
     })
     expect(isStill).toBe(true)
   })
+
+  for (const prefix of ['', '/pt']) {
+    test(`keeps the blog index animated but article pages still (${prefix || 'default'})`, async ({
+      page
+    }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      const blogPath = `${prefix}/blog`
+      const starfield = page.getByTestId('site-starfield')
+
+      await page.goto(blogPath)
+      await expect(starfield.locator('canvas')).toBeVisible()
+
+      const post = page.locator(`main a[href^="${blogPath}/"]:visible`).first()
+      await expect(post).toHaveAttribute('href', /\/blog\/[^/]+$/)
+      const articlePath = await post.getAttribute('href')
+
+      await post.click()
+      await expect(page).toHaveURL((url) => url.pathname === articlePath, { timeout: 30_000 })
+      await expect(page.locator('article')).toBeVisible()
+      await expect(starfield).toHaveCount(0)
+      await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(8, 9, 12)')
+
+      await page.reload()
+      await expect(page.locator('article')).toBeVisible()
+      await expect(starfield).toHaveCount(0)
+
+      await page.goBack()
+      await expect(page).toHaveURL((url) => url.pathname === blogPath)
+      await expect(starfield.locator('canvas')).toBeVisible()
+    })
+  }
 })

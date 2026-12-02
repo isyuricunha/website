@@ -45,7 +45,7 @@ const MobileNav = () => {
         <nav className='flex flex-col p-4 sm:p-6'>
           <ul className='space-y-1'>
             {HEADER_LINKS.map((link, index) => {
-              const isActive = link.href === pathname
+              const isActive = link.href === pathname || pathname.startsWith(link.href + '/')
 
               return (
                 <motion.li
@@ -56,6 +56,7 @@ const MobileNav = () => {
                 >
                   <Link
                     href={link.href}
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={handleLinkClick}
                     className={cn(
                       'flex min-h-[44px] items-center gap-3 rounded-md px-3 py-3 text-sm font-normal transition-colors',

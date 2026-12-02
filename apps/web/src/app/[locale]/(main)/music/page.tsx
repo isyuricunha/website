@@ -122,11 +122,11 @@ const Page = async (props: PageProps) => {
           </div>
         </section>
 
-        <section className='grid gap-8 border-t-[0.5px] border-[var(--border-faint)] pt-20 lg:grid-cols-[0.95fr_1.05fr]'>
-          <div className='cursor-reveal'>
+        <section className='grid min-w-0 grid-cols-1 gap-8 border-t-[0.5px] border-[var(--border-faint)] pt-20 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]'>
+          <div className='cursor-reveal min-w-0'>
             <RecentlyPlayedSection />
           </div>
-          <div className='cursor-reveal cursor-reveal-delay-1'>
+          <div className='cursor-reveal cursor-reveal-delay-1 min-w-0'>
             <MusicTimeline />
           </div>
         </section>

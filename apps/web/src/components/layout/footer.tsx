@@ -23,9 +23,9 @@ const Footer = () => {
   const currentYear = useMemo(() => new Date().getFullYear(), [])
 
   return (
-    <footer className='relative mx-auto flex w-full max-w-6xl flex-col border-t border-[var(--border-faint)] px-4 py-12 sm:px-8'>
+    <footer className='orbita-shell orbita-footer relative flex flex-col border-t border-[var(--border-faint)]'>
       {flags.lastfm ? <NowPlaying /> : null}
-      <div className='mt-12 grid grid-cols-2 sm:grid-cols-3'>
+      <div className='mt-5 grid grid-cols-2 gap-x-3 sm:grid-cols-3'>
         {FOOTER_LINKS.map((list) => (
           <div key={list.id} className='mb-10 flex flex-col items-start gap-4 pr-4'>
             {list.links.map((link) => {
@@ -40,7 +40,7 @@ const Footer = () => {
           </div>
         ))}
       </div>
-      <div className='text-muted-foreground mt-20 flex items-center justify-between text-xs sm:text-sm'>
+      <div className='text-muted-foreground mt-6 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm'>
         <div>Yuri Cunha | &copy; {currentYear}</div>
         <Link
           href='https://github.com/isyuricunha/website'

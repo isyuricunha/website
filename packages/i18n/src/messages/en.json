@@ -1732,6 +1732,14 @@
     "submit": "Submit",
     "title": "Guestbook"
   },
+  "orbita": {
+    "gallery": "Featured work",
+    "pause": "Pause animation",
+    "resume": "Resume animation",
+    "yupomo": "Focus timer",
+    "gitflect": "Infrastructure",
+    "project": "View {name}"
+  },
   "homepage": {
     "about-me": {
       "coding-hours": "Coding hours",

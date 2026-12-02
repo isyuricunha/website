@@ -21,9 +21,19 @@ type SocialLinks = Array<{
 
 export const HEADER_LINKS = [
   {
+    icon: <FlameIcon className='size-3.5' />,
+    href: '/projects',
+    key: 'projects'
+  },
+  {
     icon: <PencilIcon className='size-3.5' />,
     href: '/blog',
     key: 'blog'
+  },
+  {
+    icon: <UserCircleIcon className='size-3.5' />,
+    href: '/about',
+    key: 'about'
   },
   {
     icon: <CodeIcon className='size-3.5' />,
@@ -34,17 +44,6 @@ export const HEADER_LINKS = [
     icon: <MessageCircleIcon className='size-3.5' />,
     href: '/guestbook',
     key: 'guestbook'
-  },
-
-  {
-    icon: <FlameIcon className='size-3.5' />,
-    href: '/projects',
-    key: 'projects'
-  },
-  {
-    icon: <UserCircleIcon className='size-3.5' />,
-    href: '/about',
-    key: 'about'
   },
   {
     icon: <CalendarIcon className='size-3.5' />,

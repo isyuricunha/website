@@ -12,15 +12,15 @@ const MainLayout = (props: MainLayoutProps) => {
   const { children, staticPathname } = props
 
   return (
-    <>
+    <div className='orbita-site'>
       <Header />
-      <main id='skip-nav' className='mx-auto w-full max-w-6xl flex-1 px-4 pt-28 pb-20 sm:px-8'>
+      <main id='skip-nav' className='orbita-shell flex-1 pt-24 pb-16'>
         <Breadcrumbs staticPathname={staticPathname} />
         {children}
       </main>
       <Footer />
       <AnnouncementToast />
-    </>
+    </div>
   )
 }
 

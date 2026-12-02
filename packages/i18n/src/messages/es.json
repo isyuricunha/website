@@ -1732,6 +1732,14 @@
     "submit": "Enviar",
     "title": "Libro de visitas"
   },
+  "orbita": {
+    "gallery": "Trabajos destacados",
+    "pause": "Pausar animación",
+    "resume": "Reanudar animación",
+    "yupomo": "Temporizador de concentración",
+    "gitflect": "Infraestructura",
+    "project": "Ver {name}"
+  },
   "homepage": {
     "about-me": {
       "coding-hours": "Horas de codificación",

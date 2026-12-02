@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@isyuricunha/ui/styles/website.css';
+@import './orbita.css';
 
 @theme {
   --color-anchor: var(--anchor);

@@ -48,7 +48,7 @@ const Header = () => {
   }, [incrementMutation, slug])
 
   return (
-    <div className='space-y-16 py-16'>
+    <div className='orbita-detail space-y-12 py-10 sm:py-14'>
       <div className='space-y-12 sm:px-8'>
         <h1 className='max-w-4xl text-[clamp(32px,4vw,52px)] font-normal tracking-tighter text-balance'>
           {title}
