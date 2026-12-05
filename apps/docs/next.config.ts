@@ -17,6 +17,9 @@ const config: NextConfig = {
     ignoreBuildErrors: false
   },
 
+  // generated agent rule files are noise in a two-maintainer repo
+  agentRules: false,
+
   images: {
     remotePatterns: [
       {
