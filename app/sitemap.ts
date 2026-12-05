@@ -17,6 +17,7 @@ const STATIC_SEGMENTS = [
   "/blog",
   "/projects",
   "/snippets",
+  "/sitemap",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

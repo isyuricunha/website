@@ -312,45 +312,6 @@ function Seal() {
   );
 }
 
-function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
-
-  useEffect(() => {
-    let stored: string | null = null;
-    try {
-      stored = localStorage.getItem("theme");
-    } catch {
-      stored = null;
-    }
-    if (stored === "light" || stored === "dark") {
-      setTheme(stored);
-      document.documentElement.dataset.theme = stored;
-    }
-  }, []);
-
-  const toggle = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      /* storage unavailable; theme still applies for this visit */
-    }
-  };
-
-  return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label="Toggle between dark and light theme"
-      className="border border-ink px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-ink transition-colors hover:bg-ink hover:text-paper"
-    >
-      {theme === "dark" ? "Paper" : "Charcoal"}
-    </button>
-  );
-}
-
 export default function Specimen() {
   const reduce = useReducedMotion();
 
@@ -388,21 +349,6 @@ export default function Specimen() {
       >
         Skip to content
       </a>
-
-      <header className="relative z-10 flex items-center justify-between border-b border-ink px-6 py-4 md:px-12">
-        <span className="flex items-center gap-3">
-          <MiniStamp />
-          <span className="font-display text-sm font-bold tracking-[0.18em]">
-            YURI CUNHA
-          </span>
-        </span>
-        <span className="flex items-center gap-4">
-          <span className="text-[10px] uppercase tracking-[0.3em] text-ink-soft">
-            Specimen N° 01 · Portfolio
-          </span>
-          <ThemeToggle />
-        </span>
-      </header>
 
       <main id="conteudo" className="relative z-10">
         {/* HERO */}
