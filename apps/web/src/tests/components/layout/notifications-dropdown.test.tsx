@@ -12,8 +12,10 @@ const { setIsSignInOpenMock } = vi.hoisted(() => {
 })
 
 const recorded = vi.hoisted(() => ({
-  queryOptionsCalls: [] as Array<{ input: unknown; opts: unknown }>,
-  mutationOpts: [] as unknown[],
+  queryOptionsCalls: [] as Array<{ marker: number; input: unknown; opts: unknown }>,
+  querySeen: [] as unknown[],
+  mutationOpts: [] as Array<{ marker: number; opts: unknown }>,
+  mutationSeen: [] as unknown[],
   invalidate: vi.fn()
 }))
 
@@ -35,21 +37,24 @@ vi.mock('@/trpc/react', () => {
       communication: {
         getNotifications: {
           queryOptions: (input: unknown, opts: unknown) => {
-            recorded.queryOptionsCalls.push({ input, opts })
-            return {}
+            const result = { marker: recorded.queryOptionsCalls.length, input, opts }
+            recorded.queryOptionsCalls.push(result)
+            return result
           },
           pathFilter: () => ({ path: ['communication', 'getNotifications'] })
         },
         markNotificationRead: {
           mutationOptions: (opts: unknown) => {
-            recorded.mutationOpts.push(opts)
-            return {}
+            const result = { marker: recorded.mutationOpts.length, opts }
+            recorded.mutationOpts.push(result)
+            return result
           }
         },
         markAllNotificationsRead: {
           mutationOptions: (opts: unknown) => {
-            recorded.mutationOpts.push(opts)
-            return {}
+            const result = { marker: recorded.mutationOpts.length, opts }
+            recorded.mutationOpts.push(result)
+            return result
           }
         }
       }
@@ -61,8 +66,16 @@ vi.mock('@tanstack/react-query', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@tanstack/react-query')>()
   return {
     ...actual,
-    useQuery: () => ({ data: undefined }),
-    useMutation: () => ({ mutate: vi.fn(), isPending: false }),
+    useQuery: (options: unknown) => {
+      // eslint-disable-next-line @eslint-react/globals -- test spy recording hook arguments during render; reset in beforeEach
+      recorded.querySeen.push(options)
+      return { data: undefined }
+    },
+    useMutation: (options: unknown) => {
+      // eslint-disable-next-line @eslint-react/globals -- test spy recording hook arguments during render; reset in beforeEach
+      recorded.mutationSeen.push(options)
+      return { mutate: vi.fn(), isPending: false }
+    },
     useQueryClient: () => ({ invalidateQueries: recorded.invalidate })
   }
 })
@@ -70,7 +83,9 @@ vi.mock('@tanstack/react-query', async (importOriginal) => {
 describe('<NotificationsDropdown />', () => {
   beforeEach(() => {
     recorded.queryOptionsCalls.length = 0
+    recorded.querySeen.length = 0
     recorded.mutationOpts.length = 0
+    recorded.mutationSeen.length = 0
     recorded.invalidate.mockClear()
     setIsSignInOpenMock.mockClear()
   })
@@ -100,7 +115,9 @@ describe('<NotificationsDropdown />', () => {
     )
 
     // The pinned options prove the component still feeds the TanStack hooks
-    // the right inputs and disables the queries while logged out.
+    // the right inputs and disables the queries while logged out. The identity
+    // checks prove the hooks receive the factory output untouched, so a later
+    // override of enabled or another input cannot slip through.
     expect(recorded.queryOptionsCalls).toHaveLength(2)
     expect(recorded.queryOptionsCalls.map((call) => call.input)).toEqual([
       { unreadOnly: true, limit: 1, offset: 0 },
@@ -113,8 +130,14 @@ describe('<NotificationsDropdown />', () => {
         refetchOnWindowFocus: false
       })
     }
+    expect(recorded.querySeen).toHaveLength(2)
+    expect(recorded.querySeen.at(0)).toBe(recorded.queryOptionsCalls.at(0))
+    expect(recorded.querySeen.at(1)).toBe(recorded.queryOptionsCalls.at(1))
 
     expect(recorded.mutationOpts).toHaveLength(2)
+    expect(recorded.mutationSeen).toHaveLength(2)
+    expect(recorded.mutationSeen.at(0)).toBe(recorded.mutationOpts.at(0))
+    expect(recorded.mutationSeen.at(1)).toBe(recorded.mutationOpts.at(1))
     expect(recorded.invalidate).not.toHaveBeenCalled()
   })
 })
