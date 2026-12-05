@@ -7,6 +7,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./server": "./src/server.ts",
+    "./data-table-features": "./src/data-table-features.ts",
     "./effects/starfield": "./effects/site-starfield.ts",
     "./styles/website.css": "./styles/website.css"
   },
@@ -59,7 +60,7 @@
     "vaul": "^1.1.2"
   },
   "peerDependencies": {
-    "@tanstack/react-table": "^8.21.3",
+    "@tanstack/react-table": "^9.3.1",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -71,7 +72,7 @@
   "devDependencies": {
     "@isyuricunha/eslint-config": "workspace:*",
     "@isyuricunha/tsconfig": "workspace:*",
-    "@tanstack/react-table": "^8.21.3",
+    "@tanstack/react-table": "^9.3.1",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "next": "16.5.0",

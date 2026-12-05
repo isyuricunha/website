@@ -2,14 +2,8 @@
 
 import type { RouterOutputs } from '@/trpc/react'
 
-import {
-  type ColumnDef,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable
-} from '@tanstack/react-table'
+import { type ColumnDef, useTable } from '@tanstack/react-table'
+import { dataTableFeatures, type DataTableFeatures } from '@isyuricunha/ui/data-table-features'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import {
   Badge,
@@ -60,7 +54,7 @@ const AuditLogsTable = (props: AuditLogsTableProps) => {
     })
   }, [data, debouncedSearchTerm])
 
-  const columns: Array<ColumnDef<AuditLog>> = [
+  const columns: Array<ColumnDef<DataTableFeatures, AuditLog>> = [
     {
       accessorKey: 'createdAt',
       header: ({ column }) => (
@@ -106,13 +100,10 @@ const AuditLogsTable = (props: AuditLogsTableProps) => {
     }
   ]
 
-  const table = useReactTable({
+  const table = useTable({
+    features: dataTableFeatures,
     data: filteredData,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel()
+    columns
   })
 
   return (

@@ -2,15 +2,8 @@
 
 import type { GetCommentsOutput } from '@/trpc/routers/comments'
 
-import {
-  type ColumnDef,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  type SortingState,
-  useReactTable
-} from '@tanstack/react-table'
+import { type ColumnDef, useTable } from '@tanstack/react-table'
+import { dataTableFeatures, type DataTableFeatures } from '@isyuricunha/ui/data-table-features'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import {
   DataTable,
@@ -42,7 +35,6 @@ type CommentsTableProps = {
 const CommentsTable = (props: CommentsTableProps) => {
   const { data } = props
   const t = useTranslations()
-  const [sorting, setSorting] = useState<SortingState>([{ id: 'createdAt', desc: true }])
   const utils = api.useUtils()
   const [confirmDialog, setConfirmDialog] = useState<{
     open: boolean
@@ -99,7 +91,7 @@ const CommentsTable = (props: CommentsTableProps) => {
     toast.success(t('admin.table.comments.export-success'))
   }
 
-  const columns: Array<ColumnDef<Comment>> = [
+  const columns: Array<ColumnDef<DataTableFeatures, Comment>> = [
     {
       accessorKey: 'userId',
       header: ({ column }) => (
@@ -169,17 +161,11 @@ const CommentsTable = (props: CommentsTableProps) => {
     }
   ]
 
-  const table = useReactTable({
+  const table = useTable({
+    features: dataTableFeatures,
     data: filteredData,
     columns,
-    state: {
-      sorting
-    },
-    onSortingChange: setSorting,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel()
+    initialState: { sorting: [{ id: 'createdAt', desc: true }] }
   })
 
   return (

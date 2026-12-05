@@ -2,14 +2,8 @@
 
 import type { GetUsersOutput } from '@/trpc/routers/users'
 
-import {
-  type ColumnDef,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable
-} from '@tanstack/react-table'
+import { type ColumnDef, useTable } from '@tanstack/react-table'
+import { dataTableFeatures, type DataTableFeatures } from '@isyuricunha/ui/data-table-features'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import {
   Badge,
@@ -196,7 +190,7 @@ const UsersTable = (props: UsersTableProps) => {
     toast.success(t('admin.table.users.export-success'))
   }
 
-  const columns: Array<ColumnDef<User>> = [
+  const columns: Array<ColumnDef<DataTableFeatures, User>> = [
     {
       accessorKey: 'name',
       header: ({ column }) => (
@@ -293,13 +287,10 @@ const UsersTable = (props: UsersTableProps) => {
     }
   ]
 
-  const table = useReactTable({
+  const table = useTable({
+    features: dataTableFeatures,
     data: filteredData,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel()
+    columns
   })
 
   return (
