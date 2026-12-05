@@ -52,7 +52,7 @@
     "input-otp": "^1.5.0",
     "lucide-react": "^1.87.0",
     "merge-refs": "^2.0.1",
-    "motion": "^14.14.0",
+    "motion": "^15.0.1",
     "react-resizable-panels": "^4.27.0",
     "react-textarea-autosize": "^8.5.9",
     "sonner": "^2.0.8",
