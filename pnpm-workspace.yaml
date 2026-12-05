@@ -12,6 +12,9 @@ allowBuilds:
   simple-git-hooks: true
 minimumReleaseAgeExclude:
   - eslint-plugin-sonarjs@4.2.3
+  - '@trpc/client@11.36.4'
+  - '@trpc/react-query@11.36.4'
+  - '@trpc/server@11.36.4'
 overrides:
   drizzle-kit: 0.31.10
   preact: 10.28.2
