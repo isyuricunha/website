@@ -1,6 +1,6 @@
-import { redirect } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 
-import { routing } from "../../../../i18n/routing";
+import { SnippetArticle } from "../../../../components/snippet-article";
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -8,6 +8,7 @@ type PageProps = {
 
 export default async function SnippetAliasPage({ params }: PageProps) {
   const { locale, slug } = await params;
-  const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
-  redirect(`${prefix}/snippets/${slug}`);
+  setRequestLocale(locale);
+
+  return <SnippetArticle locale={locale} slug={slug} />;
 }

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
+import { CommandMenu } from "./command-menu";
 import { Link, usePathname } from "../i18n/routing";
 
 const NAV = [
@@ -104,6 +105,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <CommandMenu />
           <ThemeToggle />
           <button
             type="button"
