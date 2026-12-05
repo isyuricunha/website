@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Link from "next/link";
+
+import { namespaceMetadata } from "../../../lib/metadata";
 
 const SECTIONS = [
   { href: "/", key: "home" },
@@ -15,6 +18,13 @@ const SECTIONS = [
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  return namespaceMetadata("sitemap", locale);
+}
 
 export default async function SitemapPage({ params }: PageProps) {
   const { locale } = await params;

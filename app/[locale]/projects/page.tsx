@@ -1,11 +1,20 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Link from "next/link";
 
 import { listProjects } from "../../../lib/projects-content";
+import { namespaceMetadata } from "../../../lib/metadata";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  return namespaceMetadata("projects", locale);
+}
 
 export default async function ProjectsPage({ params }: PageProps) {
   const { locale } = await params;

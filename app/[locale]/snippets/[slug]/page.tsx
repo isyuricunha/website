@@ -1,7 +1,8 @@
+import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 
 import { SnippetArticle } from "../../../../components/snippet-article";
-import { listSlugs } from "../../../../lib/snippets-content";
+import { getSnippet, listSlugs } from "../../../../lib/snippets-content";
 import { routing } from "../../../../i18n/routing";
 
 type PageProps = {
@@ -17,6 +18,17 @@ export async function generateStaticParams() {
     }
   }
   return params;
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const snippet = await getSnippet(locale, slug);
+  return {
+    title: snippet?.title ?? "Snippets",
+    description: snippet?.description,
+  };
 }
 
 export default async function SnippetPage({ params }: PageProps) {

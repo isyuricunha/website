@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import Link from "next/link";
@@ -19,6 +20,14 @@ export async function generateStaticParams() {
     }
   }
   return params;
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const post = await getPost(locale, slug);
+  return { title: post?.title ?? "Blog", description: post?.summary };
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
