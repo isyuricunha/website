@@ -1,5 +1,4 @@
 'use client'
-
 import { Suspense, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import {
@@ -14,10 +13,12 @@ import {
 import { useTranslations } from '@isyuricunha/i18n/client'
 
 import { toast } from 'sonner'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import { useDialogsStore } from '@/store/dialogs'
+import { useMutation } from '@tanstack/react-query'
 
 function ResetPasswordForm() {
+  const api = useTRPC()
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -28,18 +29,20 @@ function ResetPasswordForm() {
   const { setIsSignInOpen } = useDialogsStore()
   const t = useTranslations('reset-password')
 
-  const resetPasswordMutation = api.users.resetPassword.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.success'))
-      setIsSuccess(true)
-    },
-    onError: (error) => {
-      toast.error(error.message || t('messages.failed'))
-    },
-    onSettled: () => {
-      setIsLoading(false)
-    }
-  })
+  const resetPasswordMutation = useMutation(
+    api.users.resetPassword.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.success'))
+        setIsSuccess(true)
+      },
+      onError: (error) => {
+        toast.error(error.message || t('messages.failed'))
+      },
+      onSettled: () => {
+        setIsLoading(false)
+      }
+    })
+  )
 
   if (isSuccess) {
     return (

@@ -18,13 +18,31 @@ const queryState = vi.hoisted((): { stats: CounterQuery } => ({
   stats: { status: 'pending', data: undefined }
 }))
 
+const seen = vi.hoisted((): { options: unknown[] } => ({
+  options: []
+}))
+
 vi.mock('@/trpc/react', () => ({
-  api: {
+  useTRPC: () => ({
     postStats: {
-      getBatch: { useQuery: vi.fn(() => queryState.stats) }
+      getBatch: {
+        queryOptions: (input: unknown, opts: unknown) => ({ input, ...(opts as object) })
+      }
+    }
+  })
+}))
+
+vi.mock('@tanstack/react-query', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@tanstack/react-query')>()
+  return {
+    ...actual,
+    useQuery: (options: unknown) => {
+      // eslint-disable-next-line @eslint-react/globals -- test spy recording hook calls during render; the array is reset in beforeEach
+      seen.options.push(options)
+      return queryState.stats
     }
   }
-}))
+})
 
 vi.mock('@/hooks/use-formatted-date', () => ({
   useFormattedDate: vi.fn(() => 'Jan 1, 2026')
@@ -74,10 +92,17 @@ const renderCard = async () => {
 describe('<PostCards /> loading states', () => {
   beforeEach(() => {
     queryState.stats = { status: 'pending', data: undefined }
+    seen.options.length = 0
   })
 
   it('shows canonical skeleton bars while likes and views are pending', async () => {
     await renderCard()
+
+    // The stats query must receive the rendered post slugs and stay enabled.
+    expect(seen.options).toHaveLength(1)
+    const statsOptions = seen.options[0] as { input: { slugs: string[] }; enabled: boolean }
+    expect(statsOptions.input).toEqual({ slugs: ['hello-world'] })
+    expect(statsOptions.enabled).toBe(true)
 
     const skeletons = screen.getAllByTestId('counter-skeleton')
     expect(skeletons).toHaveLength(2)

@@ -1,5 +1,4 @@
 'use client'
-
 import {
   BarChart3,
   MessageSquare,
@@ -28,14 +27,16 @@ import { toast } from 'sonner'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import AnnouncementWidget from '../announcement-widget'
+import { useQuery } from '@tanstack/react-query'
 
 const AdminDashboard = () => {
+  const api = useTRPC()
   const [refreshing, setRefreshing] = useState(false)
   const router = useRouter()
   const t = useTranslations('admin.dashboard')
-  const { data: stats, isLoading, error, refetch } = api.admin.getStats.useQuery()
+  const { data: stats, isLoading, error, refetch } = useQuery(api.admin.getStats.queryOptions())
 
   const handleRefresh = async () => {
     setRefreshing(true)

@@ -1,5 +1,4 @@
 'use client'
-
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { useRouter } from '@isyuricunha/i18n/routing'
@@ -22,16 +21,18 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
 import { signOut, type User } from '@/lib/auth-client'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import { getDefaultImage } from '@/utils/get-default-image'
+import { useQueryClient, useMutation } from '@tanstack/react-query'
 
 type FormProps = {
   user: User
 }
 
 const MessageBox = (props: FormProps) => {
+  const api = useTRPC()
   const { user } = props
-  const utils = api.useUtils()
+  const queryClient = useQueryClient()
   const t = useTranslations()
   const router = useRouter()
 
@@ -52,14 +53,16 @@ const MessageBox = (props: FormProps) => {
     }
   })
 
-  const guestbookMutation = api.guestbook.create.useMutation({
-    onSuccess: () => {
-      form.reset()
-      toast.success(t('guestbook.create-message-successfully'))
-    },
-    onSettled: () => utils.guestbook.invalidate(),
-    onError: (error) => toast.error(error.message)
-  })
+  const guestbookMutation = useMutation(
+    api.guestbook.create.mutationOptions({
+      onSuccess: () => {
+        form.reset()
+        toast.success(t('guestbook.create-message-successfully'))
+      },
+      onSettled: () => queryClient.invalidateQueries(api.guestbook.pathFilter()),
+      onError: (error) => toast.error(error.message)
+    })
+  )
 
   const onSubmit = (values: z.infer<typeof guestbookFormSchema>) => {
     guestbookMutation.mutate({

@@ -1,5 +1,4 @@
 'use client'
-
 import { useState } from 'react'
 import {
   Button,
@@ -27,75 +26,90 @@ import { Mail, Megaphone, Bell, Send } from 'lucide-react'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { toast } from 'sonner'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import { getAnnouncementUi } from '@/lib/announcement-ui'
+import { useQuery, useMutation } from '@tanstack/react-query'
 
 export default function CommunicationManagement() {
+  const api = useTRPC()
   const t = useTranslations('admin.communication-management')
   const [selectedTab, setSelectedTab] = useState('overview')
 
   // Communication stats query
-  const { data: commStats, isLoading: statsLoading } =
-    api.communication.getCommunicationStats.useQuery()
+  const { data: commStats, isLoading: statsLoading } = useQuery(
+    api.communication.getCommunicationStats.queryOptions()
+  )
 
   // Email campaigns query
-  const { data: campaigns, isLoading: campaignsLoading } =
-    api.communication.getEmailCampaigns.useQuery({})
+  const { data: campaigns, isLoading: campaignsLoading } = useQuery(
+    api.communication.getEmailCampaigns.queryOptions({})
+  )
 
   // Email templates query
-  const { data: templates, isLoading: templatesLoading } =
-    api.communication.getEmailTemplates.useQuery({})
+  const { data: templates, isLoading: templatesLoading } = useQuery(
+    api.communication.getEmailTemplates.queryOptions({})
+  )
 
   // Announcements query
-  const { data: announcements, isLoading: announcementsLoading } =
-    api.announcements.getAnnouncements.useQuery({
+  const { data: announcements, isLoading: announcementsLoading } = useQuery(
+    api.announcements.getAnnouncements.queryOptions({
       adminView: true
     })
+  )
 
   // Notifications query (for current user)
-  const { data: notifications, isLoading: notificationsLoading } =
-    api.communication.getAllNotifications.useQuery({
+  const { data: notifications, isLoading: notificationsLoading } = useQuery(
+    api.communication.getAllNotifications.queryOptions({
       limit: 20,
       offset: 0,
       includeExpired: false
     })
+  )
 
   // Mutations
-  const templateCreateMutation = api.communication.createEmailTemplate.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.template-created'))
-    },
-    onError: (error) => {
-      toast.error(t('messages.template-create-failed', { message: error.message }))
-    }
-  })
+  const templateCreateMutation = useMutation(
+    api.communication.createEmailTemplate.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.template-created'))
+      },
+      onError: (error) => {
+        toast.error(t('messages.template-create-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const campaignCreateMutation = api.communication.createEmailCampaign.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.campaign-created'))
-    },
-    onError: (error) => {
-      toast.error(t('messages.campaign-create-failed', { message: error.message }))
-    }
-  })
+  const campaignCreateMutation = useMutation(
+    api.communication.createEmailCampaign.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.campaign-created'))
+      },
+      onError: (error) => {
+        toast.error(t('messages.campaign-create-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const sendCampaignMutation = api.communication.sendEmailCampaign.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.campaign-sent'))
-    },
-    onError: (error) => {
-      toast.error(t('messages.campaign-send-failed', { message: error.message }))
-    }
-  })
+  const sendCampaignMutation = useMutation(
+    api.communication.sendEmailCampaign.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.campaign-sent'))
+      },
+      onError: (error) => {
+        toast.error(t('messages.campaign-send-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const announcementCreateMutation = api.announcements.createAnnouncement.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.announcement-created'))
-    },
-    onError: (error) => {
-      toast.error(t('messages.announcement-create-failed', { message: error.message }))
-    }
-  })
+  const announcementCreateMutation = useMutation(
+    api.announcements.createAnnouncement.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.announcement-created'))
+      },
+      onError: (error) => {
+        toast.error(t('messages.announcement-create-failed', { message: error.message }))
+      }
+    })
+  )
 
   const handleCreateTemplate = (formData: FormData) => {
     const name = formData.get('name') as string

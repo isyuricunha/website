@@ -1,5 +1,4 @@
 'use client'
-
 import type { GetUsersOutput } from '@/trpc/routers/users'
 
 import { useTranslations } from '@isyuricunha/i18n/client'
@@ -7,7 +6,7 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import {
   Dialog,
   DialogContent,
@@ -24,6 +23,7 @@ import {
   SelectTrigger,
   SelectValue
 } from '@isyuricunha/ui'
+import { useQueryClient, useMutation } from '@tanstack/react-query'
 
 type User = GetUsersOutput['users'][number]
 
@@ -34,8 +34,9 @@ type UserEditModalProps = {
 }
 
 const UserEditModal = ({ user, open, onOpenChange }: UserEditModalProps) => {
+  const api = useTRPC()
   const t = useTranslations()
-  const utils = api.useUtils()
+  const queryClient = useQueryClient()
 
   const [formData, setFormData] = useState({
     name: user?.name || '',
@@ -47,16 +48,18 @@ const UserEditModal = ({ user, open, onOpenChange }: UserEditModalProps) => {
 
   const [errors, setErrors] = useState<Record<string, string>>({})
 
-  const updateUserMutation = api.users.updateUser.useMutation({
-    onSuccess: () => {
-      toast.success(t('admin.table.users.update-success'))
-      utils.users.getUsers.invalidate()
-      onOpenChange(false)
-    },
-    onError: () => {
-      toast.error(t('admin.table.users.update-error'))
-    }
-  })
+  const updateUserMutation = useMutation(
+    api.users.updateUser.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('admin.table.users.update-success'))
+        queryClient.invalidateQueries(api.users.getUsers.pathFilter())
+        onOpenChange(false)
+      },
+      onError: () => {
+        toast.error(t('admin.table.users.update-error'))
+      }
+    })
+  )
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()

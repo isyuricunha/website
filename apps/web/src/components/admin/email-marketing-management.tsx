@@ -1,5 +1,4 @@
 'use client'
-
 import { useState, useEffect } from 'react'
 import {
   Button,
@@ -50,8 +49,9 @@ import {
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { toast } from 'sonner'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import ConfirmationDialog from './confirmation-dialog'
+import { useQuery, useMutation } from '@tanstack/react-query'
 
 // Helper function for broadcast status colors
 const getBroadcastStatusColor = (status = 'draft') => {
@@ -72,6 +72,7 @@ const formatBroadcastSentDate = (sentAt: string | null | undefined, notSentLabel
 }
 
 export default function EmailMarketingManagement() {
+  const api = useTRPC()
   const t = useTranslations('admin.email-marketing-management')
   const commonT = useTranslations('common')
   const [selectedTab, setSelectedTab] = useState('overview')
@@ -111,29 +112,37 @@ export default function EmailMarketingManagement() {
     data: audiences,
     isLoading: audiencesLoading,
     refetch: refetchAudiences
-  } = api.resendEmail.getAudiences.useQuery(undefined, {
-    enabled: enableAudiences
-  })
+  } = useQuery(
+    api.resendEmail.getAudiences.queryOptions(undefined, {
+      enabled: enableAudiences
+    })
+  )
   const {
     data: broadcasts,
     isLoading: broadcastsLoading,
     refetch: refetchBroadcasts
-  } = api.resendEmail.getBroadcasts.useQuery(undefined, {
-    enabled: enableBroadcasts
-  })
+  } = useQuery(
+    api.resendEmail.getBroadcasts.queryOptions(undefined, {
+      enabled: enableBroadcasts
+    })
+  )
   const {
     data: templates,
     isLoading: templatesLoading,
     refetch: refetchTemplates
-  } = api.emailManagement.getEmailTemplates.useQuery(
-    {},
-    {
-      enabled: enableTemplates
-    }
+  } = useQuery(
+    api.emailManagement.getEmailTemplates.queryOptions(
+      {},
+      {
+        enabled: enableTemplates
+      }
+    )
   )
-  const { data: analytics } = api.resendEmail.getAnalytics.useQuery(undefined, {
-    enabled: enableAnalytics
-  })
+  const { data: analytics } = useQuery(
+    api.resendEmail.getAnalytics.queryOptions(undefined, {
+      enabled: enableAnalytics
+    })
+  )
 
   // Sequential loading effect
   useEffect(() => {
@@ -190,83 +199,99 @@ export default function EmailMarketingManagement() {
   }, [analytics, loadingStage])
 
   // Mutations - Using Resend native APIs
-  const templateCreateMutation = api.emailManagement.createEmailTemplate.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.template-created'))
-      setIsCreateTemplateDialogOpen(false)
-      refetchTemplates()
-    },
-    onError: (error) => {
-      toast.error(t('messages.template-create-failed', { message: error.message }))
-    }
-  })
+  const templateCreateMutation = useMutation(
+    api.emailManagement.createEmailTemplate.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.template-created'))
+        setIsCreateTemplateDialogOpen(false)
+        refetchTemplates()
+      },
+      onError: (error) => {
+        toast.error(t('messages.template-create-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const audienceCreateMutation = api.resendEmail.createAudience.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.audience-created'))
-      setIsCreateAudienceDialogOpen(false)
-      refetchAudiences()
-    },
-    onError: (error) => {
-      toast.error(t('messages.audience-create-failed', { message: error.message }))
-    }
-  })
+  const audienceCreateMutation = useMutation(
+    api.resendEmail.createAudience.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.audience-created'))
+        setIsCreateAudienceDialogOpen(false)
+        refetchAudiences()
+      },
+      onError: (error) => {
+        toast.error(t('messages.audience-create-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const broadcastCreateMutation = api.resendEmail.createBroadcast.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.broadcast-created'))
-      setIsCreateCampaignDialogOpen(false)
-      refetchBroadcasts()
-    },
-    onError: (error) => {
-      toast.error(t('messages.broadcast-create-failed', { message: error.message }))
-    }
-  })
+  const broadcastCreateMutation = useMutation(
+    api.resendEmail.createBroadcast.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.broadcast-created'))
+        setIsCreateCampaignDialogOpen(false)
+        refetchBroadcasts()
+      },
+      onError: (error) => {
+        toast.error(t('messages.broadcast-create-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const syncUsersMutation = api.resendEmail.syncUsersToAudience.useMutation({
-    onSuccess: (data) => {
-      toast.success(t('messages.users-synced', { count: data.synced }))
-      refetchAudiences()
-    },
-    onError: (error) => {
-      toast.error(t('messages.sync-failed', { message: error.message }))
-    }
-  })
+  const syncUsersMutation = useMutation(
+    api.resendEmail.syncUsersToAudience.mutationOptions({
+      onSuccess: (data) => {
+        toast.success(t('messages.users-synced', { count: data.synced }))
+        refetchAudiences()
+      },
+      onError: (error) => {
+        toast.error(t('messages.sync-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const sendBroadcastMutation = api.resendEmail.sendBroadcast.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.broadcast-sent'))
-      refetchBroadcasts()
-    },
-    onError: (error) => {
-      toast.error(t('messages.broadcast-send-failed', { message: error.message }))
-    }
-  })
+  const sendBroadcastMutation = useMutation(
+    api.resendEmail.sendBroadcast.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.broadcast-sent'))
+        refetchBroadcasts()
+      },
+      onError: (error) => {
+        toast.error(t('messages.broadcast-send-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const updateBroadcastMutation = api.resendEmail.updateBroadcast.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.broadcast-updated'))
-      setIsEditBroadcastDialogOpen(false)
-      refetchBroadcasts()
-    },
-    onError: (error) => {
-      toast.error(t('messages.broadcast-update-failed', { message: error.message }))
-    }
-  })
+  const updateBroadcastMutation = useMutation(
+    api.resendEmail.updateBroadcast.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.broadcast-updated'))
+        setIsEditBroadcastDialogOpen(false)
+        refetchBroadcasts()
+      },
+      onError: (error) => {
+        toast.error(t('messages.broadcast-update-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const broadcastDeleteMutation = api.resendEmail.deleteBroadcast.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.broadcast-deleted'))
-      refetchBroadcasts()
-    },
-    onError: (error) => {
-      toast.error(t('messages.broadcast-delete-failed', { message: error.message }))
-    }
-  })
+  const broadcastDeleteMutation = useMutation(
+    api.resendEmail.deleteBroadcast.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.broadcast-deleted'))
+        refetchBroadcasts()
+      },
+      onError: (error) => {
+        toast.error(t('messages.broadcast-delete-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const { data: selectedBroadcastData } = api.resendEmail.getBroadcast.useQuery(
-    { broadcastId: selectedBroadcast?.id },
-    { enabled: !!selectedBroadcast?.id }
+  const { data: selectedBroadcastData } = useQuery(
+    api.resendEmail.getBroadcast.queryOptions(
+      { broadcastId: selectedBroadcast?.id },
+      { enabled: !!selectedBroadcast?.id }
+    )
   )
 
   const handleCreateTemplate = async (formData: FormData) => {

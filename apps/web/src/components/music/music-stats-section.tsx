@@ -1,5 +1,4 @@
 'use client'
-
 import { useTranslations } from '@isyuricunha/i18n/client'
 import {
   Card,
@@ -12,7 +11,8 @@ import {
 import { BarChart3, Clock, Music, TrendingUp, Headphones, Calendar } from 'lucide-react'
 import { useState, useMemo } from 'react'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useQuery } from '@tanstack/react-query'
 
 const getGenreBadgeClassName = (index: number) => {
   if (index === 0) return 'bg-accent-earth text-text-inverse'
@@ -21,12 +21,13 @@ const getGenreBadgeClassName = (index: number) => {
 }
 
 const MusicStatsSection = () => {
+  const api = useTRPC()
   const t = useTranslations()
   const [isRefreshing, setIsRefreshing] = useState(false)
 
-  const { data: topArtists } = api.lastfm.getTopArtists.useQuery()
-  const { data: topTracks } = api.lastfm.getTopTracks.useQuery()
-  const { data: recentTracks } = api.lastfm.getRecentlyPlayed.useQuery()
+  const { data: topArtists } = useQuery(api.lastfm.getTopArtists.queryOptions())
+  const { data: topTracks } = useQuery(api.lastfm.getTopTracks.queryOptions())
+  const { data: recentTracks } = useQuery(api.lastfm.getRecentlyPlayed.queryOptions())
 
   const handleRefresh = async () => {
     setIsRefreshing(true)

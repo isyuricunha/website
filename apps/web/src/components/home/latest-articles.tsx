@@ -1,5 +1,4 @@
 'use client'
-
 import { useLocale, useTranslations } from '@isyuricunha/i18n/client'
 import { BlurImage, Skeleton } from '@isyuricunha/ui'
 import { allPosts, type Post } from 'content-collections'
@@ -8,9 +7,10 @@ import { motion, useInView } from 'motion/react'
 import { useRef } from 'react'
 
 import { useFormattedDate } from '@/hooks/use-formatted-date'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 
 import Link from '../link'
+import { useQuery } from '@tanstack/react-query'
 
 const variants = {
   initial: {
@@ -76,12 +76,15 @@ const LatestArticles = () => {
 }
 
 const ArticleCard = (props: CardProps) => {
+  const api = useTRPC()
   const { post } = props
   const { slug, title, summary, date } = post
   const formattedDate = useFormattedDate(date)
   const t = useTranslations()
 
-  const statsQuery = api.postStats.getBatch.useQuery({ slugs: [slug] }, { staleTime: 60_000 })
+  const statsQuery = useQuery(
+    api.postStats.getBatch.queryOptions({ slugs: [slug] }, { staleTime: 60_000 })
+  )
   const stats = statsQuery.data?.[slug]
 
   return (

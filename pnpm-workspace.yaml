@@ -13,11 +13,11 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - eslint-plugin-sonarjs@4.2.3
   - '@trpc/client@11.36.4'
-  - '@trpc/react-query@11.36.4'
   - '@trpc/server@11.36.4'
   - framer-motion@15.0.1
   - motion-dom@15.0.1
   - motion@15.0.1
+  - '@trpc/tanstack-react-query@11.36.4'
 overrides:
   drizzle-kit: 0.31.10
   preact: 10.28.2

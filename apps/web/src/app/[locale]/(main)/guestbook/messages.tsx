@@ -2,7 +2,7 @@
 
 import type { GetInfiniteMessagesOutput } from '@/trpc/routers/guestbook'
 
-import { keepPreviousData } from '@tanstack/react-query'
+import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { Avatar, AvatarFallback, AvatarImage, Skeleton } from '@isyuricunha/ui'
 import { MessageCircle } from 'lucide-react'
@@ -13,7 +13,7 @@ import { useInView } from 'react-intersection-observer'
 import { type MessageContext, MessageProvider } from '@/contexts/message'
 import { useFormattedDate } from '@/hooks/use-formatted-date'
 import { useSession } from '@/lib/auth-client'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 
 import Link from '@/components/link'
 import UserName from '@/components/user/user-name'
@@ -49,8 +49,9 @@ const UpdatedDate = (props: UpdatedDateProps) => {
 }
 
 const Messages = () => {
-  const { status, data, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    api.guestbook.getInfiniteMessages.useInfiniteQuery(
+  const api = useTRPC()
+  const { status, data, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfiniteQuery(
+    api.guestbook.getInfiniteMessages.infiniteQueryOptions(
       {},
       {
         // tRPC 11.18 regression: without an explicit initialCursor the first
@@ -62,6 +63,7 @@ const Messages = () => {
         placeholderData: keepPreviousData
       }
     )
+  )
   const t = useTranslations()
 
   const { data: session } = useSession()

@@ -1,15 +1,18 @@
 'use client'
-
 import { flags } from '@isyuricunha/env'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { ClockIcon } from 'lucide-react'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useQuery } from '@tanstack/react-query'
 
 const CodingHours = () => {
-  const { status, data } = api.wakatime.get.useQuery(undefined, {
-    enabled: flags.stats
-  })
+  const api = useTRPC()
+  const { status, data } = useQuery(
+    api.wakatime.get.queryOptions(undefined, {
+      enabled: flags.stats
+    })
+  )
   const t = useTranslations()
 
   const hours = status === 'success' ? Math.round(data.seconds / 60 / 60) : 0

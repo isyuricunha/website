@@ -1,5 +1,4 @@
 'use client'
-
 import { useState } from 'react'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import {
@@ -14,7 +13,8 @@ import {
 } from '@isyuricunha/ui'
 import { Mail, ArrowLeft, CheckCircle2 } from 'lucide-react'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useMutation } from '@tanstack/react-query'
 
 interface ForgotPasswordDialogProps {
   open: boolean
@@ -22,18 +22,21 @@ interface ForgotPasswordDialogProps {
 }
 
 export default function ForgotPasswordDialog({ open, onOpenChange }: ForgotPasswordDialogProps) {
+  const api = useTRPC()
   const [email, setEmail] = useState('')
   const [isSuccess, setIsSuccess] = useState(false)
   const t = useTranslations()
 
-  const requestResetMutation = api.users.requestPasswordReset.useMutation({
-    onSuccess: () => {
-      setIsSuccess(true)
-    },
-    onError: (error) => {
-      toast.error(error.message || t('dialog.forgot-password.errors.send-failed'))
-    }
-  })
+  const requestResetMutation = useMutation(
+    api.users.requestPasswordReset.mutationOptions({
+      onSuccess: () => {
+        setIsSuccess(true)
+      },
+      onError: (error) => {
+        toast.error(error.message || t('dialog.forgot-password.errors.send-failed'))
+      }
+    })
+  )
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()

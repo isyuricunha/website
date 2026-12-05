@@ -1,5 +1,4 @@
 'use client'
-
 import { useEffect, useRef, useState } from 'react'
 import {
   Button,
@@ -24,7 +23,8 @@ import { Activity, AlertTriangle, Zap } from 'lucide-react'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { toast } from 'sonner'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useQueryClient, useQuery, useMutation } from '@tanstack/react-query'
 
 /* eslint-disable unicorn/no-nested-ternary -- Prettier removes the parentheses this rule requires; colocated loading/error/data branches keep each query state explicit. */
 
@@ -35,6 +35,7 @@ const is_time_range = (value: string): value is TimeRange => {
 }
 
 export default function MonitoringDashboard() {
+  const api = useTRPC()
   const t = useTranslations('admin.monitoring-dashboard')
   const [selectedTab, setSelectedTab] = useState('overview')
   const [timeRange, setTimeRange] = useState<TimeRange>('24h')
@@ -43,25 +44,29 @@ export default function MonitoringDashboard() {
   const hasSentPageViewRef = useRef(false)
   const snapshotInFlightRef = useRef(false)
 
-  const utils = api.useUtils()
+  const queryClient = useQueryClient()
 
   // Monitoring stats query
   const {
     data: monitoringStats,
     isLoading: statsLoading,
     isError: statsError
-  } = api.monitoring.getMonitoringStats.useQuery(undefined, { refetchInterval: 120_000 })
+  } = useQuery(
+    api.monitoring.getMonitoringStats.queryOptions(undefined, { refetchInterval: 120_000 })
+  )
 
   // Performance metrics query
   const {
     data: performanceMetrics,
     isLoading: metricsLoading,
     isError: metricsError
-  } = api.monitoring.getPerformanceMetrics.useQuery(
-    {
-      timeRange
-    },
-    { refetchInterval: 120_000 }
+  } = useQuery(
+    api.monitoring.getPerformanceMetrics.queryOptions(
+      {
+        timeRange
+      },
+      { refetchInterval: 120_000 }
+    )
   )
 
   // API usage query
@@ -69,11 +74,13 @@ export default function MonitoringDashboard() {
     data: apiUsage,
     isLoading: apiLoading,
     isError: apiError
-  } = api.monitoring.getApiUsage.useQuery(
-    {
-      timeRange
-    },
-    { refetchInterval: 120_000 }
+  } = useQuery(
+    api.monitoring.getApiUsage.queryOptions(
+      {
+        timeRange
+      },
+      { refetchInterval: 120_000 }
+    )
   )
 
   // Error tracking query
@@ -81,11 +88,13 @@ export default function MonitoringDashboard() {
     data: errorTracking,
     isLoading: errorsLoading,
     isError: errorsError
-  } = api.monitoring.getErrorTracking.useQuery(
-    {
-      timeRange
-    },
-    { refetchInterval: 120_000 }
+  } = useQuery(
+    api.monitoring.getErrorTracking.queryOptions(
+      {
+        timeRange
+      },
+      { refetchInterval: 120_000 }
+    )
   )
 
   // Resource usage query
@@ -93,11 +102,13 @@ export default function MonitoringDashboard() {
     data: resourceUsage,
     isLoading: resourceLoading,
     isError: resourceError
-  } = api.monitoring.getResourceUsage.useQuery(
-    {
-      timeRange
-    },
-    { refetchInterval: 120_000 }
+  } = useQuery(
+    api.monitoring.getResourceUsage.queryOptions(
+      {
+        timeRange
+      },
+      { refetchInterval: 120_000 }
+    )
   )
 
   // Analytics events query
@@ -105,51 +116,61 @@ export default function MonitoringDashboard() {
     data: analyticsEvents,
     isLoading: analyticsLoading,
     isError: analyticsError
-  } = api.monitoring.getAnalyticsEvents.useQuery(
-    {
-      timeRange
-    },
-    { refetchInterval: 120_000 }
+  } = useQuery(
+    api.monitoring.getAnalyticsEvents.queryOptions(
+      {
+        timeRange
+      },
+      { refetchInterval: 120_000 }
+    )
   )
 
   // Mutations
-  const recordAnalyticsEventMutation = api.monitoring.recordAnalyticsEvent.useMutation({
-    retry: false,
-    onSuccess: () => {
-      utils.monitoring.getAnalyticsEvents.invalidate()
-    }
-  })
+  const recordAnalyticsEventMutation = useMutation(
+    api.monitoring.recordAnalyticsEvent.mutationOptions({
+      retry: false,
+      onSuccess: () => {
+        queryClient.invalidateQueries(api.monitoring.getAnalyticsEvents.pathFilter())
+      }
+    })
+  )
 
-  const recordResourceSnapshotMutation = api.monitoring.recordResourceSnapshot.useMutation({
-    retry: false,
-    onSuccess: () => {
-      utils.monitoring.getResourceUsage.invalidate()
-    }
-  })
+  const recordResourceSnapshotMutation = useMutation(
+    api.monitoring.recordResourceSnapshot.mutationOptions({
+      retry: false,
+      onSuccess: () => {
+        queryClient.invalidateQueries(api.monitoring.getResourceUsage.pathFilter())
+      }
+    })
+  )
 
-  const resolveErrorMutation = api.monitoring.resolveError.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.error-resolved'))
+  const resolveErrorMutation = useMutation(
+    api.monitoring.resolveError.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.error-resolved'))
 
-      utils.monitoring.getErrorTracking.invalidate()
-      utils.monitoring.getMonitoringStats.invalidate()
-      utils.monitoring.getAlerts.invalidate()
-    },
-    onError: (error) => {
-      toast.error(t('messages.resolve-error-failed', { message: error.message }))
-    }
-  })
+        queryClient.invalidateQueries(api.monitoring.getErrorTracking.pathFilter())
+        queryClient.invalidateQueries(api.monitoring.getMonitoringStats.pathFilter())
+        queryClient.invalidateQueries(api.monitoring.getAlerts.pathFilter())
+      },
+      onError: (error) => {
+        toast.error(t('messages.resolve-error-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const resolveAllErrorsMutation = api.monitoring.resolveAllErrors.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.all-errors-resolved'))
-      utils.monitoring.getErrorTracking.invalidate()
-      utils.monitoring.getMonitoringStats.invalidate()
-    },
-    onError: (error) => {
-      toast.error(t('messages.resolve-all-errors-failed', { message: error.message }))
-    }
-  })
+  const resolveAllErrorsMutation = useMutation(
+    api.monitoring.resolveAllErrors.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.all-errors-resolved'))
+        queryClient.invalidateQueries(api.monitoring.getErrorTracking.pathFilter())
+        queryClient.invalidateQueries(api.monitoring.getMonitoringStats.pathFilter())
+      },
+      onError: (error) => {
+        toast.error(t('messages.resolve-all-errors-failed', { message: error.message }))
+      }
+    })
+  )
 
   useEffect(() => {
     if (hasSentPageViewRef.current) return

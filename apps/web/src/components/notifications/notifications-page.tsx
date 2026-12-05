@@ -1,5 +1,4 @@
 'use client'
-
 import { useTranslations } from '@isyuricunha/i18n/client'
 import {
   Badge,
@@ -13,34 +12,38 @@ import {
 import { Check, Bell } from 'lucide-react'
 import { useMemo, useState } from 'react'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import { useSession } from '@/lib/auth-client'
 import { useDialogsStore } from '@/store/dialogs'
+import { useQueryClient, useQuery, useMutation } from '@tanstack/react-query'
 
 const formatDateTime = (value: Date) => {
   return value.toLocaleString()
 }
 
 export default function NotificationsPage() {
+  const api = useTRPC()
   const t = useTranslations('component.notifications')
   const { data: session, isPending } = useSession()
   const { setIsSignInOpen } = useDialogsStore()
-  const utils = api.useUtils()
+  const queryClient = useQueryClient()
 
   const [unreadOnly, setUnreadOnly] = useState(false)
 
   const enabled = Boolean(session)
 
-  const { data, isLoading, isFetching } = api.communication.getNotifications.useQuery(
-    {
-      unreadOnly,
-      limit: 50,
-      offset: 0
-    },
-    {
-      enabled,
-      refetchOnWindowFocus: false
-    }
+  const { data, isLoading, isFetching } = useQuery(
+    api.communication.getNotifications.queryOptions(
+      {
+        unreadOnly,
+        limit: 50,
+        offset: 0
+      },
+      {
+        enabled,
+        refetchOnWindowFocus: false
+      }
+    )
   )
 
   const notifications = useMemo(() => {
@@ -51,17 +54,21 @@ export default function NotificationsPage() {
     return notifications.filter((n) => !n.read).length
   }, [notifications])
 
-  const markReadMutation = api.communication.markNotificationRead.useMutation({
-    onSuccess: async () => {
-      await utils.communication.getNotifications.invalidate()
-    }
-  })
+  const markReadMutation = useMutation(
+    api.communication.markNotificationRead.mutationOptions({
+      onSuccess: async () => {
+        await queryClient.invalidateQueries(api.communication.getNotifications.pathFilter())
+      }
+    })
+  )
 
-  const markAllReadMutation = api.communication.markAllNotificationsRead.useMutation({
-    onSuccess: async () => {
-      await utils.communication.getNotifications.invalidate()
-    }
-  })
+  const markAllReadMutation = useMutation(
+    api.communication.markAllNotificationsRead.mutationOptions({
+      onSuccess: async () => {
+        await queryClient.invalidateQueries(api.communication.getNotifications.pathFilter())
+      }
+    })
+  )
 
   if (isPending) return null
 

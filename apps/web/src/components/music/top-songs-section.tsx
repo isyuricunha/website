@@ -1,5 +1,4 @@
 'use client'
-
 import { useTranslations } from '@isyuricunha/i18n/client'
 import {
   Card,
@@ -12,14 +11,16 @@ import {
 import { PlayIcon } from 'lucide-react'
 import { useState } from 'react'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import TimeRangeToggle from './time-range-toggle'
 import { exportJson, exportTopTracksCsv } from '@/utils/exporters/music'
 
 import Link from '../link'
 import MusicImage from './music-image'
+import { useQuery } from '@tanstack/react-query'
 
 const TopSongsSection = () => {
+  const api = useTRPC()
   const t = useTranslations()
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [timeRange, setTimeRange] = useState<'short_term' | 'medium_term' | 'long_term'>(
@@ -31,7 +32,9 @@ const TopSongsSection = () => {
     refetch,
     isLoading,
     error
-  } = api.lastfm.getTopTracksByRange.useQuery({ time_range: timeRange }, { staleTime: 300_000 })
+  } = useQuery(
+    api.lastfm.getTopTracksByRange.queryOptions({ time_range: timeRange }, { staleTime: 300_000 })
+  )
 
   const handleRefresh = async () => {
     setIsRefreshing(true)

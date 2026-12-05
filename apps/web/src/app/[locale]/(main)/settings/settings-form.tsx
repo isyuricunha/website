@@ -1,5 +1,4 @@
 'use client'
-
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { useRouter } from '@isyuricunha/i18n/routing'
 import {
@@ -21,11 +20,13 @@ import { useMemo, useState } from 'react'
 
 import PrivacyControls from '@/components/account/privacy-controls'
 import { changeEmail, changePassword, updateUser, useSession } from '@/lib/auth-client'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import { getAvatarAbbreviation } from '@/utils/get-avatar-abbreviation'
 import { getDefaultImage } from '@/utils/get-default-image'
+import { useMutation } from '@tanstack/react-query'
 
 const SettingsForm = () => {
+  const api = useTRPC()
   type ProfileForm = {
     image: string
     bio: string
@@ -106,7 +107,7 @@ const SettingsForm = () => {
   const [isSavingEmail, setIsSavingEmail] = useState(false)
   const [isSavingPassword, setIsSavingPassword] = useState(false)
 
-  const avatarUploadUrlMutation = api.users.createAvatarUploadUrl.useMutation()
+  const avatarUploadUrlMutation = useMutation(api.users.createAvatarUploadUrl.mutationOptions())
 
   if (isPending) {
     return (

@@ -1,5 +1,4 @@
 'use client'
-
 import { useState } from 'react'
 import {
   Button,
@@ -31,10 +30,12 @@ import { Bell, Plus, Check, X, Clock, User, BarChart3 } from 'lucide-react'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { toast } from 'sonner'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import { getNotificationPageStats } from './admin-integrity'
+import { useQuery, useMutation } from '@tanstack/react-query'
 
 export default function NotificationManagement() {
+  const api = useTRPC()
   const t = useTranslations('admin.notification-management')
   const commonT = useTranslations('common')
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false)
@@ -45,36 +46,42 @@ export default function NotificationManagement() {
     isLoading,
     isError,
     refetch
-  } = api.communication.getAllNotifications.useQuery({
-    limit: 50,
-    offset: 0,
-    includeExpired: false
-  })
+  } = useQuery(
+    api.communication.getAllNotifications.queryOptions({
+      limit: 50,
+      offset: 0,
+      includeExpired: false
+    })
+  )
 
   const notificationStats = notifications
     ? getNotificationPageStats(notifications)
     : { total: 0, loaded: 0, unread: 0, readRate: 0, isPageScoped: true }
 
   // Mutations
-  const notificationMutation = api.communication.createNotification.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.created'))
-      setIsCreateDialogOpen(false)
-      refetch()
-    },
-    onError: (error: any) => {
-      toast.error(t('messages.create-failed', { message: error.message }))
-    }
-  })
+  const notificationMutation = useMutation(
+    api.communication.createNotification.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.created'))
+        setIsCreateDialogOpen(false)
+        refetch()
+      },
+      onError: (error: any) => {
+        toast.error(t('messages.create-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const markAsReadMutation = api.communication.adminMarkNotificationRead.useMutation({
-    onSuccess: () => {
-      refetch()
-    },
-    onError: (error: any) => {
-      toast.error(t('messages.mark-read-failed', { message: error.message }))
-    }
-  })
+  const markAsReadMutation = useMutation(
+    api.communication.adminMarkNotificationRead.mutationOptions({
+      onSuccess: () => {
+        refetch()
+      },
+      onError: (error: any) => {
+        toast.error(t('messages.mark-read-failed', { message: error.message }))
+      }
+    })
+  )
 
   const handleCreateNotification = (formData: FormData) => {
     const title = formData.get('title') as string

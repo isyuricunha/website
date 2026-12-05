@@ -1,5 +1,4 @@
 'use client'
-
 import { useMemo } from 'react'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import {
@@ -10,7 +9,8 @@ import {
   CardTitle,
   Skeleton
 } from '@isyuricunha/ui'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useQuery } from '@tanstack/react-query'
 
 // Day keys for i18n lookups (Sun..Sat)
 const dayKeys: Array<'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat'> = [
@@ -35,6 +35,7 @@ const cellColors = (v: number, max: number) => {
 }
 
 const ListeningHeatmap = () => {
+  const api = useTRPC()
   const t = useTranslations()
   const td = (key: string) => (t as any)(key) as string
   const {
@@ -43,7 +44,7 @@ const ListeningHeatmap = () => {
     error,
     refetch,
     isRefetching
-  } = api.lastfm.getRecentlyPlayed.useQuery(undefined, { staleTime: 300_000 })
+  } = useQuery(api.lastfm.getRecentlyPlayed.queryOptions(undefined, { staleTime: 300_000 }))
 
   // Aggregate plays per weekday (0=Sun..6=Sat) for a simpler, compact heatmap
   const { byDay, max } = useMemo(() => {

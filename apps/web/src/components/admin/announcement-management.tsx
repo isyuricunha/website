@@ -1,5 +1,4 @@
 'use client'
-
 import { useRef, useState } from 'react'
 import {
   Button,
@@ -50,8 +49,9 @@ import {
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { toast } from 'sonner'
 import { cn } from '@isyuricunha/utils'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import { getAnnouncementUi } from '@/lib/announcement-ui'
+import { useQuery, useMutation } from '@tanstack/react-query'
 
 interface EditAnnouncementData {
   id: string
@@ -86,6 +86,7 @@ const ANNOUNCEMENT_LOCALES = [
 ] as const
 
 export default function AnnouncementManagement() {
+  const api = useTRPC()
   const t = useTranslations('admin.announcement-management')
   const commonT = useTranslations('common')
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false)
@@ -109,20 +110,24 @@ export default function AnnouncementManagement() {
     data: announcements,
     isLoading,
     refetch
-  } = api.announcements.getAnnouncements.useQuery(
-    {
-      adminView: true
-    },
-    {
-      staleTime: 30_000
-    }
+  } = useQuery(
+    api.announcements.getAnnouncements.queryOptions(
+      {
+        adminView: true
+      },
+      {
+        staleTime: 30_000
+      }
+    )
   )
 
-  const translateMutation = api.announcements.translateAnnouncement.useMutation({
-    onError: (error) => {
-      toast.error(t('messages.translate-failed', { message: error.message }))
-    }
-  })
+  const translateMutation = useMutation(
+    api.announcements.translateAnnouncement.mutationOptions({
+      onError: (error) => {
+        toast.error(t('messages.translate-failed', { message: error.message }))
+      }
+    })
+  )
 
   const handleTranslateAll = async (
     titleRef: React.RefObject<HTMLInputElement | null>,
@@ -175,46 +180,54 @@ export default function AnnouncementManagement() {
     }
   }
 
-  const { data: analytics } = api.announcements.getAnnouncementAnalytics.useQuery(
-    {},
-    {
-      staleTime: 30_000
-    }
+  const { data: analytics } = useQuery(
+    api.announcements.getAnnouncementAnalytics.queryOptions(
+      {},
+      {
+        staleTime: 30_000
+      }
+    )
   )
 
   // Mutations
-  const announcementCreateMutation = api.announcements.createAnnouncement.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.created'))
-      setIsCreateDialogOpen(false)
-      refetch()
-    },
-    onError: (error) => {
-      toast.error(t('messages.create-failed', { message: error.message }))
-    }
-  })
+  const announcementCreateMutation = useMutation(
+    api.announcements.createAnnouncement.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.created'))
+        setIsCreateDialogOpen(false)
+        refetch()
+      },
+      onError: (error) => {
+        toast.error(t('messages.create-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const updateMutation = api.announcements.updateAnnouncement.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.updated'))
-      setIsEditDialogOpen(false)
-      setEditingAnnouncement(null)
-      refetch()
-    },
-    onError: (error) => {
-      toast.error(t('messages.update-failed', { message: error.message }))
-    }
-  })
+  const updateMutation = useMutation(
+    api.announcements.updateAnnouncement.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.updated'))
+        setIsEditDialogOpen(false)
+        setEditingAnnouncement(null)
+        refetch()
+      },
+      onError: (error) => {
+        toast.error(t('messages.update-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const announcementDeleteMutation = api.announcements.deleteAnnouncement.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.deleted'))
-      refetch()
-    },
-    onError: (error) => {
-      toast.error(t('messages.delete-failed', { message: error.message }))
-    }
-  })
+  const announcementDeleteMutation = useMutation(
+    api.announcements.deleteAnnouncement.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.deleted'))
+        refetch()
+      },
+      onError: (error) => {
+        toast.error(t('messages.delete-failed', { message: error.message }))
+      }
+    })
+  )
 
   const handleCreateAnnouncement = (formData: FormData) => {
     const title = formData.get('title') as string

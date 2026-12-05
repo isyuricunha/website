@@ -1,5 +1,4 @@
 'use client'
-
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { Button } from '@isyuricunha/ui'
 import { useEffect } from 'react'
@@ -7,18 +6,20 @@ import { useInView } from 'react-intersection-observer'
 
 import Link from '@/components/link'
 import { useFormattedDate } from '@/hooks/use-formatted-date'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useInfiniteQuery } from '@tanstack/react-query'
 
 type UserCommentsProps = {
   handle: string
 }
 
 const UserComments = (props: UserCommentsProps) => {
+  const api = useTRPC()
   const { handle } = props
   const t = useTranslations()
 
-  const { data, status, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    api.users.getInfiniteUserComments.useInfiniteQuery(
+  const { data, status, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfiniteQuery(
+    api.users.getInfiniteUserComments.infiniteQueryOptions(
       {
         handle,
         limit: 10
@@ -27,6 +28,7 @@ const UserComments = (props: UserCommentsProps) => {
         getNextPageParam: (lastPage) => lastPage.nextCursor
       }
     )
+  )
 
   const { ref, inView } = useInView()
 

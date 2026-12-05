@@ -1,5 +1,4 @@
 'use client'
-
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { useEffect } from 'react'
 import { useInView } from 'react-intersection-observer'
@@ -7,19 +6,21 @@ import { useInView } from 'react-intersection-observer'
 import { useCommentContext } from '@/contexts/comment'
 import { useCommentsContext } from '@/contexts/comments'
 import { useCommentParams } from '@/hooks/use-comment-params'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 
 import Comment from './comment'
 import CommentLoader from './comment-loader'
+import { useInfiniteQuery } from '@tanstack/react-query'
 
 const CommentReplies = () => {
+  const api = useTRPC()
   const { comment, isOpenReplies, setIsOpenReplies } = useCommentContext()
   const { slug } = useCommentsContext()
   const [params] = useCommentParams()
   const t = useTranslations()
 
-  const { status, data, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    api.comments.getInfiniteComments.useInfiniteQuery(
+  const { status, data, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfiniteQuery(
+    api.comments.getInfiniteComments.infiniteQueryOptions(
       {
         slug,
         sort: 'oldest',
@@ -32,6 +33,7 @@ const CommentReplies = () => {
         enabled: isOpenReplies
       }
     )
+  )
 
   const { ref, inView } = useInView()
 

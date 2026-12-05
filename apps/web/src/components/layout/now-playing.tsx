@@ -1,16 +1,19 @@
 'use client'
-
 import { useTranslations } from '@isyuricunha/i18n/client'
 
 import { Music } from 'lucide-react'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 
 import Link from '../link'
+import { useQuery } from '@tanstack/react-query'
 
 const NowPlaying = () => {
-  const { status, data } = api.lastfm.get.useQuery(undefined, {
-    staleTime: 1000 * 60
-  })
+  const api = useTRPC()
+  const { status, data } = useQuery(
+    api.lastfm.get.queryOptions(undefined, {
+      staleTime: 1000 * 60
+    })
+  )
   const t = useTranslations()
 
   const isPlaying = status === 'success' && data.isPlaying && data.songUrl

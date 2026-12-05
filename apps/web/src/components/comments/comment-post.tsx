@@ -1,5 +1,4 @@
 'use client'
-
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { Button, toast } from '@isyuricunha/ui'
 import { SendIcon } from 'lucide-react'
@@ -7,10 +6,11 @@ import { useSyncExternalStore, useState } from 'react'
 
 import { useCommentsContext } from '@/contexts/comments'
 import { useSession } from '@/lib/auth-client'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 
 import CommentEditor from './comment-editor'
 import UnauthorizedOverlay from './unauthorized-overlay'
+import { useQueryClient, useMutation } from '@tanstack/react-query'
 
 function noopUnsubscribe() {
   return
@@ -20,6 +20,7 @@ const getClientMountedSnapshot = () => true
 const getServerMountedSnapshot = () => false
 
 const CommentPost = () => {
+  const api = useTRPC()
   const { slug } = useCommentsContext()
   const [content, setContent] = useState('')
   const isMounted = useSyncExternalStore(
@@ -28,17 +29,19 @@ const CommentPost = () => {
     getServerMountedSnapshot
   )
   const { data: session, isPending } = useSession()
-  const utils = api.useUtils()
+  const queryClient = useQueryClient()
   const t = useTranslations()
 
-  const commentsMutation = api.comments.post.useMutation({
-    onSuccess: () => {
-      setContent('')
-      toast.success(t('blog.comments.comment-posted'))
-    },
-    onError: (error) => toast.error(error.message),
-    onSettled: () => utils.comments.invalidate()
-  })
+  const commentsMutation = useMutation(
+    api.comments.post.mutationOptions({
+      onSuccess: () => {
+        setContent('')
+        toast.success(t('blog.comments.comment-posted'))
+      },
+      onError: (error) => toast.error(error.message),
+      onSettled: () => queryClient.invalidateQueries(api.comments.pathFilter())
+    })
+  )
 
   const submitComment = () => {
     if (!content) {

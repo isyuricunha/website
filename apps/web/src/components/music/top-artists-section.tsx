@@ -1,5 +1,4 @@
 'use client'
-
 import { useTranslations } from '@isyuricunha/i18n/client'
 import {
   Card,
@@ -12,12 +11,13 @@ import {
 import { UserIcon, Grid3X3, List, Shuffle } from 'lucide-react'
 import { useState, useMemo, useSyncExternalStore } from 'react'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import TimeRangeToggle from './time-range-toggle'
 import { exportJson, exportTopArtistsCsv } from '@/utils/exporters/music'
 
 import Link from '../link'
 import MusicImage from './music-image'
+import { useQuery } from '@tanstack/react-query'
 
 function noopUnsubscribe() {
   return
@@ -36,6 +36,7 @@ const getStableShuffleRank = (value: string) => {
 }
 
 const TopArtistsSection = () => {
+  const api = useTRPC()
   const t = useTranslations()
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list')
@@ -54,7 +55,9 @@ const TopArtistsSection = () => {
     refetch,
     isLoading,
     error
-  } = api.lastfm.getTopArtistsByRange.useQuery({ time_range: timeRange }, { staleTime: 300_000 })
+  } = useQuery(
+    api.lastfm.getTopArtistsByRange.queryOptions({ time_range: timeRange }, { staleTime: 300_000 })
+  )
 
   type Artist = NonNullable<typeof artists>[number]
 

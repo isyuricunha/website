@@ -1,5 +1,4 @@
 'use client'
-
 import NumberFlow, { continuous } from '@number-flow/react'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { BlurImage, Skeleton } from '@isyuricunha/ui'
@@ -11,12 +10,14 @@ import SocialShare from '@/components/social-share'
 import { BlogCoverImage } from '@/components/ui/optimized-image'
 import { usePostContext } from '@/contexts/post'
 import { useFormattedDate } from '@/hooks/use-formatted-date'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useQueryClient, useMutation, useQuery } from '@tanstack/react-query'
 
 const Header = () => {
+  const api = useTRPC()
   const { date, title, slug } = usePostContext()
   const formattedDate = useFormattedDate(date)
-  const utils = api.useUtils()
+  const queryClient = useQueryClient()
   const t = useTranslations()
 
   const share_hashtags = t('blog.share.hashtags')
@@ -24,17 +25,23 @@ const Header = () => {
     .map((tag) => tag.trim())
     .filter(Boolean)
 
-  const incrementMutation = api.views.increment.useMutation({
-    onSettled: () => utils.views.get.invalidate()
-  })
+  const incrementMutation = useMutation(
+    api.views.increment.mutationOptions({
+      onSettled: () => queryClient.invalidateQueries(api.views.get.pathFilter())
+    })
+  )
 
-  const viewsCountQuery = api.views.get.useQuery({
-    slug
-  })
+  const viewsCountQuery = useQuery(
+    api.views.get.queryOptions({
+      slug
+    })
+  )
 
-  const commentsCountQuery = api.comments.getTotalCommentsCount.useQuery({
-    slug
-  })
+  const commentsCountQuery = useQuery(
+    api.comments.getTotalCommentsCount.queryOptions({
+      slug
+    })
+  )
 
   const incrementedRef = useRef(false)
 

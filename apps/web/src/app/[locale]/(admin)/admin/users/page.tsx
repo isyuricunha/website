@@ -1,14 +1,15 @@
 'use client'
-
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { DataTableSkeleton } from '@isyuricunha/ui'
 
 import AdminPageHeader from '@/components/admin/admin-page-header'
 import UsersTable from '@/components/admin/users-table'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useQuery } from '@tanstack/react-query'
 
 const Page = () => {
-  const { status, data } = api.users.getUsers.useQuery()
+  const api = useTRPC()
+  const { status, data } = useQuery(api.users.getUsers.queryOptions())
   const t = useTranslations()
 
   const isSuccess = status === 'success'

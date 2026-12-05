@@ -1,5 +1,4 @@
 'use client'
-
 /**
 Inspired by: https://framer.university/resources/like-button-component
 */
@@ -10,46 +9,50 @@ import { motion } from 'motion/react'
 import { useState } from 'react'
 import { useDebouncedCallback } from 'use-debounce'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useQueryClient, useQuery, useMutation } from '@tanstack/react-query'
 
 type LikeButtonProps = {
   slug: string
 }
 
 const LikeButton = (props: LikeButtonProps) => {
+  const api = useTRPC()
   const { slug } = props
   const [cacheCount, setCacheCount] = useState(0)
-  const utils = api.useUtils()
+  const queryClient = useQueryClient()
   const t = useTranslations()
 
   const queryKey = { slug }
 
-  const { status, data } = api.likes.get.useQuery(queryKey)
-  const likesMutation = api.likes.patch.useMutation({
-    onMutate: async (newData) => {
-      await utils.likes.get.cancel(queryKey)
+  const { status, data } = useQuery(api.likes.get.queryOptions(queryKey))
+  const likesMutation = useMutation(
+    api.likes.patch.mutationOptions({
+      onMutate: async (newData) => {
+        await queryClient.cancelQueries(api.likes.get.queryFilter(queryKey))
 
-      const previousData = utils.likes.get.getData(queryKey)
+        const previousData = queryClient.getQueryData(api.likes.get.queryKey(queryKey))
 
-      utils.likes.get.setData(queryKey, (old) => {
-        if (!old) return old
+        queryClient.setQueryData(api.likes.get.queryKey(queryKey), (old) => {
+          if (!old) return old
 
-        return {
-          ...old,
-          likes: old.likes + newData.value,
-          currentUserLikes: old.currentUserLikes + newData.value
+          return {
+            ...old,
+            likes: old.likes + newData.value,
+            currentUserLikes: old.currentUserLikes + newData.value
+          }
+        })
+
+        return { previousData }
+      },
+      onError: (_, __, ctx) => {
+        if (ctx?.previousData) {
+          queryClient.setQueryData(api.likes.get.queryKey(queryKey), ctx.previousData)
         }
-      })
-
-      return { previousData }
-    },
-    onError: (_, __, ctx) => {
-      if (ctx?.previousData) {
-        utils.likes.get.setData(queryKey, ctx.previousData)
-      }
-    },
-    onSettled: () => utils.likes.get.invalidate()
-  })
+      },
+      onSettled: () => queryClient.invalidateQueries(api.likes.get.pathFilter())
+    })
+  )
 
   const onLikeSaving = useDebouncedCallback((value: number) => {
     likesMutation.mutate({ slug, value })

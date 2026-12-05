@@ -1,29 +1,32 @@
 'use client'
-
 import { useLocale, useTranslations } from '@isyuricunha/i18n/client'
 import { Card, CardContent, CardHeader, CardTitle } from '@isyuricunha/ui'
 import { BookOpenIcon, EyeIcon, HeartIcon } from 'lucide-react'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import { getLocalizedPath } from '@/utils/get-localized-path'
 
 import Link from '../link'
+import { useQuery } from '@tanstack/react-query'
 
 const RecapContent = () => {
+  const api = useTRPC()
   const t = useTranslations()
   const locale = useLocale()
 
-  const { data: summary } = api.recap.summary.useQuery(undefined, { staleTime: 300_000 })
+  const { data: summary } = useQuery(
+    api.recap.summary.queryOptions(undefined, { staleTime: 300_000 })
+  )
   const {
     data: topViewed,
     isLoading: viewedLoading,
     error: viewedError
-  } = api.recap.topViewed.useQuery({ locale, limit: 5 }, { staleTime: 300_000 })
+  } = useQuery(api.recap.topViewed.queryOptions({ locale, limit: 5 }, { staleTime: 300_000 }))
   const {
     data: topLiked,
     isLoading: likedLoading,
     error: likedError
-  } = api.recap.topLiked.useQuery({ locale, limit: 5 }, { staleTime: 300_000 })
+  } = useQuery(api.recap.topLiked.queryOptions({ locale, limit: 5 }, { staleTime: 300_000 }))
 
   const renderPostList = (
     isLoading: boolean,

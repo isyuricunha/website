@@ -1,16 +1,19 @@
 'use client'
-
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { Card, CardContent, CardHeader, CardTitle } from '@isyuricunha/ui'
 import { CodeIcon } from 'lucide-react'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useQuery } from '@tanstack/react-query'
 
 const RecapCoding = () => {
+  const api = useTRPC()
   const t = useTranslations()
-  const { data, isLoading, error } = api.wakatime.getStats.useQuery(undefined, {
-    staleTime: 300_000
-  })
+  const { data, isLoading, error } = useQuery(
+    api.wakatime.getStats.queryOptions(undefined, {
+      staleTime: 300_000
+    })
+  )
 
   let body: React.ReactNode
 

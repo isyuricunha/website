@@ -1,5 +1,4 @@
 'use client'
-
 import { useMemo, useState } from 'react'
 import {
   Button,
@@ -27,14 +26,16 @@ import { AlertTriangle, Shield, Users, Lock } from 'lucide-react'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { toast } from 'sonner'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import ConfirmationDialog from './confirmation-dialog'
+import { useQueryClient, useQuery, useMutation } from '@tanstack/react-query'
 
 /* eslint-disable unicorn/no-nested-ternary -- Prettier removes the parentheses this rule requires; colocated loading/error/data branches keep each query state explicit. */
 
 const all_categories_value = 'all'
 
 export default function SecurityManagement() {
+  const api = useTRPC()
   type SecuritySetting = {
     id: string
     key: string
@@ -73,99 +74,109 @@ export default function SecurityManagement() {
     }
   })
 
-  const utils = api.useUtils()
+  const queryClient = useQueryClient()
 
   // Security stats query
   const {
     data: securityStats,
     isLoading: statsLoading,
     isError: statsError
-  } = api.security.getSecurityStats.useQuery()
+  } = useQuery(api.security.getSecurityStats.queryOptions())
 
   // Security events query
   const {
     data: securityEvents,
     isLoading: eventsLoading,
     isError: eventsError
-  } = api.security.getSecurityEvents.useQuery({
-    limit: 10
-  })
+  } = useQuery(
+    api.security.getSecurityEvents.queryOptions({
+      limit: 10
+    })
+  )
 
   // IP access rules query
   const {
     data: ipRules,
     isLoading: ipRulesLoading,
     isError: ipRulesError
-  } = api.security.getIpAccessRules.useQuery()
+  } = useQuery(api.security.getIpAccessRules.queryOptions())
 
   // Login attempts query
   const {
     data: loginAttempts,
     isLoading: attemptsLoading,
     isError: attemptsError
-  } = api.security.getLoginAttempts.useQuery()
+  } = useQuery(api.security.getLoginAttempts.queryOptions())
 
   // Account lockouts query - get all active lockouts for admin view
   const {
     data: lockouts,
     isLoading: lockoutsLoading,
     isError: lockoutsError
-  } = api.security.getAccountLockouts.useQuery({})
+  } = useQuery(api.security.getAccountLockouts.queryOptions({}))
 
   const {
     data: securitySettings,
     isLoading: settingsLoading,
     isError: settingsError
-  } = api.security.getSecuritySettings.useQuery()
+  } = useQuery(api.security.getSecuritySettings.queryOptions())
 
   // Mutations
-  const ipRuleAdditionMutation = api.security.addIpAccessRule.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.ip-rule-added'))
-      utils.security.getIpAccessRules.invalidate()
-      utils.security.getSecurityEvents.invalidate()
-      utils.security.getSecurityStats.invalidate()
-    },
-    onError: (error) => {
-      toast.error(t('messages.ip-rule-failed', { message: error.message }))
-    }
-  })
+  const ipRuleAdditionMutation = useMutation(
+    api.security.addIpAccessRule.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.ip-rule-added'))
+        queryClient.invalidateQueries(api.security.getIpAccessRules.pathFilter())
+        queryClient.invalidateQueries(api.security.getSecurityEvents.pathFilter())
+        queryClient.invalidateQueries(api.security.getSecurityStats.pathFilter())
+      },
+      onError: (error) => {
+        toast.error(t('messages.ip-rule-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const resolveEventMutation = api.security.resolveSecurityEvent.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.event-resolved'))
-      utils.security.getSecurityEvents.invalidate()
-      utils.security.getSecurityStats.invalidate()
-    },
-    onError: (error) => {
-      toast.error(t('messages.event-resolve-failed', { message: error.message }))
-    }
-  })
+  const resolveEventMutation = useMutation(
+    api.security.resolveSecurityEvent.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.event-resolved'))
+        queryClient.invalidateQueries(api.security.getSecurityEvents.pathFilter())
+        queryClient.invalidateQueries(api.security.getSecurityStats.pathFilter())
+      },
+      onError: (error) => {
+        toast.error(t('messages.event-resolve-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const unlockAccountMutation = api.security.unlockAccount.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.account-unlocked'))
-      utils.security.getAccountLockouts.invalidate()
-      utils.security.getSecurityStats.invalidate()
-      utils.security.getSecurityEvents.invalidate()
-    },
-    onError: (error) => {
-      toast.error(t('messages.account-unlock-failed', { message: error.message }))
-    }
-  })
+  const unlockAccountMutation = useMutation(
+    api.security.unlockAccount.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.account-unlocked'))
+        queryClient.invalidateQueries(api.security.getAccountLockouts.pathFilter())
+        queryClient.invalidateQueries(api.security.getSecurityStats.pathFilter())
+        queryClient.invalidateQueries(api.security.getSecurityEvents.pathFilter())
+      },
+      onError: (error) => {
+        toast.error(t('messages.account-unlock-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const updateSecuritySettingMutation = api.security.updateSecuritySetting.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.setting-updated'))
-      setEditingSettingKey(null)
-      utils.security.getSecuritySettings.invalidate()
-      utils.security.getSecurityEvents.invalidate()
-      utils.security.getSecurityStats.invalidate()
-    },
-    onError: (error) => {
-      toast.error(t('messages.setting-update-failed', { message: error.message }))
-    }
-  })
+  const updateSecuritySettingMutation = useMutation(
+    api.security.updateSecuritySetting.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.setting-updated'))
+        setEditingSettingKey(null)
+        queryClient.invalidateQueries(api.security.getSecuritySettings.pathFilter())
+        queryClient.invalidateQueries(api.security.getSecurityEvents.pathFilter())
+        queryClient.invalidateQueries(api.security.getSecurityStats.pathFilter())
+      },
+      onError: (error) => {
+        toast.error(t('messages.setting-update-failed', { message: error.message }))
+      }
+    })
+  )
 
   const categories = useMemo(() => {
     const keys = Object.keys(securitySettings?.settings ?? {})

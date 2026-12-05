@@ -1,5 +1,4 @@
 'use client'
-
 import type { GetUsersOutput } from '@/trpc/routers/users'
 
 import { type ColumnDef, useTable } from '@tanstack/react-table'
@@ -34,11 +33,12 @@ import {
 import { useMemo, useState } from 'react'
 
 import { useDebounceSearch } from '@/hooks/use-debounced-search'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import { exportToCSV, USER_EXPORT_COLUMNS } from '@/utils/csv-export'
 
 import ConfirmationDialog from './confirmation-dialog'
 import UserEditModal from './user-edit-modal'
+import { useQueryClient, useMutation } from '@tanstack/react-query'
 
 type User = GetUsersOutput['users'][number]
 
@@ -47,9 +47,10 @@ type UsersTableProps = {
 }
 
 const UsersTable = (props: UsersTableProps) => {
+  const api = useTRPC()
   const { data } = props
   const t = useTranslations()
-  const utils = api.useUtils()
+  const queryClient = useQueryClient()
   const [editingUser, setEditingUser] = useState<User | null>(null)
   const [editModalOpen, setEditModalOpen] = useState(false)
   const [confirmDialog, setConfirmDialog] = useState<{
@@ -82,44 +83,52 @@ const UsersTable = (props: UsersTableProps) => {
     }
   ]
 
-  const userDeletionMutation = api.users.deleteUser.useMutation({
-    onSuccess: () => {
-      toast.success(t('admin.table.users.delete-success'))
-      utils.users.getUsers.invalidate()
-    },
-    onError: () => {
-      toast.error(t('admin.table.users.delete-error'))
-    }
-  })
+  const userDeletionMutation = useMutation(
+    api.users.deleteUser.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('admin.table.users.delete-success'))
+        queryClient.invalidateQueries(api.users.getUsers.pathFilter())
+      },
+      onError: () => {
+        toast.error(t('admin.table.users.delete-error'))
+      }
+    })
+  )
 
-  const banUserMutation = api.users.banUser.useMutation({
-    onSuccess: () => {
-      toast.success(t('admin.table.users.ban-success'))
-      utils.users.getUsers.invalidate()
-    },
-    onError: () => {
-      toast.error(t('admin.table.users.ban-error'))
-    }
-  })
+  const banUserMutation = useMutation(
+    api.users.banUser.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('admin.table.users.ban-success'))
+        queryClient.invalidateQueries(api.users.getUsers.pathFilter())
+      },
+      onError: () => {
+        toast.error(t('admin.table.users.ban-error'))
+      }
+    })
+  )
 
-  const unbanUserMutation = api.users.unbanUser.useMutation({
-    onSuccess: () => {
-      toast.success(t('admin.table.users.unban-success'))
-      utils.users.getUsers.invalidate()
-    },
-    onError: () => {
-      toast.error(t('admin.table.users.unban-error'))
-    }
-  })
+  const unbanUserMutation = useMutation(
+    api.users.unbanUser.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('admin.table.users.unban-success'))
+        queryClient.invalidateQueries(api.users.getUsers.pathFilter())
+      },
+      onError: () => {
+        toast.error(t('admin.table.users.unban-error'))
+      }
+    })
+  )
 
-  const resetPasswordMutation = api.users.sendPasswordReset.useMutation({
-    onSuccess: () => {
-      toast.success(t('admin.table.users.reset-password-success'))
-    },
-    onError: () => {
-      toast.error(t('admin.table.users.reset-password-error'))
-    }
-  })
+  const resetPasswordMutation = useMutation(
+    api.users.sendPasswordReset.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('admin.table.users.reset-password-success'))
+      },
+      onError: () => {
+        toast.error(t('admin.table.users.reset-password-error'))
+      }
+    })
+  )
 
   // Filter data based on search term
   const filteredData = useMemo(() => {

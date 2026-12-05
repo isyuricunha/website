@@ -1,5 +1,4 @@
 'use client'
-
 import type { GetCommentsOutput } from '@/trpc/routers/comments'
 
 import { type ColumnDef, useTable } from '@tanstack/react-table'
@@ -21,10 +20,11 @@ import {
 import { useState, useMemo } from 'react'
 import { MoreHorizontalIcon, TrashIcon, Download, Search, X } from 'lucide-react'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import { useDebounceSearch } from '@/hooks/use-debounced-search'
 import { exportToCSV, COMMENT_EXPORT_COLUMNS } from '@/utils/csv-export'
 import ConfirmationDialog from './confirmation-dialog'
+import { useQueryClient, useMutation } from '@tanstack/react-query'
 
 type Comment = GetCommentsOutput['comments'][number]
 
@@ -33,9 +33,10 @@ type CommentsTableProps = {
 }
 
 const CommentsTable = (props: CommentsTableProps) => {
+  const api = useTRPC()
   const { data } = props
   const t = useTranslations()
-  const utils = api.useUtils()
+  const queryClient = useQueryClient()
   const [confirmDialog, setConfirmDialog] = useState<{
     open: boolean
     title: string
@@ -46,15 +47,17 @@ const CommentsTable = (props: CommentsTableProps) => {
 
   const { searchTerm, debouncedSearchTerm, updateSearchTerm, clearSearch } = useDebounceSearch()
 
-  const commentDeleteMutation = api.comments.deleteComment.useMutation({
-    onSuccess: () => {
-      toast.success(t('admin.table.comments.delete-success'))
-      utils.comments.getComments.invalidate()
-    },
-    onError: () => {
-      toast.error(t('admin.table.comments.delete-error'))
-    }
-  })
+  const commentDeleteMutation = useMutation(
+    api.comments.deleteComment.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('admin.table.comments.delete-success'))
+        queryClient.invalidateQueries(api.comments.getComments.pathFilter())
+      },
+      onError: () => {
+        toast.error(t('admin.table.comments.delete-error'))
+      }
+    })
+  )
 
   // Filter data based on search term
   const filteredData = useMemo(() => {

@@ -1,11 +1,10 @@
 'use client'
-
 import { useEffect } from 'react'
 import { useLocale, useTranslations } from '@isyuricunha/i18n/client'
 import { toast } from 'sonner'
 import { X } from 'lucide-react'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import { getAnnouncementUi } from '@/lib/announcement-ui'
 import { getAnnouncementToastDurationMs, isUrgentAnnouncement } from '@/lib/announcement-priority'
 import {
@@ -16,22 +15,26 @@ import {
   getShownAnnouncementToastIds,
   getViewedAnnouncementIds
 } from '@/utils/announcement-storage'
+import { useQuery, useMutation } from '@tanstack/react-query'
 
 export default function AnnouncementToast() {
+  const api = useTRPC()
   const t_announcement = useTranslations('component.announcement-toast')
   const locale = useLocale()
 
   // Get urgent announcements (priority >= 3)
-  const { data: announcementsData } = api.announcements.getAnnouncements.useQuery({
-    active: true,
-    adminView: false,
-    locale
-  })
+  const { data: announcementsData } = useQuery(
+    api.announcements.getAnnouncements.queryOptions({
+      active: true,
+      adminView: false,
+      locale
+    })
+  )
 
-  const markViewedMutation = api.announcements.markAnnouncementViewed.useMutation()
+  const markViewedMutation = useMutation(api.announcements.markAnnouncementViewed.mutationOptions())
 
   // Dismiss announcement mutation
-  const dismissMutation = api.announcements.dismissAnnouncement.useMutation()
+  const dismissMutation = useMutation(api.announcements.dismissAnnouncement.mutationOptions())
 
   useEffect(() => {
     if (!announcementsData?.announcements) return

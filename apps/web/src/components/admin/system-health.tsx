@@ -1,5 +1,4 @@
 'use client'
-
 import { useMemo, useState, useEffect, useRef } from 'react'
 import {
   Button,
@@ -26,58 +25,66 @@ import {
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { toast } from 'sonner'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useQueryClient, useQuery, useMutation } from '@tanstack/react-query'
 
 export const SystemHealthDashboard = () => {
+  const api = useTRPC()
   const t = useTranslations('admin.system-health')
   const [autoRefresh, setAutoRefresh] = useState(false)
   const [selected_check_type, set_selected_check_type] = useState<string>('all')
   const refreshIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const [lastCheckedAt, setLastCheckedAt] = useState(() => new Date().toLocaleString())
 
-  const utils = api.useUtils()
+  const queryClient = useQueryClient()
 
   // Fetch system health
   const {
     data: healthData,
     isLoading: healthLoading,
     refetch: refetchHealth
-  } = api.system.getSystemHealth.useQuery()
+  } = useQuery(api.system.getSystemHealth.queryOptions())
 
   // Fetch system stats
   const {
     data: statsData,
     isLoading: statsLoading,
     refetch: refetchStats
-  } = api.system.getSystemStats.useQuery()
+  } = useQuery(api.system.getSystemStats.queryOptions())
 
   // Fetch error logs
-  const { data: errorLogs, refetch: refetchErrors } = api.system.getErrorLogs.useQuery({
-    resolved: false,
-    limit: 10
-  })
+  const { data: errorLogs, refetch: refetchErrors } = useQuery(
+    api.system.getErrorLogs.queryOptions({
+      resolved: false,
+      limit: 10
+    })
+  )
 
-  const resolveErrorMutation = api.system.resolveError.useMutation({
-    onSuccess: async () => {
-      toast.success(t('messages.error-resolved'))
-      await utils.system.getErrorLogs.invalidate()
-      await utils.system.getSystemStats.invalidate()
-    },
-    onError: (error) => {
-      toast.error(t('messages.resolve-error-failed', { message: error.message }))
-    }
-  })
+  const resolveErrorMutation = useMutation(
+    api.system.resolveError.mutationOptions({
+      onSuccess: async () => {
+        toast.success(t('messages.error-resolved'))
+        await queryClient.invalidateQueries(api.system.getErrorLogs.pathFilter())
+        await queryClient.invalidateQueries(api.system.getSystemStats.pathFilter())
+      },
+      onError: (error) => {
+        toast.error(t('messages.resolve-error-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const resolveAllErrorsMutation = api.system.resolveAllErrors.useMutation({
-    onSuccess: async () => {
-      toast.success(t('messages.all-errors-resolved'))
-      await utils.system.getErrorLogs.invalidate()
-      await utils.system.getSystemStats.invalidate()
-    },
-    onError: (error) => {
-      toast.error(t('messages.resolve-all-errors-failed', { message: error.message }))
-    }
-  })
+  const resolveAllErrorsMutation = useMutation(
+    api.system.resolveAllErrors.mutationOptions({
+      onSuccess: async () => {
+        toast.success(t('messages.all-errors-resolved'))
+        await queryClient.invalidateQueries(api.system.getErrorLogs.pathFilter())
+        await queryClient.invalidateQueries(api.system.getSystemStats.pathFilter())
+      },
+      onError: (error) => {
+        toast.error(t('messages.resolve-all-errors-failed', { message: error.message }))
+      }
+    })
+  )
 
   // Auto-refresh functionality
   useEffect(() => {

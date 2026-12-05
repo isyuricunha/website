@@ -1,5 +1,4 @@
 'use client'
-
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { X, Bell } from 'lucide-react'
 import {
@@ -13,7 +12,7 @@ import {
 } from '@isyuricunha/ui'
 import { useLocale, useTranslations } from '@isyuricunha/i18n/client'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import { getAnnouncementUi } from '@/lib/announcement-ui'
 import { hasHighPriorityBadge } from '@/lib/announcement-priority'
 import {
@@ -22,6 +21,7 @@ import {
   getDismissedAnnouncementIds,
   getViewedAnnouncementIds
 } from '@/utils/announcement-storage'
+import { useQuery, useMutation } from '@tanstack/react-query'
 
 interface AnnouncementWidgetProps {
   className?: string
@@ -29,6 +29,7 @@ interface AnnouncementWidgetProps {
 }
 
 export default function AnnouncementWidget({ className, maxItems = 5 }: AnnouncementWidgetProps) {
+  const api = useTRPC()
   const t = useTranslations('component.announcement-widget')
   const locale = useLocale()
   const date_locale = locale === 'pt' ? 'pt-BR' : 'en-US'
@@ -37,20 +38,24 @@ export default function AnnouncementWidget({ className, maxItems = 5 }: Announce
   const viewedAnnouncementsRef = useRef(getViewedAnnouncementIds())
 
   // Get active announcements
-  const { data: announcementsData, isLoading } = api.announcements.getAnnouncements.useQuery({
-    active: true,
-    adminView: false,
-    locale
-  })
+  const { data: announcementsData, isLoading } = useQuery(
+    api.announcements.getAnnouncements.queryOptions({
+      active: true,
+      adminView: false,
+      locale
+    })
+  )
 
-  const markViewedMutation = api.announcements.markAnnouncementViewed.useMutation()
+  const markViewedMutation = useMutation(api.announcements.markAnnouncementViewed.mutationOptions())
 
-  const dismissMutation = api.announcements.dismissAnnouncement.useMutation({
-    onSuccess: (_data, variables) => {
-      const next = addDismissedAnnouncementId(dismissedItems, variables.announcementId)
-      setDismissedItems(next)
-    }
-  })
+  const dismissMutation = useMutation(
+    api.announcements.dismissAnnouncement.mutationOptions({
+      onSuccess: (_data, variables) => {
+        const next = addDismissedAnnouncementId(dismissedItems, variables.announcementId)
+        setDismissedItems(next)
+      }
+    })
+  )
 
   const handleDismiss = (announcementId: string, event: MouseEvent) => {
     event.stopPropagation()

@@ -1,5 +1,4 @@
 'use client'
-
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import {
@@ -27,9 +26,11 @@ import {
 } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useQuery, useMutation } from '@tanstack/react-query'
 
 export const AiSettings = () => {
+  const api = useTRPC()
   const initializedRef = useRef(false)
   const [endpoint, setEndpoint] = useState('')
   const [apiKey, setApiKey] = useState('')
@@ -42,31 +43,35 @@ export const AiSettings = () => {
   const [modelsCached, setModelsCached] = useState<boolean | null>(null)
   const [modelsFetchedAt, setModelsFetchedAt] = useState<string | null>(null)
 
-  const settingsQuery = api.aiSettings.getSettings.useQuery()
-  const loadModelsMutation = api.aiSettings.listModels.useMutation({
-    onSuccess: (data) => {
-      setModels(data.models)
-      setModelsCached(data.cached)
-      setModelsFetchedAt(data.fetchedAt)
-      toast.success(`${data.models.length} models loaded`)
-    },
-    onError: (error) => {
-      toast.error(error.message)
-    }
-  })
+  const settingsQuery = useQuery(api.aiSettings.getSettings.queryOptions())
+  const loadModelsMutation = useMutation(
+    api.aiSettings.listModels.mutationOptions({
+      onSuccess: (data) => {
+        setModels(data.models)
+        setModelsCached(data.cached)
+        setModelsFetchedAt(data.fetchedAt)
+        toast.success(`${data.models.length} models loaded`)
+      },
+      onError: (error) => {
+        toast.error(error.message)
+      }
+    })
+  )
 
-  const saveSettingsMutation = api.aiSettings.saveSettings.useMutation({
-    onSuccess: async (data) => {
-      setApiKey('')
-      setApiKeyPreview(data.apiKeyPreview)
-      setConfigSource(data.source)
-      toast.success('Runtime settings saved')
-      await settingsQuery.refetch()
-    },
-    onError: (error) => {
-      toast.error(error.message)
-    }
-  })
+  const saveSettingsMutation = useMutation(
+    api.aiSettings.saveSettings.mutationOptions({
+      onSuccess: async (data) => {
+        setApiKey('')
+        setApiKeyPreview(data.apiKeyPreview)
+        setConfigSource(data.source)
+        toast.success('Runtime settings saved')
+        await settingsQuery.refetch()
+      },
+      onError: (error) => {
+        toast.error(error.message)
+      }
+    })
+  )
 
   // This effect initializes form state from the fetched settings exactly once
   // (guarded by `initialized` ref). Moving setState into render or deriving state

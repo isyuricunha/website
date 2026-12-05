@@ -1,5 +1,4 @@
 'use client'
-
 import type { Post } from 'content-collections'
 
 import { useTranslations } from '@isyuricunha/i18n/client'
@@ -7,9 +6,10 @@ import { Badge, Skeleton } from '@isyuricunha/ui'
 import { Star } from 'lucide-react'
 
 import { useFormattedDate } from '@/hooks/use-formatted-date'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 
 import Link from './link'
+import { useQuery } from '@tanstack/react-query'
 
 type PostCardsProps = {
   posts: Post[]
@@ -21,10 +21,13 @@ type PostCardProps = Post & {
 }
 
 const PostCards = (props: PostCardsProps) => {
+  const api = useTRPC()
   const { posts } = props
-  const statsQuery = api.postStats.getBatch.useQuery(
-    { slugs: posts.map((post) => post.slug) },
-    { enabled: posts.length > 0, staleTime: 60_000 }
+  const statsQuery = useQuery(
+    api.postStats.getBatch.queryOptions(
+      { slugs: posts.map((post) => post.slug) },
+      { enabled: posts.length > 0, staleTime: 60_000 }
+    )
   )
 
   return (

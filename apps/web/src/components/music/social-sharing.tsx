@@ -1,22 +1,23 @@
 'use client'
-
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@isyuricunha/ui'
 import { SiX, SiFacebook } from '@icons-pack/react-simple-icons'
 import { Share2, Copy, ExternalLink } from 'lucide-react'
 import { useState } from 'react'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import Link from '../link'
 import SocialShare from '../social-share'
 import MusicImage from './music-image'
+import { useQuery } from '@tanstack/react-query'
 
 const SocialSharing = () => {
+  const api = useTRPC()
   const t = useTranslations()
   const [copiedTrack, setCopiedTrack] = useState<string | null>(null)
 
-  const { data: currentTrack } = api.lastfm.getCurrentlyPlaying.useQuery()
-  const { data: topTracks } = api.lastfm.getTopTracks.useQuery()
+  const { data: currentTrack } = useQuery(api.lastfm.getCurrentlyPlaying.queryOptions())
+  const { data: topTracks } = useQuery(api.lastfm.getTopTracks.queryOptions())
 
   const shareTrack = async (track: any, platform: 'twitter' | 'facebook' | 'copy') => {
     const shareText = t('spotify.social.share-text', { name: track.name, artist: track.artist })

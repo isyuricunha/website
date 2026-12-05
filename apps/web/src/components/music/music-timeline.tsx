@@ -1,5 +1,4 @@
 'use client'
-
 import { useTranslations } from '@isyuricunha/i18n/client'
 import {
   Card,
@@ -12,9 +11,10 @@ import {
 import { Clock, Calendar, TrendingUp, Music } from 'lucide-react'
 import { useState, useMemo, useSyncExternalStore } from 'react'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import Link from '../link'
 import MusicImage from './music-image'
+import { useQuery } from '@tanstack/react-query'
 
 function noopUnsubscribe() {
   return
@@ -25,6 +25,7 @@ const getClientMountedSnapshot = () => true
 const getServerMountedSnapshot = () => false
 
 const MusicTimeline = () => {
+  const api = useTRPC()
   const t = useTranslations()
   const td = (key: string, values?: Record<string, any>) => (t as any)(key, values) as string
   const [isRefreshing, setIsRefreshing] = useState(false)
@@ -39,9 +40,11 @@ const MusicTimeline = () => {
     refetch,
     isLoading,
     error
-  } = api.lastfm.getRecentlyPlayed.useQuery(undefined, {
-    staleTime: 300_000 // 5 minutes
-  })
+  } = useQuery(
+    api.lastfm.getRecentlyPlayed.queryOptions(undefined, {
+      staleTime: 300_000 // 5 minutes
+    })
+  )
 
   const handleRefresh = async () => {
     setIsRefreshing(true)

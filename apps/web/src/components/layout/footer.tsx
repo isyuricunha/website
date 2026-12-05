@@ -1,5 +1,4 @@
 'use client'
-
 import { flags } from '@isyuricunha/env'
 import { useFormatter, useTranslations } from '@isyuricunha/i18n/client'
 import { linkVariants } from '@isyuricunha/ui'
@@ -7,16 +6,20 @@ import { StarIcon } from 'lucide-react'
 import { useMemo } from 'react'
 
 import { FOOTER_LINKS } from '@/config/links'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 
 import Link from '../link'
 
 import NowPlaying from './now-playing'
+import { useQuery } from '@tanstack/react-query'
 
 const Footer = () => {
-  const { status, data } = api.github.getRepoStars.useQuery(undefined, {
-    staleTime: 1000 * 60 * 60
-  })
+  const api = useTRPC()
+  const { status, data } = useQuery(
+    api.github.getRepoStars.queryOptions(undefined, {
+      staleTime: 1000 * 60 * 60
+    })
+  )
   const t_layout = useTranslations('layout')
   const t_common = useTranslations('common')
   const format = useFormatter()

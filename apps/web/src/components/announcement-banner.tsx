@@ -1,10 +1,9 @@
 'use client'
-
 import { useEffect, useRef, useState } from 'react'
 import { useLocale, useTranslations } from '@isyuricunha/i18n/client'
 import { X } from 'lucide-react'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import { getAnnouncementUi } from '@/lib/announcement-ui'
 import { hasHighPriorityBadge } from '@/lib/announcement-priority'
 import {
@@ -13,29 +12,35 @@ import {
   getDismissedAnnouncementIds,
   getViewedAnnouncementIds
 } from '@/utils/announcement-storage'
+import { useQuery, useMutation } from '@tanstack/react-query'
 
 export default function AnnouncementBanner() {
+  const api = useTRPC()
   const t = useTranslations()
   const locale = useLocale()
   const [dismissedAnnouncements, setDismissedAnnouncements] = useState(getDismissedAnnouncementIds)
   const viewedAnnouncementsRef = useRef(getViewedAnnouncementIds())
 
   // Get active announcements
-  const { data: announcementsData } = api.announcements.getAnnouncements.useQuery({
-    active: true,
-    adminView: false,
-    locale
-  })
+  const { data: announcementsData } = useQuery(
+    api.announcements.getAnnouncements.queryOptions({
+      active: true,
+      adminView: false,
+      locale
+    })
+  )
 
-  const markViewedMutation = api.announcements.markAnnouncementViewed.useMutation()
+  const markViewedMutation = useMutation(api.announcements.markAnnouncementViewed.mutationOptions())
 
   // Dismiss announcement mutation
-  const dismissMutation = api.announcements.dismissAnnouncement.useMutation({
-    onSuccess: (_, variables) => {
-      const next = addDismissedAnnouncementId(dismissedAnnouncements, variables.announcementId)
-      setDismissedAnnouncements(next)
-    }
-  })
+  const dismissMutation = useMutation(
+    api.announcements.dismissAnnouncement.mutationOptions({
+      onSuccess: (_, variables) => {
+        const next = addDismissedAnnouncementId(dismissedAnnouncements, variables.announcementId)
+        setDismissedAnnouncements(next)
+      }
+    })
+  )
 
   const handleDismiss = (announcementId: string) => {
     dismissMutation.mutate({ announcementId })

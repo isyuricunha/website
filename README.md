@@ -111,17 +111,17 @@ Core tooling:
 - TypeScript: `7.0.2` compiler via the official side-by-side aliases (`tsc` from `@typescript/native`, while the `typescript` module serves the 6.0.x API that typescript-eslint and Next build-time checking consume)
 - Turbo: `^2.11.13`
 - Vitest: `^5.1.2`
-- ESLint: `^10.15.0`
-- Prettier: `^3.10.1`
+- ESLint: `^10.16.0`
+- Prettier: `^3.10.2`
 
 Web apps:
 
-- Next.js: `16.4.6`
+- Next.js: `16.5.0`
 - React: `19.3.1`
 - Zod: `4.6.7`
-- tRPC: `11.31.6` (client/server; `@trpc/react-query` stays at 11.28.5, the newest non-deprecated release)
+- tRPC: `11.36.4` (client/server via `@trpc/tanstack-react-query`; the deprecated `@trpc/react-query` package was removed)
 - TanStack React Query: `^5.108.4`
-- better-auth: `1.7.28`
+- better-auth: `1.7.29`
 - TailwindCSS: `^4.3.5`
 
 To list all installed versions in the workspace:

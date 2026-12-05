@@ -1,5 +1,4 @@
 'use client'
-
 import { useState } from 'react'
 import {
   Button,
@@ -27,9 +26,11 @@ import { Database, Download, Upload, CheckCircle, AlertCircle, Clock } from 'luc
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { toast } from 'sonner'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useQuery, useMutation } from '@tanstack/react-query'
 
 export default function DataManagement() {
+  const api = useTRPC()
   const t = useTranslations('admin.data-management')
   const [selectedTab, setSelectedTab] = useState('overview')
 
@@ -38,49 +39,55 @@ export default function DataManagement() {
     data: dataStats,
     isLoading: statsLoading,
     isError: statsError
-  } = api.dataManagement.getDataManagementStats.useQuery()
+  } = useQuery(api.dataManagement.getDataManagementStats.queryOptions())
 
   // Database backups query
   const {
     data: backups,
     isLoading: backupsLoading,
     isError: backupsError
-  } = api.dataManagement.getDatabaseBackups.useQuery({})
+  } = useQuery(api.dataManagement.getDatabaseBackups.queryOptions({}))
 
   // Data exports query
   const {
     data: exports,
     isLoading: exportsLoading,
     isError: exportsError
-  } = api.dataManagement.getDataExports.useQuery({})
+  } = useQuery(api.dataManagement.getDataExports.queryOptions({}))
 
   // Mutations
-  const backupMutation = api.dataManagement.createDatabaseBackup.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.backup-started'))
-    },
-    onError: (error) => {
-      toast.error(t('messages.backup-failed', { message: error.message }))
-    }
-  })
+  const backupMutation = useMutation(
+    api.dataManagement.createDatabaseBackup.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.backup-started'))
+      },
+      onError: (error) => {
+        toast.error(t('messages.backup-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const exportMutation = api.dataManagement.createDataExport.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.export-started'))
-    },
-    onError: (error) => {
-      toast.error(t('messages.export-failed', { message: error.message }))
-    }
-  })
+  const exportMutation = useMutation(
+    api.dataManagement.createDataExport.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.export-started'))
+      },
+      onError: (error) => {
+        toast.error(t('messages.export-failed', { message: error.message }))
+      }
+    })
+  )
 
-  const runQualityCheckMutation = api.dataManagement.runDataQualityCheck.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.quality-started'))
-    },
-    onError: (error) => {
-      toast.error(t('messages.quality-failed', { message: error.message }))
-    }
-  })
+  const runQualityCheckMutation = useMutation(
+    api.dataManagement.runDataQualityCheck.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.quality-started'))
+      },
+      onError: (error) => {
+        toast.error(t('messages.quality-failed', { message: error.message }))
+      }
+    })
+  )
 
   const handleCreateBackup = (formData: FormData) => {
     const type = formData.get('type') as 'full' | 'incremental' | 'differential'

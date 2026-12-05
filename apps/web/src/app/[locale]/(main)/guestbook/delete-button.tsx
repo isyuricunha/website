@@ -15,18 +15,22 @@ import {
 } from '@isyuricunha/ui'
 
 import { useMessageContext } from '@/contexts/message'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useQueryClient, useMutation } from '@tanstack/react-query'
 
 const DeleteButton = () => {
+  const api = useTRPC()
   const { message } = useMessageContext()
-  const utils = api.useUtils()
+  const queryClient = useQueryClient()
   const t = useTranslations()
 
-  const guestbookMutation = api.guestbook.delete.useMutation({
-    onSuccess: () => toast.success(t('guestbook.delete-message-successfully')),
-    onSettled: () => utils.guestbook.invalidate(),
-    onError: (error) => toast.error(error.message)
-  })
+  const guestbookMutation = useMutation(
+    api.guestbook.delete.mutationOptions({
+      onSuccess: () => toast.success(t('guestbook.delete-message-successfully')),
+      onSettled: () => queryClient.invalidateQueries(api.guestbook.pathFilter()),
+      onError: (error) => toast.error(error.message)
+    })
+  )
 
   const handleDeleteMessage = (id: string) => {
     guestbookMutation.mutate({ id })

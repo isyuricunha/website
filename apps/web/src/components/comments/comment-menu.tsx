@@ -23,21 +23,25 @@ import { useCommentContext } from '@/contexts/comment'
 import { useCommentsContext } from '@/contexts/comments'
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
 import { useSession } from '@/lib/auth-client'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useQueryClient, useMutation } from '@tanstack/react-query'
 
 const CommentMenu = () => {
+  const api = useTRPC()
   const { comment } = useCommentContext()
   const { slug } = useCommentsContext()
   const { data: session } = useSession()
-  const utils = api.useUtils()
+  const queryClient = useQueryClient()
   const [copy] = useCopyToClipboard()
   const t = useTranslations()
 
-  const commentDeleteMutation = api.comments.delete.useMutation({
-    onSuccess: () => toast.success(t('blog.comments.deleted-a-comment')),
-    onError: (error) => toast.error(error.message),
-    onSettled: () => utils.comments.invalidate()
-  })
+  const commentDeleteMutation = useMutation(
+    api.comments.delete.mutationOptions({
+      onSuccess: () => toast.success(t('blog.comments.deleted-a-comment')),
+      onError: (error) => toast.error(error.message),
+      onSettled: () => queryClient.invalidateQueries(api.comments.pathFilter())
+    })
+  )
 
   const {
     isDeleted,

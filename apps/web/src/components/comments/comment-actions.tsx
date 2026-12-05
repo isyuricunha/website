@@ -12,7 +12,8 @@ import { useCommentsContext } from '@/contexts/comments'
 import { useRatesContext } from '@/contexts/rates'
 import { useCommentParams } from '@/hooks/use-comment-params'
 import { useSession } from '@/lib/auth-client'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useQueryClient, useMutation } from '@tanstack/react-query'
 
 const rateVariants = cva(
   buttonVariants({
@@ -30,11 +31,12 @@ const rateVariants = cva(
 )
 
 const CommentActions = () => {
+  const api = useTRPC()
   const { comment, setIsReplying, isOpenReplies, setIsOpenReplies } = useCommentContext()
   const { increment, decrement, getCount } = useRatesContext()
   const { slug, sort } = useCommentsContext()
   const { data: session } = useSession()
-  const utils = api.useUtils()
+  const queryClient = useQueryClient()
   const [params] = useCommentParams()
   const t = useTranslations()
 
@@ -50,69 +52,81 @@ const CommentActions = () => {
       : { sort, ...(params.comment && { highlightedCommentId: params.comment }) })
   }
 
-  const ratesSetMutation = api.rates.set.useMutation({
-    onMutate: async (newData) => {
-      increment()
+  const ratesSetMutation = useMutation(
+    api.rates.set.mutationOptions({
+      onMutate: async (newData) => {
+        increment()
 
-      await utils.comments.getInfiniteComments.cancel(queryKey)
+        await queryClient.cancelQueries(
+          api.comments.getInfiniteComments.infiniteQueryFilter(queryKey)
+        )
 
-      const previousData = utils.comments.getInfiniteComments.getInfiniteData(queryKey)
+        const previousData = queryClient.getQueryData(
+          api.comments.getInfiniteComments.infiniteQueryKey(queryKey)
+        )
 
-      utils.comments.getInfiniteComments.setInfiniteData(queryKey, (oldData) => {
-        if (!oldData) {
-          return {
-            pages: [],
-            pageParams: []
-          }
-        }
+        queryClient.setQueryData(
+          api.comments.getInfiniteComments.infiniteQueryKey(queryKey),
+          (oldData) => {
+            if (!oldData) {
+              return {
+                pages: [],
+                pageParams: []
+              }
+            }
 
-        return {
-          ...oldData,
-          pages: oldData.pages.map((page) => {
             return {
-              ...page,
-              comments: page.comments.map((c) => {
-                if (c.id === newData.id) {
-                  let likes: number = c.likes
-                  let dislikes: number = c.dislikes
+              ...oldData,
+              pages: oldData.pages.map((page) => {
+                return {
+                  ...page,
+                  comments: page.comments.map((c) => {
+                    if (c.id === newData.id) {
+                      let likes: number = c.likes
+                      let dislikes: number = c.dislikes
 
-                  if (c.liked === true) likes--
-                  else if (c.liked === false) dislikes--
+                      if (c.liked === true) likes--
+                      else if (c.liked === false) dislikes--
 
-                  if (newData.like === true) likes++
-                  else if (newData.like === false) dislikes++
+                      if (newData.like === true) likes++
+                      else if (newData.like === false) dislikes++
 
-                  return {
-                    ...c,
-                    likes,
-                    dislikes,
-                    liked: newData.like
-                  }
+                      return {
+                        ...c,
+                        likes,
+                        dislikes,
+                        liked: newData.like
+                      }
+                    }
+
+                    return c
+                  })
                 }
-
-                return c
               })
             }
-          })
+          }
+        )
+
+        return { previousData }
+      },
+      onError: (error, _, ctx) => {
+        if (ctx?.previousData) {
+          queryClient.setQueryData(
+            api.comments.getInfiniteComments.infiniteQueryKey(queryKey),
+            ctx.previousData
+          )
         }
-      })
+        toast.error(error.message)
+      },
+      onSettled: () => {
+        decrement()
 
-      return { previousData }
-    },
-    onError: (error, _, ctx) => {
-      if (ctx?.previousData) {
-        utils.comments.getInfiniteComments.setInfiniteData(queryKey, ctx.previousData)
+        if (getCount() === 0) {
+          void queryClient.invalidateQueries(api.comments.getInfiniteComments.pathFilter())
+        }
       }
-      toast.error(error.message)
-    },
-    onSettled: () => {
-      decrement()
-
-      if (getCount() === 0) {
-        void utils.comments.getInfiniteComments.invalidate()
-      }
-    }
-  })
+    })
+  )
 
   const isAuthenticated = session !== null
 

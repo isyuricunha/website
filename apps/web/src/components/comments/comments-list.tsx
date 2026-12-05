@@ -1,6 +1,6 @@
 'use client'
 
-import { keepPreviousData } from '@tanstack/react-query'
+import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { useEffect } from 'react'
 import { useInView } from 'react-intersection-observer'
@@ -12,20 +12,21 @@ import { useCommentsContext } from '@/contexts/comments'
 import { useCommentParams } from '@/hooks/use-comment-params'
 import { YU_DARK_SHIKI_THEME } from '@/lib/yu-dark-shiki-theme'
 import { useHighlighterStore } from '@/store/highlighter'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 
 import Comment from './comment'
 import CommentLoader from './comment-loader'
 import CommentHeader from './comments-header'
 
 const CommentsList = () => {
+  const api = useTRPC()
   const { slug, sort } = useCommentsContext()
   const [params] = useCommentParams()
   const t = useTranslations()
   const { highlighter, setHighlighter } = useHighlighterStore()
 
-  const { status, data, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    api.comments.getInfiniteComments.useInfiniteQuery(
+  const { status, data, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfiniteQuery(
+    api.comments.getInfiniteComments.infiniteQueryOptions(
       {
         slug,
         sort,
@@ -36,6 +37,7 @@ const CommentsList = () => {
         placeholderData: keepPreviousData
       }
     )
+  )
 
   const { ref, inView } = useInView()
 

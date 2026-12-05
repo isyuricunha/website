@@ -1,26 +1,34 @@
 'use client'
-
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { Card, CardContent, CardHeader, CardTitle } from '@isyuricunha/ui'
 import { MusicIcon, UserIcon } from 'lucide-react'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 
 import Link from '../link'
 import MusicImage from '../music/music-image'
+import { useQuery } from '@tanstack/react-query'
 
 const RecapListening = () => {
+  const api = useTRPC()
   const t = useTranslations()
   const {
     data: artists,
     isLoading: artistsLoading,
     error: artistsError
-  } = api.lastfm.getTopArtistsByRange.useQuery({ time_range: 'year_term' }, { staleTime: 300_000 })
+  } = useQuery(
+    api.lastfm.getTopArtistsByRange.queryOptions(
+      { time_range: 'year_term' },
+      { staleTime: 300_000 }
+    )
+  )
   const {
     data: tracks,
     isLoading: tracksLoading,
     error: tracksError
-  } = api.lastfm.getTopTracksByRange.useQuery({ time_range: 'year_term' }, { staleTime: 300_000 })
+  } = useQuery(
+    api.lastfm.getTopTracksByRange.queryOptions({ time_range: 'year_term' }, { staleTime: 300_000 })
+  )
 
   const renderState = (
     isLoading: boolean,

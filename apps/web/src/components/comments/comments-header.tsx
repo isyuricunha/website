@@ -13,14 +13,16 @@ import {
 import { ListFilterIcon } from 'lucide-react'
 
 import { useCommentsContext } from '@/contexts/comments'
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
+import { useQuery } from '@tanstack/react-query'
 
 const CommentHeader = () => {
+  const api = useTRPC()
   const { slug, sort, setSort } = useCommentsContext()
   const t = useTranslations()
 
-  const commentsCountQuery = api.comments.getCommentsCount.useQuery({ slug })
-  const repliesCountQuery = api.comments.getRepliesCount.useQuery({ slug })
+  const commentsCountQuery = useQuery(api.comments.getCommentsCount.queryOptions({ slug }))
+  const repliesCountQuery = useQuery(api.comments.getRepliesCount.queryOptions({ slug }))
 
   return (
     <div className='flex items-center justify-between px-1'>

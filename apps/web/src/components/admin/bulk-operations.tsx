@@ -1,5 +1,4 @@
 'use client'
-
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   Button,
@@ -30,9 +29,10 @@ import Image from 'next/image'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { toast } from 'sonner'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import ConfirmationDialog from './confirmation-dialog'
 import { getSelectionState, reconcileSelection } from './admin-integrity'
+import { useQueryClient, useQuery, useMutation } from '@tanstack/react-query'
 
 interface BulkOperationStatus {
   id: string
@@ -71,6 +71,7 @@ const exportJson = (fileName: string, data: unknown) => {
 }
 
 export const BulkOperations = () => {
+  const api = useTRPC()
   const t = useTranslations('admin.bulk-operations')
   const roleT = useTranslations('admin.modals.edit-user.roles')
   const [selectedUsers, setSelectedUsers] = useState<string[]>([])
@@ -95,35 +96,39 @@ export const BulkOperations = () => {
     }
   })
 
-  const utils = api.useUtils()
+  const queryClient = useQueryClient()
 
   // Fetch users for bulk operations
   const {
     data: usersData,
     isLoading: usersLoading,
     refetch: refetchUsers
-  } = api.bulk.getUsersForBulkOperation.useQuery({
-    search: searchTerm || undefined,
-    excludeAdmins: true,
-    limit: 100
-  })
+  } = useQuery(
+    api.bulk.getUsersForBulkOperation.queryOptions({
+      search: searchTerm || undefined,
+      excludeAdmins: true,
+      limit: 100
+    })
+  )
 
-  const operationsQuery = api.bulk.listBulkOperations.useQuery(
-    {
-      limit: 20,
-      offset: 0
-    },
-    {
-      refetchInterval: (query) => {
-        const data = query.state.data
-        const hasActive =
-          data?.some(
-            (op: { status: BulkOperationStatus['status'] }) =>
-              op.status === 'pending' || op.status === 'running'
-          ) ?? false
-        return hasActive ? 2000 : false
+  const operationsQuery = useQuery(
+    api.bulk.listBulkOperations.queryOptions(
+      {
+        limit: 20,
+        offset: 0
+      },
+      {
+        refetchInterval: (query) => {
+          const data = query.state.data
+          const hasActive =
+            data?.some(
+              (op: { status: BulkOperationStatus['status'] }) =>
+                op.status === 'pending' || op.status === 'running'
+            ) ?? false
+          return hasActive ? 2000 : false
+        }
       }
-    }
+    )
   )
 
   const operations = useMemo(() => {
@@ -147,33 +152,37 @@ export const BulkOperations = () => {
   }, [selectionState.indeterminate])
 
   // Bulk user action mutation
-  const bulkUserAction = api.bulk.bulkUserAction.useMutation({
-    onSuccess: (result) => {
-      toast.success(
-        t('messages.completed', {
-          successful: result.summary.successful,
-          total: result.summary.total
-        })
-      )
-      setSelectedUsers([])
-      refetchUsers()
-      utils.bulk.listBulkOperations.invalidate()
-    },
-    onError: (error) => {
-      toast.error(error.message || t('messages.failed'))
-    }
-  })
+  const bulkUserAction = useMutation(
+    api.bulk.bulkUserAction.mutationOptions({
+      onSuccess: (result) => {
+        toast.success(
+          t('messages.completed', {
+            successful: result.summary.successful,
+            total: result.summary.total
+          })
+        )
+        setSelectedUsers([])
+        refetchUsers()
+        queryClient.invalidateQueries(api.bulk.listBulkOperations.pathFilter())
+      },
+      onError: (error) => {
+        toast.error(error.message || t('messages.failed'))
+      }
+    })
+  )
 
   // Cancel bulk operation mutation
-  const cancelOperation = api.bulk.cancelBulkOperation.useMutation({
-    onSuccess: () => {
-      toast.success(t('messages.cancelled'))
-      utils.bulk.listBulkOperations.invalidate()
-    },
-    onError: (error) => {
-      toast.error(error.message || t('messages.cancel-failed'))
-    }
-  })
+  const cancelOperation = useMutation(
+    api.bulk.cancelBulkOperation.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.cancelled'))
+        queryClient.invalidateQueries(api.bulk.listBulkOperations.pathFilter())
+      },
+      onError: (error) => {
+        toast.error(error.message || t('messages.cancel-failed'))
+      }
+    })
+  )
 
   const handleExportOperation = (operation: BulkOperationStatus) => {
     exportJson(`bulk-operation-${operation.id}.json`, {

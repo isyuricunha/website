@@ -1,5 +1,4 @@
 'use client'
-
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { useRouter } from '@isyuricunha/i18n/routing'
 import {
@@ -16,11 +15,12 @@ import {
 import { Bell, Check } from 'lucide-react'
 import { useState } from 'react'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 import { useSession } from '@/lib/auth-client'
 import { useDialogsStore } from '@/store/dialogs'
 
 import Link from '../link'
+import { useQueryClient, useQuery, useMutation } from '@tanstack/react-query'
 
 const getActionHref = (actionUrl: string | null): string | null => {
   if (!actionUrl) return null
@@ -28,40 +28,49 @@ const getActionHref = (actionUrl: string | null): string | null => {
 }
 
 export default function NotificationsDropdown() {
+  const api = useTRPC()
   const t = useTranslations('component.notifications')
   const tCommon = useTranslations()
   const { data: session, isPending } = useSession()
   const { setIsSignInOpen } = useDialogsStore()
-  const utils = api.useUtils()
+  const queryClient = useQueryClient()
   const router = useRouter()
 
   const [open, setOpen] = useState(false)
 
   const enabled = Boolean(session)
 
-  const { data: unreadMeta } = api.communication.getNotifications.useQuery(
-    { unreadOnly: true, limit: 1, offset: 0 },
-    { enabled, staleTime: 20_000, refetchOnWindowFocus: false }
+  const { data: unreadMeta } = useQuery(
+    api.communication.getNotifications.queryOptions(
+      { unreadOnly: true, limit: 1, offset: 0 },
+      { enabled, staleTime: 20_000, refetchOnWindowFocus: false }
+    )
   )
 
   const unreadCount = unreadMeta?.total ?? 0
 
-  const { data } = api.communication.getNotifications.useQuery(
-    { unreadOnly: false, limit: 10, offset: 0 },
-    { enabled, staleTime: 20_000, refetchOnWindowFocus: false }
+  const { data } = useQuery(
+    api.communication.getNotifications.queryOptions(
+      { unreadOnly: false, limit: 10, offset: 0 },
+      { enabled, staleTime: 20_000, refetchOnWindowFocus: false }
+    )
   )
 
-  const markReadMutation = api.communication.markNotificationRead.useMutation({
-    onSuccess: async () => {
-      await utils.communication.getNotifications.invalidate()
-    }
-  })
+  const markReadMutation = useMutation(
+    api.communication.markNotificationRead.mutationOptions({
+      onSuccess: async () => {
+        await queryClient.invalidateQueries(api.communication.getNotifications.pathFilter())
+      }
+    })
+  )
 
-  const markAllReadMutation = api.communication.markAllNotificationsRead.useMutation({
-    onSuccess: async () => {
-      await utils.communication.getNotifications.invalidate()
-    }
-  })
+  const markAllReadMutation = useMutation(
+    api.communication.markAllNotificationsRead.mutationOptions({
+      onSuccess: async () => {
+        await queryClient.invalidateQueries(api.communication.getNotifications.pathFilter())
+      }
+    })
+  )
 
   if (isPending) return null
 

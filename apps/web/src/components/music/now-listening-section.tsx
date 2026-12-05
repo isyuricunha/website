@@ -1,16 +1,17 @@
 'use client'
-
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@isyuricunha/ui'
 import { Music, PlayIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-import { api } from '@/trpc/react'
+import { useTRPC } from '@/trpc/react'
 
 import Link from '../link'
 import MusicImage from './music-image'
+import { useQuery } from '@tanstack/react-query'
 
 const NowListeningSection = () => {
+  const api = useTRPC()
   const t = useTranslations()
   const [isRefreshing, setIsRefreshing] = useState(false)
 
@@ -19,10 +20,12 @@ const NowListeningSection = () => {
     refetch,
     isLoading,
     error
-  } = api.lastfm.getCurrentlyPlaying.useQuery(undefined, {
-    refetchInterval: 60_000, // Refresh every 60 seconds
-    staleTime: 30_000 // Consider data stale after 30 seconds
-  })
+  } = useQuery(
+    api.lastfm.getCurrentlyPlaying.queryOptions(undefined, {
+      refetchInterval: 60_000, // Refresh every 60 seconds
+      staleTime: 30_000 // Consider data stale after 30 seconds
+    })
+  )
 
   const handleRefresh = async () => {
     setIsRefreshing(true)

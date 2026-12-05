@@ -5,13 +5,17 @@ import type { inferRouterInputs, inferRouterOutputs } from '@trpc/server'
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
-import { TRPCClientError, loggerLink, unstable_httpBatchStreamLink } from '@trpc/client'
-import { createTRPCReact } from '@trpc/react-query'
+import {
+  TRPCClientError,
+  loggerLink,
+  unstable_httpBatchStreamLink,
+  createTRPCClient
+} from '@trpc/client'
 import { env } from '@isyuricunha/env'
 import { useMemo } from 'react'
 import { SuperJSON } from 'superjson'
-
 import { shouldRetryQuery } from './query-policy'
+import { createTRPCContext } from '@trpc/tanstack-react-query'
 
 const createQueryClient = () =>
   new QueryClient({
@@ -48,7 +52,9 @@ const getQueryClient = () => {
   return browserQueryClient
 }
 
-export const api = createTRPCReact<AppRouter>()
+const { TRPCProvider, useTRPC } = createTRPCContext<AppRouter>()
+
+export { useTRPC }
 
 export type RouterInputs = inferRouterInputs<AppRouter>
 export type RouterOutputs = inferRouterOutputs<AppRouter>
@@ -63,7 +69,7 @@ export const TRPCReactProvider = (props: TRPCReactProviderProps) => {
 
   const trpcClient = useMemo(
     () =>
-      api.createClient({
+      createTRPCClient<AppRouter>({
         links: [
           loggerLink({
             enabled: (op) =>
@@ -108,13 +114,13 @@ export const TRPCReactProvider = (props: TRPCReactProviderProps) => {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <api.Provider client={trpcClient} queryClient={queryClient}>
+      <TRPCProvider trpcClient={trpcClient} queryClient={queryClient}>
         {children}
         {env.NODE_ENV === 'development' &&
           process.env.NEXT_PUBLIC_REACT_QUERY_DEVTOOLS === 'true' && (
             <ReactQueryDevtools buttonPosition='top-left' />
           )}
-      </api.Provider>
+      </TRPCProvider>
     </QueryClientProvider>
   )
 }
