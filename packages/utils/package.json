@@ -29,7 +29,7 @@
   "types": "./dist/index.d.ts",
   "dependencies": {
     "clsx": "^2.1.1",
-    "tailwind-merge": "^3.7.1"
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@isyuricunha/eslint-config": "workspace:*",
