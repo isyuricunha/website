@@ -35,7 +35,7 @@ const NowPlaying = () => {
           {status === 'pending' ? t('layout.now-playing.loading') : null}
           {status === 'error' ? t('layout.now-playing.error') : null}
           {isPlaying ? (
-            <Link href={data.songUrl}>
+            <Link href={data.songUrl ?? undefined}>
               {data.name} - {data.artist}
             </Link>
           ) : null}

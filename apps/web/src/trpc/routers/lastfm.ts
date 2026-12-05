@@ -229,8 +229,61 @@ const timeRangeInputSchema = z.object({
   time_range: z.enum(['short_term', 'medium_term', 'long_term', 'year_term']).default('short_term')
 })
 
+// The Last.fm API client is untyped, so procedure results used to infer as
+// `any`. The TanStack React Query client cannot infer query data from an
+// `any` output for input-less procedures, so the shapes below pin the real
+// response types at the router boundary. Types only; no runtime change.
+type LastfmNowPlaying = {
+  isPlaying: boolean
+  songUrl: string | null
+  name: string | null
+  artist: string | null
+}
+
+type LastfmCurrentlyPlaying = {
+  isPlaying: boolean
+  songUrl: string
+  name: string
+  artist: string
+  album: string
+  albumImage: string | null
+  duration: number
+  progress: number
+} | null
+
+type LastfmArtist = {
+  id: string
+  name: string
+  image: string | null
+  url: string
+  followers: number
+  genres: string[]
+}
+
+type LastfmTrack = {
+  id: string
+  name: string
+  artist: string
+  album: string
+  albumImage: string | null
+  url: string
+  duration: number
+  popularity: number
+}
+
+type LastfmRecentTrack = {
+  id: string
+  name: string
+  artist: string
+  album: string
+  albumImage: string | null
+  url: string
+  duration: number
+  playedAt: string
+}
+
 export const lastfmRouter = createTRPCRouter({
-  get: publicProcedure.query(async ({ ctx }) => {
+  get: publicProcedure.query(async ({ ctx }): Promise<LastfmNowPlaying> => {
     const ip = getIp(ctx.headers)
     await enforceRateLimit(ratelimit, getKey(ip, 'get'))
 
@@ -266,7 +319,7 @@ export const lastfmRouter = createTRPCRouter({
     }
   }),
 
-  getCurrentlyPlaying: publicProcedure.query(async ({ ctx }) => {
+  getCurrentlyPlaying: publicProcedure.query(async ({ ctx }): Promise<LastfmCurrentlyPlaying> => {
     const ip = getIp(ctx.headers)
     await enforceRateLimit(ratelimit, getKey(ip, 'getCurrentlyPlaying'))
 
@@ -300,7 +353,7 @@ export const lastfmRouter = createTRPCRouter({
     }
   }),
 
-  getTopArtists: publicProcedure.query(async ({ ctx }) => {
+  getTopArtists: publicProcedure.query(async ({ ctx }): Promise<LastfmArtist[]> => {
     const ip = getIp(ctx.headers)
     await enforceRateLimit(ratelimit, getKey(ip, 'getTopArtists'))
 
@@ -335,7 +388,7 @@ export const lastfmRouter = createTRPCRouter({
     }
   }),
 
-  getTopTracks: publicProcedure.query(async ({ ctx }) => {
+  getTopTracks: publicProcedure.query(async ({ ctx }): Promise<LastfmTrack[]> => {
     const ip = getIp(ctx.headers)
     await enforceRateLimit(ratelimit, getKey(ip, 'getTopTracks'))
 
@@ -392,7 +445,7 @@ export const lastfmRouter = createTRPCRouter({
     }
   }),
 
-  getRecentlyPlayed: publicProcedure.query(async ({ ctx }) => {
+  getRecentlyPlayed: publicProcedure.query(async ({ ctx }): Promise<LastfmRecentTrack[]> => {
     const ip = getIp(ctx.headers)
     await enforceRateLimit(ratelimit, getKey(ip, 'getRecentlyPlayed'))
 
