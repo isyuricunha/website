@@ -30,15 +30,15 @@
     "react-dom": "19.3.1",
     "react-hook-form": "^7.92.0",
     "recharts": "^3.11.1",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "shiki": "^4.6.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@content-collections/cli": "^0.1.9",
-    "@content-collections/core": "^0.15.3",
+    "@content-collections/cli": "^0.1.10",
+    "@content-collections/core": "^0.15.5",
     "@content-collections/mdx": "^0.2.2",
-    "@content-collections/next": "^0.2.11",
+    "@content-collections/next": "^0.2.12",
     "@isyuricunha/eslint-config": "workspace:*",
     "@isyuricunha/mdx-plugins": "workspace:*",
     "@isyuricunha/shared": "workspace:*",
@@ -48,7 +48,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.34",
     "postcss-load-config": "^6.0.1",
     "tailwindcss": "^4.3.5"
   },

@@ -77,10 +77,10 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@content-collections/cli": "^0.1.9",
-    "@content-collections/core": "^0.15.3",
+    "@content-collections/cli": "^0.1.10",
+    "@content-collections/core": "^0.15.5",
     "@content-collections/mdx": "^0.2.2",
-    "@content-collections/next": "^0.2.11",
+    "@content-collections/next": "^0.2.12",
     "@isyuricunha/eslint-config": "workspace:*",
     "@isyuricunha/kv": "workspace:*",
     "@isyuricunha/mdx-plugins": "workspace:*",
@@ -94,18 +94,18 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@types/rss": "^0.0.32",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "better-call": "1.4.6",
     "esbuild": "0.28.2",
     "fast-xml-parser": "^5.12.1",
     "jiti": "^2.7.0",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.34",
     "postcss-load-config": "^6.0.1",
     "react-scan": "^0.5.7",
     "schema-dts": "^2.1.0",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.4.0"
+    "vite": "^8.4.1"
   },
   "lint-staged": {
     "*.{cjs,mjs,js,jsx,cts,mts,ts,tsx}": "pnpm -w exec eslint --fix --max-warnings 999"
