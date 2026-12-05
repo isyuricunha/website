@@ -1,0 +1,2894 @@
+{
+  "about": {
+    "title": "Sobre",
+    "description": "Yuri Cunha é um Infrastructure & Platform Engineer que constrói e opera sistemas do hardware aos serviços."
+  },
+  "privacy": {
+    "title": "Aviso de Privacidade",
+    "description": "O que este site faz e não faz com os seus dados, incluindo conversas do chat de IA."
+  },
+  "now": {
+    "title": "Agora",
+    "description": "Um retrato do que eu estou focando no momento"
+  },
+  "admin": {
+    "nav": {
+      "comments": "Comentários",
+      "general": "Geral",
+      "users": "Usuários",
+      "dashboard": "Painel",
+      "security": "Segurança",
+      "security_management": "Gerenciamento de Segurança",
+      "communication": "Comunicação",
+      "communication_management": "Gerenciamento de Comunicação",
+      "email_marketing": "Email Marketing",
+      "announcements": "Anúncios",
+      "notifications": "Notificações",
+      "monitoring": "Monitoramento",
+      "monitoring_dashboard": "Painel de Monitoramento",
+      "system_health": "Saúde do Sistema",
+      "data": "Dados",
+      "data_management": "Gerenciamento de Dados",
+      "audit_logs": "Logs de Auditoria",
+      "bulk_operations": "Operações em Massa"
+    },
+    "page-header": {
+      "audit-logs": {
+        "description": "Revise ações administrativas e mudanças do sistema.",
+        "title": "Logs de Auditoria"
+      },
+      "comments": {
+        "description": "Gerencie comentários dos usuários",
+        "title": "Comentários"
+      },
+      "users": {
+        "description": "Gerencie os usuários do sistema",
+        "title": "Usuários"
+      }
+    },
+    "table": {
+      "comments": {
+        "body": "Conteúdo",
+        "createdAt": "Criado em",
+        "failed-to-fetch-comments-data": "Falha ao buscar dados dos comentários. Por favor, atualize a página.",
+        "filter-body": "Filtrar conteúdo...",
+        "filter-userId": "Filtrar ID do usuário...",
+        "type": "Tipo",
+        "userId": "ID do Usuário",
+        "actions": "Ações",
+        "open-menu": "Abrir menu",
+        "search": "Pesquisar comentários...",
+        "export-csv": "Exportar CSV",
+        "delete": "Excluir",
+        "edit": "Editar",
+        "view": "Visualizar",
+        "confirm-delete": "Tem certeza de que deseja excluir este comentário?",
+        "delete-success": "Comentário excluído com sucesso",
+        "delete-error": "Falha ao excluir o comentário",
+        "delete-title": "Excluir Comentário",
+        "confirm-delete-with-body": "Tem certeza de que deseja excluir este comentário: \"{body}\"? Esta ação não pode ser desfeita.",
+        "export-success": "Comentários exportados para CSV com sucesso"
+      },
+      "users": {
+        "email": "E-mail",
+        "failed-to-fetch-users-data": "Falha ao buscar dados dos usuários. Por favor, atualize a página.",
+        "filter-names": "Filtrar nomes...",
+        "name": "Nome",
+        "role": "Função",
+        "username": "Nome de usuário",
+        "image": "Imagem",
+        "createdAt": "Criado em",
+        "status": "Status",
+        "banned": "Banido",
+        "active": "Ativo",
+        "actions": "Ações",
+        "open-menu": "Abrir menu",
+        "search": "Pesquisar usuários...",
+        "export-csv": "Exportar CSV",
+        "delete": "Excluir Usuário",
+        "ban": "Banir Usuário",
+        "unban": "Desbanir Usuário",
+        "edit": "Editar Usuário",
+        "reset-password": "Enviar Redefinição de Senha",
+        "change-role": "Alterar Função",
+        "confirm-delete": "Tem certeza de que deseja excluir este usuário?",
+        "confirm-ban": "Tem certeza de que deseja banir este usuário?",
+        "confirm-unban": "Tem certeza de que deseja desbanir este usuário?",
+        "delete-success": "Usuário excluído com sucesso",
+        "delete-error": "Falha ao excluir o usuário",
+        "ban-success": "Usuário banido com sucesso",
+        "ban-error": "Falha ao banir o usuário",
+        "unban-success": "Usuário desbanido com sucesso",
+        "unban-error": "Falha ao desbanir o usuário",
+        "reset-password-success": "Email de redefinição de senha enviado",
+        "reset-password-error": "Falha ao enviar email de redefinição de senha",
+        "update-success": "Usuário atualizado com sucesso",
+        "update-error": "Falha ao atualizar usuário",
+        "roles": {
+          "user": "Usuário",
+          "admin": "Admin"
+        },
+        "confirm-delete-with-name": "Tem certeza de que deseja excluir o usuário \"{name}\"? Esta ação não pode ser desfeita.",
+        "confirm-ban-with-name": "Tem certeza de que deseja banir o usuário \"{name}\"?",
+        "confirm-unban-with-name": "Tem certeza de que deseja desbanir o usuário \"{name}\"?",
+        "export-success": "Usuários exportados para CSV com sucesso"
+      }
+    },
+    "modals": {
+      "edit-user": {
+        "title": "Editar Usuário",
+        "name": "Nome",
+        "username": "Nome de usuário",
+        "email": "E-mail",
+        "role": "Função",
+        "image": "URL da Imagem",
+        "save": "Salvar Alterações",
+        "saving": "Salvando...",
+        "cancel": "Cancelar",
+        "roles": {
+          "user": "Usuário",
+          "admin": "Admin"
+        },
+        "validation": {
+          "name-required": "Nome é obrigatório",
+          "invalid-email": "Endereço de email inválido",
+          "invalid-url": "URL inválida"
+        }
+      },
+      "delete-confirmation": {
+        "title": "Confirmar Exclusão",
+        "message": "Esta ação não pode ser desfeita. Tem certeza que deseja prosseguir?",
+        "confirm": "Excluir",
+        "cancel": "Cancelar"
+      }
+    },
+    "audit-logs": {
+      "failed-to-fetch": "Falha ao buscar logs de auditoria.",
+      "columns": {
+        "createdAt": "Criado em",
+        "action": "Ação",
+        "admin": "Admin",
+        "targetType": "Tipo do alvo",
+        "targetId": "ID do alvo",
+        "ipAddress": "Endereço IP"
+      },
+      "filter-actions": "Filtrar ações...",
+      "search-placeholder": "Pesquisar logs de auditoria..."
+    },
+    "common": {
+      "loading": "Carregando...",
+      "refresh": "Atualizar",
+      "admin-label": "Admin"
+    },
+    "error-boundary": {
+      "title": "Erro no Admin",
+      "description": "Ocorreu um erro ao carregar esta seção administrativa. Tente atualizar a página ou entre em contato com o suporte se o problema persistir.",
+      "refresh-page": "Atualizar página"
+    },
+    "dashboard": {
+      "title": "Painel Admin",
+      "description": "Monitore a performance do site e gerencie operações",
+      "messages": {
+        "refresh-success": "Painel atualizado com sucesso",
+        "refresh-error": "Falha ao atualizar o painel"
+      },
+      "loading": {
+        "title": "Painel",
+        "description": "Visão geral das estatísticas do site",
+        "card": "Carregando...",
+        "error": "Falha ao carregar estatísticas do painel"
+      },
+      "stats": {
+        "this-month": "+{count} este mês",
+        "total-users": {
+          "title": "Total de usuários"
+        },
+        "total-comments": {
+          "title": "Total de comentários"
+        },
+        "guestbook-entries": {
+          "title": "Entradas no livro de visitas",
+          "description": "Entradas de todos os tempos"
+        },
+        "admin-users": {
+          "title": "Usuários admin",
+          "description": "Administradores do sistema"
+        }
+      },
+      "status": {
+        "live": "Ao vivo"
+      },
+      "actions": {
+        "refresh": "Atualizar"
+      },
+      "recent-activity": {
+        "title": "Atividade recente",
+        "description": "Performance dos últimos 7 dias",
+        "weekly": "Semanal",
+        "new-users": "Novos usuários",
+        "new-comments": "Novos comentários"
+      },
+      "quick-actions": {
+        "title": "Ações rápidas",
+        "description": "Acesse tarefas comuns",
+        "manage-users": {
+          "title": "Gerenciar usuários",
+          "description": "Ver e editar contas de usuário"
+        },
+        "moderate-comments": {
+          "title": "Moderar comentários",
+          "description": "Revisar e gerenciar comentários"
+        },
+        "monitoring": {
+          "title": "Monitoramento",
+          "description": "Ver métricas, erros e alertas"
+        }
+      },
+      "system-health": {
+        "title": "Saúde do sistema",
+        "description": "Métricas gerais de performance do sistema",
+        "database": "Performance do banco de dados",
+        "api-response": "Tempo de resposta da API",
+        "storage": "Uso de armazenamento",
+        "excellent": "Excelente",
+        "fast": "Rápido",
+        "moderate": "Moderado",
+        "engagement": "Engajamento",
+        "per-user": "por usuário",
+        "monthly-users": "Usuários mensais",
+        "monthly-comments": "Comentários mensais",
+        "view-details": "Ver detalhes"
+      }
+    },
+    "system-health": {
+      "title": "Saúde do Sistema",
+      "description": "Monitore a performance e a saúde do sistema",
+      "auto-refresh": "Atualização automática (30s)",
+      "messages": {
+        "error-resolved": "Erro resolvido",
+        "resolve-error-failed": "Falha ao resolver erro: {message}",
+        "all-errors-resolved": "Todos os erros resolvidos",
+        "resolve-all-errors-failed": "Falha ao resolver todos os erros: {message}",
+        "refreshed": "Saúde do sistema atualizada"
+      },
+      "actions": {
+        "refresh": "Atualizar",
+        "resolve-all": "Resolver todos",
+        "view-all-errors": "Ver todos os erros",
+        "resolve": "Resolver"
+      },
+      "status": {
+        "healthy": "Saudável",
+        "warning": "Atenção",
+        "critical": "Crítico",
+        "unknown": "Desconhecido"
+      },
+      "overall": {
+        "status": "Status do sistema: {status}",
+        "last-checked": "Última verificação: {date}",
+        "uptime": "Disponibilidade"
+      },
+      "stats": {
+        "healthy-checks": "Checks saudáveis",
+        "warnings": "Avisos",
+        "critical-issues": "Problemas críticos",
+        "unresolved-errors": "Erros não resolvidos"
+      },
+      "service-health": {
+        "title": "Saúde dos serviços"
+      },
+      "recent-errors": {
+        "title": "Erros recentes",
+        "url": "URL: {url}",
+        "user": "Usuário: {name} ({email})",
+        "stack-trace": "Stack trace"
+      },
+      "trends": {
+        "title": "Tendências de saúde",
+        "last-checks": "Últimos {count} checks",
+        "filter": "Filtro",
+        "all-services": "Todos os serviços",
+        "empty-title": "Ainda sem histórico de saúde",
+        "empty-description": "Acione uma atualização para registrar checks de saúde",
+        "stats": {
+          "healthy": "Saudáveis",
+          "warnings": "Avisos",
+          "critical": "Críticos",
+          "unknown": "Desconhecidos"
+        },
+        "table": {
+          "time": "Horário",
+          "service": "Serviço",
+          "status": "Status",
+          "latency": "Latência",
+          "message": "Mensagem"
+        }
+      }
+    },
+    "notification-management": {
+      "title": "Notificações",
+      "description": "Gerencie notificações de usuários e alertas do sistema",
+      "loading": "Carregando notificações...",
+      "empty": "Ainda não há notificações. Crie a primeira notificação para começar!",
+      "error": "Falha ao carregar notificações.",
+      "messages": {
+        "created": "Notificação criada com sucesso",
+        "create-failed": "Falha ao criar notificação: {message}",
+        "mark-read-failed": "Falha ao marcar como lida: {message}",
+        "title-content-required": "Título e conteúdo são obrigatórios"
+      },
+      "actions": {
+        "create": "Criar notificação",
+        "send": "Enviar notificação",
+        "mark-read": "Marcar como lida"
+      },
+      "dialog": {
+        "create-title": "Criar nova notificação",
+        "create-description": "Envie uma notificação para um usuário específico ou todos os usuários."
+      },
+      "fields": {
+        "title": "Título",
+        "title-placeholder": "Título da notificação",
+        "content": "Conteúdo",
+        "content-placeholder": "Conteúdo da notificação",
+        "type": "Tipo",
+        "user-id": "ID do usuário (opcional)",
+        "user-id-placeholder": "Deixe vazio para todos os usuários",
+        "expires-at": "Expira em (opcional)",
+        "action-url": "URL de ação (opcional)"
+      },
+      "types": {
+        "system": "Sistema",
+        "security": "Segurança",
+        "user-action": "Ação do usuário",
+        "content": "Conteúdo",
+        "marketing": "Marketing",
+        "reminder": "Lembrete"
+      },
+      "stats": {
+        "current-page": "Página atual",
+        "total": {
+          "title": "Total de notificações",
+          "description": "Todas as notificações"
+        },
+        "unread": {
+          "title": "Não lidas",
+          "description": "Notificações não lidas em {scope}"
+        },
+        "read-rate": {
+          "title": "Taxa de leitura",
+          "description": "Notificações lidas em {scope}"
+        }
+      },
+      "recent": {
+        "title": "Notificações recentes",
+        "description": "Gerencie notificações de usuários e alertas do sistema",
+        "user": "Usuário: {userId}",
+        "expires": "Expira: {date}"
+      },
+      "status": {
+        "unread": "Não lida"
+      }
+    },
+    "bulk-operations": {
+      "title": "Operações em Massa",
+      "description": "Execute ações em massa em usuários e conteúdo",
+      "messages": {
+        "completed": "Operação em massa concluída: {successful}/{total} com sucesso",
+        "failed": "Operação em massa falhou",
+        "cancelled": "Operação cancelada",
+        "cancel-failed": "Falha ao cancelar operação",
+        "select-users": "Selecione usuários para executar ações em massa"
+      },
+      "confirm": {
+        "bulk-action": "Tem certeza de que deseja executar {action} em {count} usuários? Esta ação não pode ser desfeita.",
+        "cancel-operation": "Tem certeza de que deseja cancelar esta operação?",
+        "bulk-action-title": "Confirmar ação em massa",
+        "cancel-operation-title": "Cancelar operação"
+      },
+      "actions": {
+        "delete-users": "Excluir Usuários",
+        "ban-users": "Banir Usuários",
+        "unban-users": "Desbanir Usuários",
+        "update-role": "Atualizar Função",
+        "execute": "Executar ({count})",
+        "cancel": "Cancelar",
+        "export": "Exportar"
+      },
+      "status": {
+        "completed": "Concluída",
+        "failed": "Falhou",
+        "running": "Em execução",
+        "cancelled": "Cancelada",
+        "pending": "Pendente"
+      },
+      "date": {
+        "never": "Nunca",
+        "unknown": "Desconhecido"
+      },
+      "user-actions": {
+        "title": "Ações em massa de usuários",
+        "search-placeholder": "Pesquisar usuários...",
+        "filters": "Filtros",
+        "select-action": "Selecionar ação",
+        "new-role": "Nova função",
+        "no-users": "Nenhum usuário encontrado",
+        "no-users-hint": "Tente ajustar seus critérios de busca."
+      },
+      "table": {
+        "user": "Usuário",
+        "select-all": "Selecionar todos os usuários",
+        "role": "Função",
+        "joined": "Entrou em"
+      },
+      "operations": {
+        "title": "Operações recentes",
+        "failed-to-load": "Falha ao carregar operações em massa.",
+        "loading": "Carregando operações em massa...",
+        "summary": "{successful}/{total} com sucesso • Criado por {creator} • {date}",
+        "progress": "Progresso",
+        "empty": "Nenhuma operação em massa encontrada."
+      }
+    },
+    "data-management": {
+      "title": "Gerenciamento de Dados",
+      "description": "Faça backup, exporte e gerencie seus dados",
+      "loading": "Carregando painel de gerenciamento de dados...",
+      "error": "Alguns dados estão indisponíveis. Tente novamente.",
+      "messages": {
+        "backup-started": "Backup do banco iniciado com sucesso",
+        "backup-failed": "Falha ao iniciar backup: {message}",
+        "export-started": "Exportação de dados iniciada com sucesso",
+        "export-failed": "Falha ao iniciar exportação: {message}",
+        "quality-started": "Verificação de qualidade dos dados iniciada com sucesso",
+        "quality-failed": "Falha ao iniciar verificação de qualidade: {message}",
+        "export-required": "Nome, formato e tabelas são obrigatórios",
+        "quality-required": "Nome, nome da tabela e regras são obrigatórios",
+        "rules-invalid": "Forneça regras válidas no formato: campo:tipo_da_regra"
+      },
+      "file-size": {
+        "zero": "0 Bytes",
+        "bytes": "Bytes",
+        "unknown": "Tamanho desconhecido",
+        "size": "Tamanho: {size}"
+      },
+      "status": {
+        "completed": "Concluído",
+        "in-progress": "Em progresso",
+        "processing": "Processando",
+        "running": "Executando",
+        "pending": "Pendente",
+        "failed": "Falhou"
+      },
+      "backup-types": {
+        "full": "completo",
+        "incremental": "incremental",
+        "differential": "diferencial",
+        "full-backup": "Backup Completo",
+        "incremental-backup": "Backup Incremental",
+        "differential-backup": "Backup Diferencial"
+      },
+      "stats": {
+        "error": "As estatísticas de gerenciamento de dados estão indisponíveis.",
+        "database-backups": "Backups do Banco",
+        "completed-count": "{count} concluídos",
+        "backup-size": "Tamanho dos Backups",
+        "total-storage-used": "Armazenamento total usado",
+        "data-exports": "Exportações de Dados",
+        "records-exported": "Registros exportados",
+        "total-records-processed": "Total de registros processados"
+      },
+      "tabs": {
+        "overview": "Visão geral",
+        "backups": "Backups",
+        "exports": "Exportações",
+        "quality": "Qualidade"
+      },
+      "overview": {
+        "recent-backups": {
+          "title": "Backups recentes",
+          "description": "Atividade recente de backups do banco"
+        },
+        "recent-exports": {
+          "title": "Exportações recentes",
+          "description": "Atividade recente de exportação de dados"
+        }
+      },
+      "backups": {
+        "loading": "Carregando backups...",
+        "error": "Falha ao carregar backups.",
+        "empty": "Ainda sem backups",
+        "backup-label": "backup {type}",
+        "create-title": "Criar backup do banco",
+        "create-description": "Faça backup do banco por segurança",
+        "list-title": "Backups do banco",
+        "list-description": "Histórico de backups do banco"
+      },
+      "exports": {
+        "loading": "Carregando exportações...",
+        "error": "Falha ao carregar exportações.",
+        "empty": "Ainda sem exportações",
+        "create-title": "Criar exportação de dados",
+        "create-description": "Exporte dados em diversos formatos",
+        "list-title": "Exportações de dados",
+        "list-description": "Histórico de exportações de dados",
+        "format": "Formato: {format}",
+        "records": "{count} registros",
+        "processing": "Processando..."
+      },
+      "quality": {
+        "create-title": "Executar verificação de qualidade",
+        "create-description": "Valide integridade e qualidade dos dados",
+        "overview-title": "Visão geral da qualidade",
+        "overview-description": "Métricas e insights de qualidade dos dados",
+        "empty-title": "Execute uma verificação de qualidade para ver resultados aqui",
+        "empty-description": "Verificações de qualidade ajudam a identificar dados ausentes, duplicados e problemas de formato."
+      },
+      "fields": {
+        "backup-type": "Tipo de backup",
+        "description-optional": "Descrição (opcional)",
+        "backup-description-placeholder": "Backup pré-deploy",
+        "export-name": "Nome da exportação",
+        "export-name-placeholder": "Exportação de dados de usuários",
+        "format": "Formato",
+        "tables": "Tabelas (separadas por vírgula)",
+        "tables-placeholder": "users, posts, comments",
+        "check-name": "Nome da verificação",
+        "check-name-placeholder": "Validação de dados de usuários",
+        "table-name": "Nome da tabela",
+        "table-name-placeholder": "users",
+        "rules": "Regras (campo:tipo_da_regra)",
+        "rules-placeholder": "email:not_null, email:format, id:unique",
+        "rules-help": "Regras disponíveis: not_null, unique, format, range"
+      },
+      "actions": {
+        "creating-backup": "Criando backup...",
+        "create-backup": "Criar backup",
+        "creating-export": "Criando exportação...",
+        "create-export": "Criar exportação",
+        "running-check": "Executando verificação...",
+        "run-quality-check": "Executar verificação"
+      },
+      "date": {
+        "completed": "Concluído: {date}"
+      }
+    },
+    "security-management": {
+      "title": "Gerenciamento de Segurança",
+      "description": "Monitore e gerencie a segurança do sistema",
+      "loading": "Carregando painel de segurança...",
+      "error": "Alguns dados de segurança estão indisponíveis. Tente novamente.",
+      "confirm": {
+        "resolve-title": "Resolver evento de segurança?",
+        "resolve-event": "Isso marcará o evento de segurança {type} como resolvido.",
+        "unlock-title": "Desbloquear conta?",
+        "unlock-account": "Isso desbloqueará a conta do usuário {userId}."
+      },
+      "messages": {
+        "ip-rule-added": "Regra de acesso por IP adicionada com sucesso",
+        "ip-rule-failed": "Falha ao adicionar regra de IP: {message}",
+        "event-resolved": "Evento de segurança resolvido",
+        "event-resolve-failed": "Falha ao resolver evento: {message}",
+        "account-unlocked": "Conta desbloqueada com sucesso",
+        "account-unlock-failed": "Falha ao desbloquear conta: {message}",
+        "setting-updated": "Configuração de segurança atualizada com sucesso",
+        "setting-update-failed": "Falha ao atualizar configuração de segurança: {message}",
+        "ip-type-required": "Endereço IP e tipo são obrigatórios"
+      },
+      "severity": {
+        "critical": "Crítico",
+        "high": "Alto",
+        "medium": "Médio",
+        "low": "Baixo"
+      },
+      "rule-types": {
+        "whitelist": "Lista de permissão",
+        "blacklist": "Lista de bloqueio",
+        "whitelist-allow": "Lista de permissão (Permitir)",
+        "blacklist-block": "Lista de bloqueio (Bloquear)"
+      },
+      "stats": {
+        "security-events": "Eventos de segurança",
+        "critical-events": "{count} eventos críticos",
+        "login-attempts": "Tentativas de login",
+        "failed-attempts": "{count} tentativas falhas",
+        "account-lockouts": "Bloqueios de conta",
+        "active-lockouts": "Bloqueios ativos",
+        "two-factor-adoption": "Adoção de 2FA",
+        "users-enabled": "{count} usuários habilitados"
+      },
+      "tabs": {
+        "overview": "Visão geral",
+        "events": "Eventos",
+        "ip-control": "Controle de IP",
+        "lockouts": "Bloqueios",
+        "settings": "Configurações"
+      },
+      "overview": {
+        "recent-events": {
+          "title": "Eventos de segurança recentes",
+          "description": "Incidentes e alertas de segurança mais recentes"
+        },
+        "login-attempts": {
+          "title": "Tentativas de login (24h)",
+          "description": "Resumo da atividade de autenticação",
+          "loading": "Carregando tentativas...",
+          "total": "Total de tentativas:",
+          "successful": "Bem-sucedidas:",
+          "failed": "Falhas:",
+          "unique-ips": "IPs únicos:",
+          "success-rate": "Taxa de sucesso:"
+        }
+      },
+      "events": {
+        "title": "Eventos de segurança",
+        "description": "Monitore e resolva incidentes de segurança",
+        "loading": "Carregando eventos...",
+        "loading-security-events": "Carregando eventos de segurança...",
+        "no-recent": "Nenhum evento recente",
+        "ip": "IP: {ip}",
+        "user": "Usuário: {name} ({email})",
+        "resolved": "Resolvido {date}",
+        "empty": "Nenhum evento de segurança encontrado"
+      },
+      "ip-control": {
+        "add-title": "Adicionar regra de acesso por IP",
+        "add-description": "Controle o acesso por endereço IP",
+        "rules-title": "Regras de acesso por IP",
+        "rules-description": "Regras atuais de controle de acesso por IP",
+        "loading-rules": "Carregando regras de IP...",
+        "no-description": "Sem descrição",
+        "empty": "Nenhuma regra de IP configurada"
+      },
+      "lockouts": {
+        "title": "Bloqueios de conta",
+        "description": "Gerencie contas de usuários bloqueadas",
+        "loading": "Carregando bloqueios de conta...",
+        "user-id": "ID do usuário: {userId}",
+        "lockout-id": "ID do bloqueio: {lockoutId}",
+        "locked": "Bloqueado: {date}",
+        "reason": "Motivo: {reason}",
+        "empty": "Nenhum bloqueio de conta ativo"
+      },
+      "settings": {
+        "title": "Configurações de segurança",
+        "description": "Configure políticas e limites de segurança",
+        "search-placeholder": "Pesquisar por chave, valor ou descrição",
+        "all-categories": "Todas as categorias",
+        "loading": "Carregando configurações de segurança...",
+        "empty": "Nenhuma configuração de segurança encontrada",
+        "updated": "Atualizado {date}",
+        "updated-by": "por {name}"
+      },
+      "fields": {
+        "ip-address": "Endereço IP",
+        "rule-type": "Tipo de regra",
+        "rule-type-placeholder": "Selecione o tipo da regra",
+        "description-optional": "Descrição (opcional)",
+        "rule-description-placeholder": "Descrição da regra",
+        "search": "Pesquisar",
+        "category": "Categoria",
+        "value": "Valor",
+        "description": "Descrição",
+        "optional-description-placeholder": "Descrição opcional",
+        "category-placeholder": "Categoria"
+      },
+      "actions": {
+        "resolve": "Resolver",
+        "adding": "Adicionando...",
+        "add-rule": "Adicionar regra",
+        "unlock-account": "Desbloquear conta",
+        "save": "Salvar",
+        "edit": "Editar"
+      }
+    },
+    "monitoring-dashboard": {
+      "title": "Painel de Monitoramento",
+      "description": "Performance e analytics do sistema em tempo real",
+      "loading": "Carregando painel de monitoramento...",
+      "error": "Alguns dados de monitoramento estão indisponíveis. Tente novamente.",
+      "messages": {
+        "error-resolved": "Erro resolvido com sucesso",
+        "resolve-error-failed": "Falha ao resolver erro: {message}",
+        "all-errors-resolved": "Todos os erros resolvidos com sucesso",
+        "resolve-all-errors-failed": "Falha ao resolver todos os erros: {message}"
+      },
+      "time-range": {
+        "last-hour": "Última hora",
+        "last-6-hours": "Últimas 6 horas",
+        "last-24-hours": "Últimas 24 horas",
+        "last-7-days": "Últimos 7 dias",
+        "last-30-days": "Últimos 30 dias"
+      },
+      "stats": {
+        "performance": "Performance",
+        "metrics-recorded": "{count} métricas registradas",
+        "api-requests": "Requisições de API",
+        "error-rate": "{rate}% taxa de erro",
+        "errors": "Erros",
+        "unresolved": "{count} não resolvidos",
+        "active-alerts": "Alertas ativos",
+        "critical-alerts": "{count} alertas críticos"
+      },
+      "tabs": {
+        "overview": "Visão geral",
+        "performance": "Performance",
+        "api": "Uso da API",
+        "errors": "Erros",
+        "resources": "Recursos",
+        "analytics": "Analytics"
+      },
+      "common": {
+        "system": "Sistema",
+        "anonymous": "Anônimo"
+      },
+      "overview": {
+        "system-health": {
+          "title": "Saúde do sistema",
+          "description": "Visão geral do status atual do sistema",
+          "api-response-time": "Tempo de resposta da API",
+          "error-rate": "Taxa de erro",
+          "critical-errors": "Erros críticos",
+          "active-alerts": "Alertas ativos"
+        },
+        "recent-activity": {
+          "title": "Atividade recente",
+          "description": "Eventos e métricas recentes do sistema",
+          "loading": "Carregando atividade recente...",
+          "empty": "Nenhuma atividade recente"
+        }
+      },
+      "performance": {
+        "metrics": {
+          "title": "Métricas de performance",
+          "description": "Performance do sistema ao longo do tempo",
+          "loading": "Carregando métricas de performance...",
+          "empty": "Nenhum dado de performance disponível"
+        },
+        "resources": {
+          "title": "Uso de recursos",
+          "description": "Consumo de recursos do sistema",
+          "threshold-breaches": "{count} violações de limite",
+          "empty": "Nenhum dado de recurso disponível"
+        }
+      },
+      "metrics": {
+        "avg": "Média: {value}",
+        "min": "Mín: {value}",
+        "max": "Máx: {value}",
+        "avg-percent": "Média: {value}%",
+        "max-percent": "Máx: {value}%"
+      },
+      "api": {
+        "loading": "Carregando uso da API...",
+        "stats": {
+          "title": "Estatísticas de uso da API",
+          "description": "Padrões de requisição e performance",
+          "total-requests": "Total de requisições",
+          "unique-users": "Usuários únicos",
+          "avg-response-time": "Tempo médio de resposta",
+          "error-rate": "Taxa de erro"
+        },
+        "top-endpoints": {
+          "title": "Principais endpoints da API",
+          "description": "Endpoints acessados com maior frequência",
+          "loading": "Carregando principais endpoints...",
+          "empty": "Nenhum dado de endpoint disponível"
+        }
+      },
+      "errors": {
+        "title": "Rastreamento de erros",
+        "description": "Erros e exceções do sistema",
+        "loading": "Carregando rastreamento de erros...",
+        "type": "Tipo: {type}",
+        "user": "Usuário: {name} ({email})",
+        "fingerprint": "Fingerprint: {fingerprint}",
+        "resolved": "Resolvido {date}",
+        "empty": "Nenhum erro encontrado"
+      },
+      "actions": {
+        "resolve-all": "Resolver todos",
+        "resolve": "Resolver"
+      },
+      "resources": {
+        "title": "Recursos do sistema",
+        "description": "Uso de CPU e memória",
+        "loading": "Carregando uso de recursos...",
+        "current-usage": "Uso atual:",
+        "average": "Média:",
+        "peak": "Pico:",
+        "alerts": "Alertas:",
+        "empty": "Nenhum dado de uso de recursos disponível"
+      },
+      "analytics": {
+        "event-types": {
+          "title": "Tipos de evento",
+          "description": "Distribuição dos eventos de analytics",
+          "loading": "Carregando eventos de analytics...",
+          "empty": "Nenhum dado de evento disponível"
+        },
+        "recent-events": {
+          "title": "Eventos recentes",
+          "description": "Últimos eventos de analytics",
+          "loading": "Carregando eventos recentes...",
+          "empty": "Nenhum evento recente"
+        }
+      }
+    },
+    "announcement-management": {
+      "title": "Anúncios",
+      "description": "Gerencie anúncios e notificações do site",
+      "loading": "Carregando anúncios...",
+      "empty": "Ainda não há anúncios. Crie o primeiro anúncio para começar!",
+      "messages": {
+        "translate-failed": "Falha ao traduzir: {message}",
+        "title-content-required": "Título e conteúdo são obrigatórios",
+        "pt-filled": "pt-BR preenchido usando Nery AI",
+        "created": "Anúncio criado com sucesso",
+        "create-failed": "Falha ao criar anúncio: {message}",
+        "updated": "Anúncio atualizado com sucesso",
+        "update-failed": "Falha ao atualizar anúncio: {message}",
+        "deleted": "Anúncio excluído com sucesso",
+        "delete-failed": "Falha ao excluir anúncio: {message}",
+        "all-languages-filled": "Traduzido para {count} idiomas"
+      },
+      "actions": {
+        "create": "Criar anúncio",
+        "update": "Atualizar anúncio",
+        "translating": "Traduzindo...",
+        "fill-pt": "Preencher pt-BR com IA",
+        "activate": "Ativar",
+        "deactivate": "Desativar",
+        "edit-aria": "Editar anúncio",
+        "delete-aria": "Excluir anúncio",
+        "translate-all": "Traduzir para todos os idiomas"
+      },
+      "create": {
+        "title": "Criar novo anúncio",
+        "description": "Crie um novo anúncio para todo o site que será visível aos usuários."
+      },
+      "edit": {
+        "title": "Editar anúncio",
+        "description": "Atualize os detalhes do anúncio."
+      },
+      "delete": {
+        "title": "Excluir anúncio",
+        "description": "Tem certeza de que deseja excluir \"{title}\"? Esta ação não pode ser desfeita."
+      },
+      "fields": {
+        "title": "Título",
+        "title-placeholder": "Título do anúncio",
+        "title-pt": "Título (pt-BR)",
+        "title-pt-placeholder": "Título em português (opcional)",
+        "content": "Conteúdo",
+        "content-placeholder": "Conteúdo do anúncio",
+        "content-pt": "Conteúdo (pt-BR)",
+        "content-pt-placeholder": "Conteúdo em português (opcional)",
+        "type": "Tipo",
+        "priority": "Prioridade (0-10)",
+        "priority-value": "Prioridade {priority}",
+        "dismissible": "Permitir que usuários dispensem este anúncio",
+        "active": "Anúncio ativo"
+      },
+      "types": {
+        "info": "Info",
+        "success": "Sucesso",
+        "warning": "Aviso",
+        "error": "Erro",
+        "maintenance": "Manutenção",
+        "feature": "Recurso",
+        "update": "Atualização"
+      },
+      "analytics": {
+        "total-views": {
+          "title": "Total de visualizações",
+          "description": "Em todos os anúncios"
+        },
+        "dismissal-rate": {
+          "title": "Taxa de dispensa",
+          "description": "{count} dispensas no total"
+        },
+        "active": {
+          "title": "Anúncios ativos",
+          "description": "Atualmente visíveis aos usuários"
+        }
+      },
+      "list": {
+        "title": "Todos os anúncios",
+        "description": "Gerencie seus anúncios do site"
+      },
+      "status": {
+        "inactive": "Inativo",
+        "targeted": "Segmentado",
+        "dismissible": "Dispensável",
+        "not-dismissible": "Não dispensável",
+        "translated": "Traduzido"
+      }
+    },
+    "communication-management": {
+      "title": "Gerenciamento de Comunicação",
+      "description": "Gerencie emails, anúncios e notificações",
+      "loading": "Carregando painel de comunicação...",
+      "messages": {
+        "template-created": "Template de email criado com sucesso",
+        "template-create-failed": "Falha ao criar template: {message}",
+        "campaign-created": "Campanha de email criada com sucesso",
+        "campaign-create-failed": "Falha ao criar campanha: {message}",
+        "campaign-sent": "Campanha de email enviada com sucesso",
+        "campaign-send-failed": "Falha ao enviar campanha: {message}",
+        "announcement-created": "Anúncio criado com sucesso",
+        "announcement-create-failed": "Falha ao criar anúncio: {message}",
+        "all-fields-required": "Todos os campos são obrigatórios",
+        "campaign-fields-required": "Nome, assunto e conteúdo são obrigatórios",
+        "title-content-required": "Título e conteúdo são obrigatórios"
+      },
+      "stats": {
+        "email-campaigns": "Campanhas de email",
+        "sent-campaigns": "{count} campanhas enviadas",
+        "emails-sent": "Emails enviados",
+        "delivered": "{count} entregues",
+        "announcements": "Anúncios",
+        "active": "{count} ativos",
+        "notifications": "Notificações",
+        "unread": "{count} não lidas"
+      },
+      "tabs": {
+        "overview": "Visão geral",
+        "campaigns": "Campanhas",
+        "templates": "Templates",
+        "announcements": "Anúncios",
+        "notifications": "Notificações"
+      },
+      "overview": {
+        "recent-campaigns": {
+          "title": "Campanhas de email recentes",
+          "description": "Atividade recente de campanhas de email"
+        },
+        "active-announcements": {
+          "title": "Anúncios ativos",
+          "description": "Anúncios atuais do site"
+        }
+      },
+      "campaigns": {
+        "loading": "Carregando campanhas...",
+        "empty": "Ainda sem campanhas",
+        "create-title": "Criar campanha de email",
+        "create-description": "Envie emails em massa para usuários",
+        "list-title": "Campanhas de email",
+        "list-description": "Gerencie suas campanhas de email",
+        "subject": "Assunto: {subject}",
+        "recipients": "Destinatários: {count}"
+      },
+      "templates": {
+        "loading": "Carregando templates...",
+        "empty": "Ainda sem templates",
+        "create-title": "Criar template de email",
+        "create-description": "Crie templates de email reutilizáveis",
+        "list-title": "Templates de email",
+        "list-description": "Seus templates de email salvos",
+        "subject": "Assunto: {subject}"
+      },
+      "announcements": {
+        "loading": "Carregando anúncios...",
+        "no-active": "Nenhum anúncio ativo",
+        "priority": "Prioridade: {priority}",
+        "create-title": "Criar anúncio",
+        "create-description": "Publique anúncios para todo o site",
+        "list-title": "Anúncios do site",
+        "list-description": "Gerencie anúncios do site",
+        "active": "Ativo",
+        "empty": "Ainda sem anúncios"
+      },
+      "notifications": {
+        "title": "Notificações do sistema",
+        "description": "Notificações recentes do sistema",
+        "loading": "Carregando notificações...",
+        "read": "Lida",
+        "unread": "Não lida",
+        "empty": "Sem notificações"
+      },
+      "fields": {
+        "campaign-name": "Nome da campanha",
+        "campaign-name-placeholder": "Newsletter mensal",
+        "email-subject": "Assunto do email",
+        "email-subject-placeholder": "Sua atualização mensal chegou!",
+        "email-content-html": "Conteúdo do email (HTML)",
+        "campaign-content-placeholder": "<h1>Olá!</h1><p>Seu conteúdo de email aqui...</p>",
+        "template-name": "Nome do template",
+        "template-name-placeholder": "Email de boas-vindas",
+        "template-type": "Tipo do template",
+        "template-type-placeholder": "Selecione o tipo do template",
+        "subject-line": "Linha de assunto",
+        "template-subject-placeholder": "Bem-vindo à nossa plataforma!",
+        "html-content": "Conteúdo HTML",
+        "template-content-placeholder": "<h1>Bem-vindo!</h1><p>Obrigado por participar...</p>",
+        "title": "Título",
+        "title-pt": "Título (pt-BR)",
+        "type": "Tipo",
+        "priority": "Prioridade (0-10)",
+        "content": "Conteúdo",
+        "content-pt": "Conteúdo (pt-BR)",
+        "announcement-title-placeholder": "Aviso de manutenção do sistema",
+        "announcement-title-pt-placeholder": "Aviso de manutenção em português (opcional)",
+        "announcement-content-placeholder": "Faremos uma manutenção programada...",
+        "announcement-content-pt-placeholder": "Mensagem de manutenção em português (opcional)"
+      },
+      "actions": {
+        "creating": "Criando...",
+        "create-campaign": "Criar campanha",
+        "send-now": "Enviar agora",
+        "create-template": "Criar template",
+        "create-announcement": "Criar anúncio"
+      },
+      "template-types": {
+        "welcome": "Boas-vindas",
+        "newsletter": "Newsletter",
+        "announcement": "Anúncio",
+        "notification": "Notificação",
+        "marketing": "Marketing",
+        "transactional": "Transacional"
+      },
+      "announcement-types": {
+        "info": "Info",
+        "warning": "Aviso",
+        "success": "Sucesso",
+        "error": "Erro",
+        "maintenance": "Manutenção",
+        "feature": "Recurso",
+        "update": "Atualização"
+      },
+      "date": {
+        "created": "Criado em: {date}"
+      }
+    },
+    "email-marketing-management": {
+      "title": "Email Marketing",
+      "description": "Gerencie campanhas de email, audiências e templates",
+      "messages": {
+        "template-created": "Template criado com sucesso!",
+        "template-create-failed": "Falha ao criar template: {message}",
+        "audience-created": "Audiência criada com sucesso!",
+        "audience-create-failed": "Falha ao criar audiência: {message}",
+        "broadcast-created": "Broadcast criado com sucesso!",
+        "broadcast-create-failed": "Falha ao criar broadcast: {message}",
+        "users-synced": "{count} usuários sincronizados com a audiência!",
+        "sync-failed": "Falha ao sincronizar usuários: {message}",
+        "broadcast-sent": "Broadcast enviado com sucesso!",
+        "broadcast-send-failed": "Falha ao enviar broadcast: {message}",
+        "broadcast-updated": "Broadcast atualizado com sucesso!",
+        "broadcast-update-failed": "Falha ao atualizar broadcast: {message}",
+        "broadcast-deleted": "Broadcast excluído com sucesso!",
+        "broadcast-delete-failed": "Falha ao excluir broadcast: {message}"
+      },
+      "confirm": {
+        "delete-broadcast": "Tem certeza de que deseja excluir este broadcast? Esta ação não pode ser desfeita.",
+        "delete-broadcast-title": "Excluir transmissão"
+      },
+      "loading": {
+        "title": "Carregando dados de email marketing...",
+        "audiences": "Carregando audiências...",
+        "broadcasts": "Carregando broadcasts...",
+        "templates": "Carregando templates...",
+        "analytics": "Carregando analytics..."
+      },
+      "tabs": {
+        "overview": "Visão geral",
+        "audiences": "Audiências",
+        "broadcasts": "Broadcasts",
+        "templates": "Templates"
+      },
+      "stats": {
+        "total-audiences": {
+          "title": "Total de audiências",
+          "description": "Segmentos de audiência ativos"
+        },
+        "total-broadcasts": {
+          "title": "Total de broadcasts",
+          "description": "Campanhas de email criadas"
+        },
+        "subscribers": {
+          "title": "Inscritos",
+          "description": "{rate}% taxa de inscrição"
+        },
+        "sent-broadcasts": {
+          "title": "Broadcasts enviados",
+          "description": "Entregues com sucesso"
+        }
+      },
+      "overview": {
+        "recent-activity": "Atividade recente",
+        "no-activity": "Nenhuma atividade recente",
+        "quick-actions": "Ações rápidas"
+      },
+      "actions": {
+        "create-new-broadcast": "Criar novo broadcast",
+        "create-new-audience": "Criar nova audiência",
+        "create-new-template": "Criar novo template",
+        "create-audience": "Criar audiência",
+        "syncing": "Sincronizando...",
+        "sync-users": "Sincronizar usuários",
+        "create-broadcast": "Criar broadcast",
+        "show-all-broadcasts": "Mostrar todos os broadcasts",
+        "create-template": "Criar template",
+        "edit": "Editar",
+        "use": "Usar",
+        "close": "Fechar",
+        "edit-broadcast": "Editar broadcast",
+        "updating": "Atualizando...",
+        "update-broadcast": "Atualizar broadcast"
+      },
+      "audiences": {
+        "title": "Audiências",
+        "create-title": "Criar nova audiência",
+        "create-description": "Crie um novo segmento de audiência para suas campanhas de email",
+        "subscriber-count": "{count} inscritos",
+        "option-subscriber-count": "{name} ({count} inscritos)",
+        "empty": "Ainda não há audiências. Crie a primeira audiência para começar!"
+      },
+      "broadcasts": {
+        "title": "Broadcasts",
+        "filter-placeholder": "Filtrar por status",
+        "create-title": "Criar novo broadcast",
+        "create-description": "Crie uma nova campanha de broadcast por email",
+        "empty-filtered": "Nenhum broadcast corresponde ao filtro atual.",
+        "empty": "Ainda não há broadcasts. Crie o primeiro broadcast para começar!",
+        "empty-hint": "Você precisa criar uma audiência antes de criar broadcasts.",
+        "status": {
+          "all": "Todos os broadcasts",
+          "draft": "Rascunho",
+          "sent": "Enviado",
+          "scheduled": "Agendado",
+          "sending": "Enviando"
+        }
+      },
+      "templates": {
+        "title": "Templates de email",
+        "create-title": "Criar novo template",
+        "create-description": "Crie um template de email reutilizável",
+        "empty": "Ainda não há templates. Crie o primeiro template para começar!"
+      },
+      "fields": {
+        "audience-name": "Nome da audiência",
+        "audience-name-placeholder": "ex.: Inscritos da newsletter",
+        "broadcast-name": "Nome do broadcast",
+        "broadcast-name-placeholder": "Nome interno deste broadcast",
+        "target-audience": "Audiência alvo",
+        "select-audience": "Selecione uma audiência",
+        "from-email": "Email remetente",
+        "subject-line": "Linha de assunto",
+        "email-subject-placeholder": "Assunto do email",
+        "email-content-html": "Conteúdo do email (HTML)",
+        "email-html-placeholder": "Conteúdo HTML do email",
+        "plain-text-optional": "Versão em texto puro (opcional)",
+        "plain-text-placeholder": "Versão em texto puro",
+        "audience": "Audiência",
+        "template-name": "Nome do template",
+        "template-name-placeholder": "ex.: Email de boas-vindas",
+        "name": "Nome",
+        "not-available": "N/D",
+        "status": "Status",
+        "subject": "Assunto",
+        "from": "De",
+        "html-content": "Conteúdo HTML",
+        "no-content": "Sem conteúdo",
+        "plain-text-content": "Conteúdo em texto puro"
+      },
+      "date": {
+        "not-sent": "Não enviado",
+        "created": "Criado em: {date}"
+      },
+      "broadcast-details": {
+        "title": "Detalhes do broadcast",
+        "description": "Veja informações e conteúdo do broadcast"
+      },
+      "edit-broadcast": {
+        "title": "Editar broadcast",
+        "description": "Atualize conteúdo e configurações do broadcast"
+      }
+    },
+    "sidebar": {
+      "control": "Control"
+    }
+  },
+  "blog": {
+    "comments": {
+      "author": "Autor",
+      "comment-label": "Comentário",
+      "reply-label": "Resposta",
+      "comment-cannot-be-empty": "O comentário não pode ficar vazio",
+      "comment-posted": "Comentário publicado",
+      "comments": "{count, plural, =1 {comentário} other {comentários}}",
+      "confirm-delete-comment": "Tem certeza de que deseja excluir este comentário? Esta ação não pode ser desfeita.",
+      "copy-link": "Copiar link",
+      "delete-a-comment": "Excluir um comentário",
+      "deleted-a-comment": "Comentário excluído",
+      "dislike": "Não curtir",
+      "failed-to-load-comments": "Falha ao carregar comentários. Por favor, atualize a página.",
+      "failed-to-load-replies": "Falha ao carregar respostas. Por favor, atualize a página.",
+      "like": "Curtir",
+      "link-copied": "Link copiado para a área de transferência",
+      "need-logged-in-to-rate": "Você precisa estar logado para avaliar comentários",
+      "newest": "Mais recentes",
+      "no-comments": "Sem comentários",
+      "oldest": "Mais antigos",
+      "open-menu": "Abrir menu",
+      "placeholder": "Deixe um comentário",
+      "replies": "{count, plural, =1 {resposta} other {respostas}}",
+      "reply": "Responder",
+      "reply-cannot-be-empty": "A resposta não pode ficar vazia",
+      "reply-to-comment": "Responder ao comentário",
+      "send-comment": "Enviar comentário",
+      "sort-by": "Ordenar por",
+      "this-comment-has-been-deleted": "[Este comentário foi excluído]",
+      "toggle-bold": "Alternar negrito",
+      "toggle-italic": "Alternar itálico",
+      "toggle-strikethrough": "Alternar tachado"
+    },
+    "description": "Meu blog pessoal onde compartilho pensamentos sobre tecnologia, servidores, nuvem e um pouco do meu dia a dia. Comecei minha jornada em 2018 e venho explorando e aprendendo desde então. Se você curte bancos de dados, runners, ou só quer ler algumas reflexões sobre tecnologia e vida, dá uma olhada!",
+    "footer": {
+      "edit-on-github": "Editar no GitHub",
+      "last-updated": "Última atualização: {date}"
+    },
+    "header": {
+      "comments": "Comentários",
+      "published-on": "Publicado em",
+      "views": "Visualizações",
+      "written-by": "Escrito por"
+    },
+    "like": "Curtir",
+    "like-limit-reached": "Você só pode curtir 3 vezes por postagem",
+    "like-this-post": "Curtir esta postagem",
+    "on-this-page": "Nesta página",
+    "share": {
+      "description": "Leia \"{title}\" no blog de {site}",
+      "hashtags": "blog,tecnologia,desenvolvimento"
+    },
+    "title": "Blog"
+  },
+  "command-menu": {
+    "dialog-title": "Menu de comandos",
+    "dialog-description": "Pesquisar comandos",
+    "input-label": "Pesquisar comandos",
+    "list-label": "Sugestões de comandos",
+    "actions": {
+      "copy-link": "Copiar link",
+      "settings": "Configurações",
+      "source-code": "Código-fonte"
+    },
+    "groups": {
+      "account": "Conta",
+      "general": "Geral",
+      "social": "Social"
+    },
+    "no-results": "Nenhum resultado encontrado.",
+    "open-menu": "Abrir menu de comandos",
+    "placeholder": "Digite um comando ou pesquise",
+    "trigger": {
+      "open-command": "Abrir Comando",
+      "open-link": "Abrir Link"
+    }
+  },
+  "account": {
+    "actions": {
+      "my-profile": "Meu perfil",
+      "edit-profile": "Editar perfil"
+    }
+  },
+  "settings": {
+    "title": "Configurações",
+    "description": "Gerencie sua conta e perfil",
+    "sections": {
+      "profile": "Perfil",
+      "profile-description": "Atualize como seu perfil aparece para outras pessoas",
+      "security": "Segurança",
+      "security-description": "Atualize seu email e senha"
+    },
+    "fields": {
+      "avatar-url": "URL do avatar",
+      "avatar-upload": "Enviar avatar",
+      "username": "Nome de usuário",
+      "public-profile": "Perfil público",
+      "public": "Público",
+      "private": "Privado",
+      "name-color": "Cor do nome",
+      "name-effect": "Efeito do nome",
+      "bio": "Bio",
+      "bio-placeholder": "Conte um pouco sobre você",
+      "new-email": "Novo email",
+      "avatar-url-placeholder": "https://...",
+      "username-placeholder": "seu-usuario",
+      "name-color-placeholder": "#ff0000",
+      "new-email-placeholder": "voce@exemplo.com",
+      "current-password": "Senha atual",
+      "new-password": "Nova senha",
+      "confirm-new-password": "Confirmar nova senha"
+    },
+    "privacy": {
+      "title": "Privacidade e dados",
+      "description": "Baixe uma cópia dos seus dados ou exclua sua conta.",
+      "export-title": "Baixar uma cópia dos seus dados",
+      "export-description": "Gere um arquivo JSON com o conteúdo e as preferências ligados à sua conta.",
+      "download": "Baixar meus dados",
+      "delete-title": "Excluir sua conta",
+      "delete-description": "Isso remove permanentemente sua conta e os dados ligados a ela.",
+      "delete-trigger": "Excluir conta",
+      "cancel": "Cancelar",
+      "delete-export-reminder": "Quer guardar uma cópia? Baixe seus dados antes de continuar.",
+      "delete-dialog-title": "Excluir sua conta?",
+      "delete-dialog-description": "Antes de excluir qualquer coisa, enviaremos um link de confirmação para seu e-mail. Ele expira em 15 minutos.",
+      "confirm-label": "Digite seu e-mail para continuar",
+      "delete-action": "Enviar e-mail de confirmação",
+      "delete-pending": "Enviando confirmação…",
+      "delete-sent": "Confira seu e-mail para confirmar a exclusão da conta.",
+      "delete-error": "Não foi possível enviar a confirmação de exclusão. Tente novamente.",
+      "delete-unavailable": "Entre em contato para excluir sua conta."
+    },
+    "effects": {
+      "none": "Nenhum",
+      "rays": "Raios",
+      "glow": "Brilho"
+    },
+    "actions": {
+      "save-profile": "Salvar perfil",
+      "upload-avatar": "Enviar",
+      "change-email": "Alterar email",
+      "change-password": "Alterar senha"
+    },
+    "messages": {
+      "profile-updated": "Perfil atualizado",
+      "avatar-updated": "Avatar atualizado",
+      "avatar-file-required": "Selecione uma imagem para enviar",
+      "avatar-invalid-type": "Apenas imagens PNG, JPG ou WebP são suportadas",
+      "avatar-too-large": "A imagem deve ter 5MB ou menos",
+      "email-required": "Email é obrigatório",
+      "email-verification-sent": "Email de verificação enviado",
+      "current-password-required": "Senha atual é obrigatória",
+      "password-too-short": "A senha deve ter pelo menos 8 caracteres",
+      "passwords-do-not-match": "As senhas não conferem",
+      "password-updated": "Senha atualizada",
+      "anonymous-avatar-restriction": "Usuários anônimos não podem mudar o avatar até atualizarem o email."
+    }
+  },
+  "profile": {
+    "title": "{name}",
+    "description": "Perfil público",
+    "not-found": {
+      "title": "Perfil não encontrado",
+      "description": "Este perfil não existe ou está privado"
+    },
+    "comments": {
+      "title": "Comentários",
+      "description": "Atividade recente",
+      "empty": "Ainda sem comentários",
+      "error": "Falha ao carregar comentários. Tente novamente.",
+      "end": "Você viu tudo",
+      "load-more": "Carregar mais",
+      "type": {
+        "comment": "Comentário",
+        "reply": "Resposta"
+      }
+    }
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "error": "Erro",
+    "likes": "{count, plural, =1 {# curtida} other {# curtidas}}",
+    "sign-in": "Entrar",
+    "sign-in-error": "Falha ao entrar. Por favor, tente novamente.",
+    "sign-in-success": "Login realizado com sucesso!",
+    "sign-out": "Sair",
+    "views": "{count, plural, =1 {# visualização} other {# visualizações}}",
+    "sign-up": "Criar conta",
+    "sign-up-error": "Falha ao criar conta. Por favor, tente novamente.",
+    "unknown-error": "Erro desconhecido",
+    "confirm": "Confirmar",
+    "processing": "Processando..."
+  },
+  "component": {
+    "now-project": {
+      "website": "Site",
+      "release": "Lançamento",
+      "updated": "Atualizado"
+    },
+    "recommendations": {
+      "title": "Recomendado para você",
+      "type": {
+        "post": "Post",
+        "project": "Projeto",
+        "snippet": "Snippet"
+      },
+      "reason": {
+        "similar-content": "Conteúdo parecido",
+        "same-category": "Mesma categoria: {category}",
+        "similar-tags": "Tags parecidas: {tags}"
+      }
+    },
+    "social-share": {
+      "button": {
+        "label": "Compartilhar",
+        "aria": "Compartilhar conteúdo"
+      },
+      "native": "Compartilhar…",
+      "platform": {
+        "twitter": "Twitter",
+        "facebook": "Facebook",
+        "linkedin": "LinkedIn",
+        "reddit": "Reddit",
+        "whatsapp": "WhatsApp"
+      },
+      "copy": {
+        "label": "Copiar link",
+        "copied": "Copiado!"
+      },
+      "toast": {
+        "copied": "Link copiado para a área de transferência!",
+        "copy-failed": "Falha ao copiar link"
+      }
+    },
+    "filtered-posts": {
+      "no-posts-found": "Nenhum artigo encontrado",
+      "placeholder": "Pesquisar artigos",
+      "rss": "Feed RSS",
+      "featured": "Posts em destaque",
+      "toggle-filters": {
+        "show": "Mostrar filtros",
+        "hide": "Ocultar filtros"
+      },
+      "sort": {
+        "label": "Ordenar por:",
+        "options": {
+          "date-desc": "Mais recentes",
+          "date-asc": "Mais antigos",
+          "title-asc": "A-Z",
+          "title-desc": "Z-A",
+          "reading-time": "Tempo de leitura"
+        }
+      },
+      "filters": {
+        "category": {
+          "label": "Categoria",
+          "all": "Todas as categorias"
+        },
+        "tag": {
+          "label": "Tag",
+          "all": "Todas as tags"
+        }
+      },
+      "searching": "Pesquisando...",
+      "results": {
+        "count": "{count, plural, =0 {0 resultados} =1 {1 resultado} other {# resultados}}",
+        "for": " para \"{search}\""
+      },
+      "showing": {
+        "count": "Mostrando {count, plural, =0 {0 posts} =1 {1 post} other {# posts}}"
+      },
+      "pagination": {
+        "page-of": " (página {current} de {total})",
+        "previous": "Anterior",
+        "next": "Próximo"
+      },
+      "clear-all": "Limpar todos os filtros",
+      "empty": {
+        "description": "Tente ajustar os termos de pesquisa ou filtros, ou navegue por todos os posts abaixo.",
+        "show-all": "Mostrar todos os posts"
+      },
+      "posts": {
+        "all": "Todos os posts"
+      }
+    },
+    "go-to-homepage": "Ir para a página inicial",
+    "announcement-banner": {
+      "dismiss": "Dispensar anúncio",
+      "high-priority": "Alta prioridade"
+    },
+    "announcement-widget": {
+      "title": "Anúncios",
+      "description": "Últimas atualizações e informações importantes",
+      "loading": "Carregando anúncios...",
+      "empty": "Nenhum anúncio no momento.",
+      "dismiss": "Dispensar",
+      "high-priority": "Alta prioridade"
+    },
+    "announcement-toast": {
+      "dont-show-again": "Não mostrar novamente",
+      "dismiss": "Dispensar",
+      "close": "Fechar"
+    },
+    "notifications": {
+      "aria": "Abrir notificações",
+      "title": "Notificações",
+      "sign-in": "Entre para ver suas notificações.",
+      "empty": "Sem notificações.",
+      "loading": "Carregando…",
+      "refreshing": "Atualizando…",
+      "unread": "Não lida",
+      "mark-all-read": "Marcar todas como lidas",
+      "view-all": "Ver todas"
+    },
+    "breadcrumbs": {
+      "aria-label": "Breadcrumb"
+    },
+    "uses-page": {
+      "badge": {
+        "updated-recently": "Atualizado recentemente"
+      },
+      "table": {
+        "headers": {
+          "tool": "Ferramenta",
+          "pros": "Prós",
+          "cons": "Contras",
+          "price": "Preço",
+          "rating": "Avaliação"
+        },
+        "rating-out-of": "({rating}/5)"
+      },
+      "tools": {
+        "common": {
+          "price": {
+            "free": "Grátis",
+            "free-paid": "Grátis/Pago"
+          }
+        },
+        "docker": {
+          "pros": {
+            "0": "Containerização fácil",
+            "1": "Ótimo para desenvolvimento",
+            "2": "Grande ecossistema"
+          },
+          "cons": {
+            "0": "Intensivo em recursos",
+            "1": "Curva de aprendizado"
+          }
+        },
+        "kubernetes": {
+          "pros": {
+            "0": "Excelente orquestração",
+            "1": "Auto-escalonamento",
+            "2": "Pronto para produção"
+          },
+          "cons": {
+            "0": "Configuração complexa",
+            "1": "Curva de aprendizado íngreme"
+          }
+        },
+        "terraform": {
+          "pros": {
+            "0": "Infraestrutura como código",
+            "1": "Multi-cloud",
+            "2": "Ótimo planejamento"
+          },
+          "cons": {
+            "0": "Gerenciamento de estado",
+            "1": "Pode ser complexo"
+          }
+        }
+      },
+      "sections": {
+        "laptop": {
+          "title": "Notebook",
+          "why-title": "Por que escolhi este notebook:",
+          "reasons": {
+            "0": "Equilíbrio perfeito entre desempenho e portabilidade",
+            "1": "Ótimo para desenvolvimento e jogos ocasionais",
+            "2": "Excelente custo-benefício"
+          }
+        },
+        "infra-devops": {
+          "title": "Infraestrutura & DevOps",
+          "comparison-title": "Comparação de Ferramentas de Infraestrutura"
+        }
+      }
+    },
+    "offline-indicator": {
+      "toast": {
+        "restored": "Conexão restabelecida!",
+        "offline": "Você está offline. Alguns recursos podem não funcionar."
+      },
+      "status": {
+        "online": "De volta online",
+        "offline": "Sem conexão com a internet"
+      }
+    }
+  },
+  "site-search": {
+    "label": "Pesquisar no site",
+    "results-label": "Resultados da pesquisa",
+    "placeholder": "Pesquisar no site...",
+    "recent-searches": "Pesquisas recentes",
+    "no-results": "Nenhum resultado para"
+  },
+  "dialog": {
+    "sign-in": {
+      "continue-with": "Continuar com {provider}",
+      "or": "ou",
+      "description": "para continuar em yuricunha.com",
+      "here": "Entrar aqui",
+      "anonymous": "Anônimo",
+      "provider": {
+        "github": "GitHub",
+        "google": "Google"
+      },
+      "email-placeholder": "E-mail",
+      "password-placeholder": "Senha",
+      "forgot-password": "Esqueceu a senha?",
+      "email-submit": "Continuar com e-mail",
+      "last-used": "Último usado"
+    },
+    "sign-up": {
+      "description": "para criar sua conta em yuricunha.com",
+      "here": "Criar conta aqui",
+      "name-placeholder": "Nome",
+      "email-submit": "Continuar com cadastro"
+    },
+    "forgot-password": {
+      "title": "Esqueceu a senha?",
+      "description": "Sem problemas, vamos enviar as instruções de redefinição.",
+      "email": {
+        "label": "Endereço de e-mail",
+        "placeholder": "Digite seu e-mail"
+      },
+      "submit": {
+        "pending": "Enviando...",
+        "default": "Enviar link de redefinição"
+      },
+      "back": "Voltar para entrar",
+      "errors": {
+        "send-failed": "Falha ao enviar o e-mail de redefinição",
+        "no-email": "Por favor, informe seu e-mail"
+      },
+      "success": {
+        "title": "Verifique seu e-mail",
+        "sent": "Enviamos um link de redefinição de senha para",
+        "instructions": "Verifique sua caixa de entrada e siga as instruções.",
+        "tip": "Não recebeu o e-mail? Verifique o spam ou tente novamente."
+      }
+    },
+    "already-have-account": "Já tem uma conta?",
+    "dont-have-account": "Não tem uma conta?"
+  },
+  "error": {
+    "something-went-wrong": "Algo deu errado!",
+    "try-again": "Tente novamente",
+    "unexpected-description": "Encontramos um erro inesperado. Tente atualizar a página ou entre em contato com o suporte se o problema persistir.",
+    "refresh-page": "Atualizar página",
+    "details": "Detalhes do erro"
+  },
+  "offline": {
+    "metadata": {
+      "title": "Offline",
+      "description": "Você está offline no momento. Verifique sua conexão com a internet."
+    },
+    "title": "Você está offline",
+    "description": "Parece que você perdeu a conexão com a internet. Alguns recursos podem não funcionar até você voltar a ficar online.",
+    "try-again": "Tentar novamente",
+    "go-home": "Ir para o início",
+    "available": {
+      "title": "Enquanto estiver offline, você ainda pode:",
+      "cached-pages": "Navegar por páginas em cache",
+      "loaded-content": "Ler conteúdo carregado anteriormente",
+      "search": "Usar a funcionalidade de busca"
+    }
+  },
+  "reset-password": {
+    "loading": "Carregando...",
+    "messages": {
+      "success": "Senha redefinida com sucesso! Agora você pode entrar com a nova senha.",
+      "failed": "Falha ao redefinir a senha",
+      "invalid-token": "Token de redefinição inválido ou ausente",
+      "passwords-do-not-match": "As senhas não conferem",
+      "password-too-short": "A senha deve ter pelo menos 8 caracteres"
+    },
+    "success": {
+      "title": "Senha atualizada",
+      "description": "Sua senha foi redefinida com sucesso."
+    },
+    "invalid": {
+      "title": "Link de redefinição inválido",
+      "description": "Este link de redefinição de senha é inválido ou expirou."
+    },
+    "actions": {
+      "sign-in": "Entrar",
+      "back-home": "Voltar ao início"
+    },
+    "form": {
+      "title": "Redefinir sua senha",
+      "description": "Digite sua nova senha abaixo.",
+      "new-password": {
+        "label": "Nova senha",
+        "placeholder": "Digite sua nova senha"
+      },
+      "confirm-password": {
+        "label": "Confirmar nova senha",
+        "placeholder": "Confirme sua nova senha"
+      },
+      "submit": {
+        "pending": "Redefinindo senha...",
+        "default": "Redefinir senha"
+      }
+    }
+  },
+  "guestbook": {
+    "message-label": "Mensagem do livro de visitas",
+    "create-message-successfully": "Mensagem criada com sucesso",
+    "delete-dialog": {
+      "description": "Tem certeza de que deseja excluir este comentário? Esta ação não pode ser desfeita.",
+      "title": "Excluir um comentário"
+    },
+    "delete-message-successfully": "Mensagem excluída com sucesso",
+    "description": "Assine meu livro de visitas e compartilhe sua ideia. Você pode me contar qualquer coisa aqui!",
+    "failed-to-load-messages": "Falha ao carregar mensagens. Por favor, atualize a página.",
+    "message-cannot-be-empty": "A mensagem não pode ficar vazia. Minha culpa ou sua culpa?",
+    "no-messages": "Sem mensagens. Seja a primeira pessoa a deixar uma!",
+    "empty-cta": "Seja a primeira pessoa a deixar uma mensagem!",
+    "pinned": {
+      "description": "Se tiver um momento, por favor faça login com sua conta para deixar um comentário. Obrigado!",
+      "greeting": "Ei! 👋"
+    },
+    "placeholder": "Deixe uma mensagem",
+    "signin": {
+      "description": "para deixar uma mensagem"
+    },
+    "submit": "Enviar",
+    "title": "Livro de Visitas"
+  },
+  "orbita": {
+    "gallery": "Trabalhos em destaque",
+    "pause": "Pausar animação",
+    "resume": "Retomar animação",
+    "yupomo": "Temporizador de foco",
+    "gitflect": "Infraestrutura",
+    "project": "Conhecer {name}"
+  },
+  "homepage": {
+    "about-me": {
+      "coding-hours": "Horas de programação",
+      "coding-hours-value": "{count, plural, =1 {# hora} other {# horas}}",
+      "connect": "Conectar",
+      "fav-framework": "Servidor favorito",
+      "location": "São Paulo",
+      "more": "Saiba mais sobre mim",
+      "stacks": "Stacks",
+      "title": "Sobre Mim"
+    },
+    "get-in-touch": {
+      "description": "Sinta-se à vontade para entrar em contato comigo!",
+      "label": "Contato",
+      "availability": "disponibilidade",
+      "image-alt": "Eu ou não eu",
+      "title": "Precisando falar?",
+      "code": {
+        "status": "status = \"open\"",
+        "email": "email = \"me@yuricunha.com\"",
+        "timezone": "timezone = \"UTC/GMT -3\""
+      }
+    },
+    "hero": {
+      "title-top": "Sou Yuri, um Infrastructure & Platform Engineer",
+      "title-middle-left": "construindo",
+      "title-middle-right": "sistemas",
+      "amazing": "confiáveis",
+      "attractive": "rápidas",
+      "fantastic": "robustas",
+      "stunning": "seguras",
+      "title-bottom": "do hardware aos serviços",
+      "location-timezone": "Brasil • UTC/GMT -3",
+      "view-projects": "Ver Projetos",
+      "read-blog": "Ler Blog",
+      "code": {
+        "database-specialist": "infrastructure_platform_engineer = true",
+        "region": "region = \"America/Sao_Paulo\"",
+        "focus": "focus = \"reliable systems\""
+      }
+    },
+    "latest-articles": {
+      "card": "Artigo",
+      "more": "Ver todos os artigos",
+      "title": "Últimos Artigos"
+    },
+    "selectedProjects": {
+      "card": "Projeto",
+      "more": "Ver todos os projetos",
+      "title": "Projetos Selecionados"
+    },
+    "recently-updated": {
+      "title": "Atualizado recentemente",
+      "description": "Últimas atualizações e adições de conteúdo",
+      "type": {
+        "post": "Post",
+        "project": "Projeto",
+        "page": "Página"
+      },
+      "updated-on": "Atualizado em {date}",
+      "empty": "Nenhuma atualização recente disponível"
+    },
+    "newsletter": {
+      "title": "Fique atualizado",
+      "description": "Receba notificações sobre novos posts e atualizações de projetos",
+      "email-label": "Endereço de e-mail",
+      "placeholder": "Digite seu e-mail",
+      "cta": "Inscrever-se",
+      "disclaimer": "Sem spam, cancele a inscrição a qualquer momento. A política de privacidade se aplica.",
+      "success-title": "Obrigado por se inscrever!",
+      "success-description": "Você receberá atualizações sobre novos posts e projetos.",
+      "error-default": "Falha ao inscrever-se",
+      "success-compact": "Inscrito!",
+      "turnstile-required": "Conclua a verificação de segurança.",
+      "turnstile-error": "Falha na verificação de segurança. Por favor, tente novamente."
+    }
+  },
+  "hook": {
+    "copy-to-clipboard": {
+      "copied": "Copiado para a área de transferência!",
+      "error": "Não foi possível copiar para a área de transferência. Por favor, tente novamente!"
+    }
+  },
+  "snippets": {
+    "title": "Snippets",
+    "description": "Notas curtas e receitas práticas de código.",
+    "empty": "Nenhum snippet disponível.",
+    "content-label": "Snippet",
+    "on-this-page": "Nesta página",
+    "min-read": "{minutes} min de leitura"
+  },
+  "layout": {
+    "navigation": "Navegação",
+    "home": "Início",
+    "blog": "Blog",
+    "snippets": "Snippets",
+    "projects": "Projetos",
+    "about": "Sobre",
+    "now": "Agora",
+    "guestbook": "Livro de visitas",
+    "uses": "Ferramentas",
+    "music": "Música",
+    "more": "Mais",
+    "admin": "Admin",
+    "contact": "Contato",
+    "sitemap": "Mapa do site",
+    "privacy": "Privacidade",
+    "skip-to-main-content": "Ir para o conteúdo principal",
+    "toggle-menu": "Alternar menu",
+    "change-language": "Mudar idioma",
+    "links": "Links",
+    "github": "GitHub",
+    "star": "Star",
+    "now-playing": {
+      "error": "Falha ao buscar dados do Last.fm",
+      "loading": "Carregando ...",
+      "not-listening": "Não ouvindo — Last.fm"
+    },
+    "recap": "Retrospectiva"
+  },
+  "mdx": {
+    "link-to-section": "Link para a seção"
+  },
+  "metadata": {
+    "site-description": "Infrastructure & Platform Engineer construindo e operando sistemas entre Linux, servidores, containers, redes, automação e bancos de dados.",
+    "site-title": "Yuri Cunha",
+    "site-short-name": "Yuri"
+  },
+  "og": {
+    "blog-post": "Post do blog",
+    "read-article": "Leia este artigo em yuricunha.com",
+    "summary-fallback": "Leia este artigo em yuricunha.com"
+  },
+  "not-found": "Nenhuma página por aqui hoje!",
+  "notFound": {
+    "badge": "Página não encontrada",
+    "subtitle": "Tente buscar o que você precisa, ou vá direto para uma das seções abaixo.",
+    "viewAll": "Ver tudo",
+    "recentPosts": "Posts recentes",
+    "recentPostsDescription": "Últimos artigos do blog",
+    "recentSnippets": "Snippets recentes",
+    "recentSnippetsDescription": "Notas curtas e receitas de código",
+    "recentProjects": "Projetos recentes",
+    "recentProjectsDescription": "Coisas que eu tenho construído"
+  },
+  "sitemap": {
+    "title": "Mapa do Site",
+    "description": "Visão completa de todo o conteúdo e navegação do site",
+    "main-pages": {
+      "title": "Páginas Principais",
+      "description": "Navegação e recursos centrais do site",
+      "items": {
+        "home": {
+          "description": "Página de boas-vindas com visão geral de projetos e artigos"
+        },
+        "blog": {
+          "description": "Artigos técnicos e pensamentos sobre desenvolvimento"
+        },
+        "snippets": {
+          "description": "Notas curtas e receitas práticas de código"
+        },
+        "projects": {
+          "description": "Portfólio de projetos de desenvolvimento e repositórios do GitHub"
+        },
+        "guestbook": {
+          "description": "Livro de visitas público para deixar uma mensagem"
+        },
+        "uses": {
+          "description": "Ferramentas, equipamentos e softwares que eu uso no dia a dia"
+        },
+        "now": {
+          "description": "No que eu estou trabalhando e pensando no momento"
+        },
+        "music": {
+          "description": "Gosto musical, atividade de escuta e estatísticas do Last.fm"
+        },
+        "contact": {
+          "description": "Como entrar em contato comigo"
+        },
+        "about": {
+          "title": "Sobre",
+          "description": "Saiba mais sobre mim e minha trajetória"
+        },
+        "sitemap": {
+          "description": "Visão completa de todas as páginas do site"
+        }
+      }
+    },
+    "blog-posts": {
+      "title": "Postagens do Blog",
+      "description": "Todos os artigos publicados e conteúdo técnico"
+    },
+    "projects": {
+      "title": "Projetos",
+      "description": "Projetos de desenvolvimento e contribuições open source"
+    },
+    "snippets": {
+      "title": "Snippets",
+      "description": "Notas curtas e receitas práticas de código"
+    },
+    "labels": {
+      "live-demo": "Demo",
+      "github": "GitHub"
+    }
+  },
+  "projects": {
+    "description": "A lista dos meus projetos. Tudo foi feito com 💙 (esta página ainda em desenvolvimento).",
+    "title": "Projetos",
+    "content-label": "Projeto",
+    "visit-website": "Visitar Site",
+    "all-repos": "Meus repositórios públicos no GitHub",
+    "featured": "Projetos em Destaque",
+    "all": "Todos os Projetos",
+    "search": {
+      "placeholder": "Pesquisar projetos..."
+    },
+    "filters": {
+      "show": "Mostrar Filtros",
+      "hide": "Ocultar Filtros",
+      "category": "Categoria",
+      "all-categories": "Todas as Categorias",
+      "status": "Status",
+      "all-statuses": "Todos os Status",
+      "technology": "Tecnologia",
+      "all-technologies": "Todas as Tecnologias",
+      "clear": "Limpar filtros"
+    },
+    "results": {
+      "found": "{count, plural, =1 {# projeto encontrado} other {# projetos encontrados}}",
+      "showing": "Mostrando {count, plural, =1 {# projeto} other {# projetos}}"
+    },
+    "empty": {
+      "title": "Nenhum projeto encontrado",
+      "description": "Tente ajustar seus filtros ou termos de pesquisa.",
+      "show-all": "Mostrar todos os projetos"
+    },
+    "card": {
+      "open": "Abrir {name}",
+      "open-aria": "Abrir página do projeto {name}",
+      "featured": "Em destaque",
+      "github": {
+        "title": "Ver código no GitHub",
+        "aria": "Ver código no GitHub (abre em uma nova aba)"
+      },
+      "live": {
+        "title": "Abrir demo ao vivo",
+        "aria": "Abrir demo ao vivo (abre em uma nova aba)"
+      },
+      "started-label": "Iniciado em"
+    },
+    "status": {
+      "active": "Ativo",
+      "archived": "Arquivado",
+      "beta": "Beta",
+      "completed": "Concluído"
+    },
+    "repos": {
+      "empty": "Nenhum repositório encontrado."
+    }
+  },
+  "uses": {
+    "description": "Este é o equipamento que eu uso atualmente para jogar, programar e usar no dia a dia.",
+    "title": "Equipamentos"
+  },
+  "spotify": {
+    "title": "Música",
+    "description": "Aqui está o que estou ouvindo no momento — principais faixas e artistas do meu perfil no Last.fm.",
+    "sections": {
+      "listening-data": {
+        "label": "Dados de escuta",
+        "title": "O que se repete, o que muda e o que está tocando agora."
+      }
+    },
+    "now-listening": {
+      "title": "Agora Tocando",
+      "subtitle": "Tocando atualmente no Last.fm",
+      "not-playing": "Não está tocando nada no momento",
+      "by": "por"
+    },
+    "top-artists": {
+      "title": "Principais Artistas",
+      "subtitle": "Artistas mais ouvidos nos últimos 6 meses",
+      "no-data": "Nenhum dado de artista disponível",
+      "tooltips": {
+        "shuffle-on": "Mostrar ordem original",
+        "shuffle-off": "Embaralhar artistas",
+        "view-list": "Mudar para visualização em lista",
+        "view-grid": "Mudar para visualização em grade"
+      }
+    },
+    "top-songs": {
+      "title": "Principais Músicas",
+      "subtitle": "Faixas mais tocadas nos últimos 6 meses",
+      "no-data": "Nenhuma música disponível"
+    },
+    "recently-played": {
+      "title": "Tocados Recentemente",
+      "subtitle": "Faixas que ouvi recentemente",
+      "no-data": "Nenhuma faixa tocada recentemente disponível"
+    },
+    "stats": {
+      "title": "Estatísticas Musicais",
+      "subtitle": "Seus hábitos e preferências de escuta",
+      "labels": {
+        "total-hours": "Horas Totais",
+        "diversity": "Diversidade",
+        "avg-popularity": "Popularidade Média",
+        "top-artists": "Artistas Principais",
+        "top-genres": "Gêneros Principais"
+      }
+    },
+    "loading": "Carregando dados de música...",
+    "error": "Falha ao carregar dados de música. Por favor, tente novamente.",
+    "refresh": "Atualizar dados",
+    "album": "Álbum",
+    "artist": "Artista",
+    "artists": "Artistas",
+    "song": "Música",
+    "tracks": "faixas",
+    "listeners": "ouvintes",
+    "followers": "Seguidores",
+    "timeline": {
+      "title": "Linha do Tempo Musical",
+      "subtitle": "Visualização do seu histórico de audição",
+      "empty": "Nenhum histórico de audição recente disponível",
+      "periods": {
+        "last-hour": "Última hora",
+        "today": "Hoje",
+        "yesterday": "Ontem",
+        "this-week": "Esta semana",
+        "earlier": "Anterior"
+      },
+      "more-tracks": "+{count} faixas a mais",
+      "count": "({count} {label})",
+      "labels": {
+        "total-tracks": "Total de faixas",
+        "unique-artists": "Artistas únicos",
+        "track": "faixa",
+        "tracks": "faixas"
+      }
+    },
+    "social": {
+      "title": "Compartilhe sua música",
+      "subtitle": "Compartilhe suas faixas favoritas com amigos",
+      "now-playing": "Reproduzindo agora",
+      "top-tracks": "Principais faixas para compartilhar",
+      "share-text": "🎵 Estou curtindo agora \"{name}\" de {artist} — faixa compartilhada do meu perfil musical!",
+      "buttons": {
+        "twitter": "Compartilhar no Twitter",
+        "facebook": "Compartilhar no Facebook",
+        "copy": "Copiar link",
+        "open": "Abrir no Last.fm"
+      },
+      "profile": {
+        "title": "Compartilhe seu perfil musical",
+        "share-title": "🎵 Confira meu gosto musical e o que estou ouvindo agora!",
+        "share-description": "Descubra minhas preferências musicais e atividade de audição"
+      }
+    },
+    "time-ago": {
+      "just-now": "Agora mesmo",
+      "minutes": "há {count}min",
+      "hours": "há {count}h",
+      "days": "há {count}d"
+    },
+    "heatmap": {
+      "title": "Mapa de calor de audição",
+      "subtitle": "Quando você mais ouve",
+      "legend": {
+        "low": "Baixo",
+        "high": "Alto"
+      },
+      "days": {
+        "sun": "Dom",
+        "mon": "Seg",
+        "tue": "Ter",
+        "wed": "Qua",
+        "thu": "Qui",
+        "fri": "Sex",
+        "sat": "Sáb"
+      }
+    },
+    "import": {
+      "title": "Importar histórico local",
+      "subtitle": "Envie um CSV do seu histórico de audição",
+      "choose": "Escolher arquivo",
+      "plays": "Reproduções",
+      "artists": "Artistas",
+      "duration": "Duração",
+      "invalid-file": "Arquivo inválido: esperado um array JSON",
+      "parse-error": "Erro ao interpretar arquivo",
+      "file-too-large": "Este arquivo é grande demais para interpretar."
+    },
+    "no-data": "Nenhum dado disponível",
+    "export": {
+      "csv": "Exportar CSV",
+      "json": "Exportar JSON"
+    },
+    "range": {
+      "short": "Últimas 4 semanas",
+      "medium": "Últimos 6 meses",
+      "long": "Todo o período"
+    }
+  },
+  "mascot": {
+    "ariaLabel": "Nery - Assistente virtual",
+    "close": "Fechar",
+    "hide": "Ocultar",
+    "hideForNow": "Ocultar por agora",
+    "speechBubble": "Mensagem da Nery",
+    "settings": {
+      "title": "Configurações da Nery",
+      "close": "Fechar configurações",
+      "open": "Abrir configurações",
+      "animations": "Animações",
+      "speechBubbles": "Balões de fala",
+      "soundEffects": "Efeitos sonoros",
+      "messageDuration": "Duração da mensagem",
+      "hideUntilRestored": "Ocultar até restaurar",
+      "bubblePosition": "Posição do balão",
+      "positions": {
+        "bottomRight": "Canto Inferior Direito",
+        "bottomLeft": "Canto Inferior Esquerdo",
+        "topRight": "Canto Superior Direito",
+        "topLeft": "Canto Superior Esquerdo"
+      }
+    },
+    "easterEgg": {
+      "retroMode": "Modo retrô ativado! 🎮"
+    },
+    "notifications": {
+      "newPost": "Ei! Publiquei um novo artigo: {title}. Quer dar uma olhada? 📝"
+    },
+    "actions": {
+      "navigating": "Entendido! Te levando para {target} em um instante... 🚀"
+    },
+    "interactions": {
+      "tickle": "Ei! Isso faz cócegas! Haha! 😄",
+      "dizzy": "Uau... acho que girei demais... 😵‍💫",
+      "selectionExplain": "Quer que eu te explique o que é isso?",
+      "explainButton": "Explicar",
+      "explainPrompt": "Pode me explicar este trecho de texto que selecionei?\n\n\"{text}\""
+    },
+    "restore": "Trazer a Nery de volta",
+    "idle": {
+      "tip1": "💡 Sabia que você pode usar Shift+Y para me trazer de volta se eu estiver oculto?",
+      "tip2": "🎮 Experimente o minigame! Clique no ícone do controle no meu balão de fala.",
+      "tip3": "⚙️ Personalize meu comportamento no painel de configurações.",
+      "tip4": "🎯 Estou aqui para ajudar! Fique à vontade para fazer perguntas ou explorar o site.",
+      "tip5": "🌟 Encontrou algum bug? Me avise que eu ajudo a reportar!"
+    },
+    "menu": {
+      "open": "Abrir menu",
+      "reportBug": "Reportar bug / Contato",
+      "viewProjects": "Ver Projetos",
+      "aiChat": "Chat com IA",
+      "miniGame": "Minigame",
+      "settings": "Configurações"
+    },
+    "contact": {
+      "title": "Contatar meu criador, Yuri",
+      "close": "Fechar contato",
+      "description": "Encontrou um bug ou quer entrar em contato? Aqui está o e-mail do meu criador:",
+      "copy": "Copiar e-mail",
+      "copySuccess": "E-mail copiado para a área de transferência!",
+      "copyError": "Falha ao copiar e-mail. Tente novamente."
+    },
+    "aiChat": {
+      "userLabel": "Eu",
+      "openSearch": "Abrir busca",
+      "expandChat": "Expandir conversa",
+      "compactChat": "Modo compacto",
+      "editMessage": "Editar mensagem",
+      "regenerate": "Gerar resposta novamente",
+      "title": "Conversar com Nery",
+      "clear": "Limpar",
+      "close": "Fechar",
+      "conversations": "Conversas",
+      "provider": "Provedor",
+      "newChat": "Nova conversa",
+      "newChatTitle": "Nova conversa",
+      "more": "Mais",
+      "rename": "Renomear",
+      "renamePrompt": "Renomear conversa",
+      "deleteChat": "Excluir conversa",
+      "deleteConfirm": "Tem certeza que deseja excluir esta conversa?",
+      "share": "Compartilhar",
+      "citations": {
+        "title": "Fontes",
+        "actions": {
+          "open": "Abrir",
+          "copyLink": "Copiar link",
+          "moreLikeThis": "Mais como isso"
+        },
+        "linkCopied": "Link copiado",
+        "linkCopyFailed": "Falha ao copiar link",
+        "moreLikeThisPrompt": "Recomende mais {type} como \"{title}\". Por favor inclua links.",
+        "types": {
+          "post": "Post",
+          "project": "Projeto",
+          "page": "Página",
+          "snippet": "Snippet"
+        }
+      },
+      "shareCopied": "Link de compartilhamento copiado",
+      "shareCopyFailed": "Falha ao copiar link de compartilhamento",
+      "importedTitle": "Conversa importada",
+      "imported": "Conversa importada",
+      "importFailed": "Falha ao importar conversa",
+      "copyMessage": "Copiar mensagem",
+      "messageCopied": "Mensagem copiada",
+      "messageCopyFailed": "Falha ao copiar mensagem",
+      "welcomeMessage": "Oi! Sou a Nery Mizuki, mascote virtual e assistente de IA do Yuri! ✨ Podemos conversar sobre tecnologia, o site ou qualquer assunto que desperte sua curiosidade.",
+      "errorMessage": "Desculpe, estou tendo problemas agora. Tente novamente mais tarde! 😅",
+      "thinking": "Nery está pensando...",
+      "placeholder": "Me pergunte qualquer coisa...",
+      "connectionError": "Problemas de conexão. Tente novamente.",
+      "footer": "Nery AI by Yuri",
+      "providers": {
+        "auto": "Auto",
+        "hf": "Nery (Médio)",
+        "hf_local": "Nery (Baixa)",
+        "gemini": "Gemini",
+        "groq": "Nery (Alta)",
+        "ollama": "Ollama"
+      },
+      "feedback": {
+        "like": "Gostei",
+        "dislike": "Não gostei",
+        "commentPlaceholder": "Conte o que deu errado (opcional)",
+        "send": "Enviar",
+        "cancel": "Cancelar",
+        "sent": "Obrigado pelo feedback!",
+        "error": "Falha ao enviar feedback"
+      },
+      "modes": {
+        "chat": "Conversar",
+        "imageGen": "Gerar",
+        "imageAnalyze": "Analisar",
+        "speech": "Fala"
+      },
+      "descriptions": {
+        "chat": "Conversa de texto com IA",
+        "imageGen": "Criar imagens a partir de prompts de texto",
+        "imageAnalyze": "Analisar e descrever imagens",
+        "speech": "Converter texto em fala"
+      },
+      "placeholders": {
+        "chat": "Digite sua mensagem...",
+        "imageGen": "Descreva a imagem que você quer gerar...",
+        "imageAnalyze": "Pergunte sobre a imagem enviada...",
+        "speech": "Digite o texto para converter em fala..."
+      },
+      "titles": {
+        "chat": "Chat IA",
+        "imageGen": "Gerador de Imagens",
+        "imageAnalyze": "Analisador de Imagens",
+        "speech": "Texto para Fala"
+      },
+      "upload": "Enviar imagem para analisar",
+      "selected": "Selecionado: {filename}",
+      "generatedImage": "Imagem gerada:",
+      "generatedAudio": "Áudio gerado:",
+      "switchModel": "Trocar Modelo de IA",
+      "availableFeatures": "Recursos disponíveis para {model}",
+      "featureNotAvailable": "{feature} não disponível para este modelo",
+      "online": "Online",
+      "sendMessage": "Enviar mensagem",
+      "cancelResponse": "Cancelar resposta",
+      "cancelledMessage": "Resposta cancelada.",
+      "status": {
+        "checking": "Verificando a Nery AI...",
+        "ready": "Nery AI pronta",
+        "searching": "Nery está pesquisando…",
+        "reading": "Nery está lendo…",
+        "responding": "Nery AI está respondendo...",
+        "unavailable": "Nery AI indisponível",
+        "offline": "Sem conexão"
+      },
+      "quickPrompts": {
+        "title": "Começos rápidos",
+        "items": {
+          "siteGuide": {
+            "label": "Me guie",
+            "prompt": "Mostre as principais áreas deste site e sugira por onde começar."
+          },
+          "projects": {
+            "label": "Ver projetos",
+            "prompt": "Me apresente os projetos do Yuri e recomende um para abrir primeiro."
+          },
+          "recentPosts": {
+            "label": "Posts recentes",
+            "prompt": "Recomende um post recente do blog e inclua o link."
+          },
+          "recommendPost": {
+            "label": "Recomendar post",
+            "prompt": "Recomende um post sobre bancos de dados, infraestrutura ou desenvolvimento web."
+          },
+          "topicSearch": {
+            "label": "Buscar por tema",
+            "prompt": "Me ajude a encontrar conteúdo sobre bancos de dados ou infraestrutura."
+          },
+          "summarizePage": {
+            "label": "Resumir isto",
+            "prompt": "Resuma esta página em alguns tópicos."
+          },
+          "relatedPost": {
+            "label": "Posts relacionados",
+            "prompt": "Recomende posts relacionados ao que estou lendo agora."
+          },
+          "keyTakeaway": {
+            "label": "Ideia principal",
+            "prompt": "Qual é a ideia principal deste post?"
+          },
+          "explainSnippet": {
+            "label": "Explicar snippet",
+            "prompt": "Explique este snippet e quando devo usá-lo."
+          },
+          "applySnippet": {
+            "label": "Como usar",
+            "prompt": "Mostre uma forma prática de usar este snippet."
+          },
+          "relatedSnippet": {
+            "label": "Snippets relacionados",
+            "prompt": "Recomende snippets relacionados a este."
+          },
+          "recommendProject": {
+            "label": "Recomendar projeto",
+            "prompt": "Recomende um projeto do site e explique o motivo."
+          },
+          "projectStack": {
+            "label": "Stack técnica",
+            "prompt": "Me diga quais tecnologias se destacam neste projeto ou página."
+          },
+          "summarizeProject": {
+            "label": "Resumir projeto",
+            "prompt": "Resuma este projeto e seu principal valor."
+          },
+          "relatedProject": {
+            "label": "Projetos relacionados",
+            "prompt": "Recomende projetos relacionados a este."
+          },
+          "aboutYuri": {
+            "label": "Sobre Yuri",
+            "prompt": "Me diga quem é Yuri com base neste site."
+          },
+          "currentFocus": {
+            "label": "Foco atual",
+            "prompt": "No que Yuri está focado agora?"
+          },
+          "contactYuri": {
+            "label": "Contato",
+            "prompt": "Como posso entrar em contato com Yuri?"
+          },
+          "recommendContent": {
+            "label": "Recomendar conteúdo",
+            "prompt": "Recomende algo útil para ler ou explorar neste site."
+          }
+        }
+      },
+      "retry": "Tentar novamente",
+      "turnstilePending": "Verificação de segurança pendente - tente novamente em instantes."
+    },
+    "chatbot": {
+      "title": "Conversar com a Nery",
+      "close": "Fechar chat",
+      "description": "Escolha um tópico para conversar:",
+      "options": {
+        "contact": "Quero entrar em contato",
+        "feedback": "Tenho um feedback",
+        "help": "Preciso de ajuda",
+        "bug": "Encontrei um bug",
+        "feature": "Tenho uma sugestão de recurso",
+        "general": "Só quero conversar"
+      },
+      "responses": {
+        "contact": "Ótimo! Você pode contatar meu criador, Yuri, em [me@yuricunha.com](mailto:me@yuricunha.com). Ele adora ouvir os visitantes!",
+        "feedback": "Obrigado pelo seu feedback! Ele ajuda a melhorar o site para todo mundo. Sinta-se à vontade para enviar detalhes para [me@yuricunha.com](mailto:me@yuricunha.com).",
+        "help": "Estou aqui para ajudar! Sobre o que você quer saber? Explore o site ou me pergunte algo específico.",
+        "bug": "Obrigado por reportar! Por favor, envie um e-mail para [me@yuricunha.com](mailto:me@yuricunha.com) com os detalhes do que você encontrou. Todo relato ajuda a melhorar o site!",
+        "feature": "Isso é empolgante! Meu criador, Yuri, adora ouvir novas ideias. Envie sua sugestão para [me@yuricunha.com](mailto:me@yuricunha.com).",
+        "general": "Adoro conversar com visitantes! Como está seu dia? Fique à vontade para explorar o site ou me perguntar qualquer coisa!"
+      }
+    },
+    "greetings": {
+      "morning": "Bom dia! Eu sou a Nery! ☀️",
+      "afternoon": "Boa tarde! Eu sou a Nery! 🌤️",
+      "evening": "Boa noite! Eu sou a Nery! 🌅",
+      "night": "Boa noite! Eu sou a Nery! 🌙"
+    },
+    "game": {
+      "title": "Minigame da Nery",
+      "close": "Fechar jogo",
+      "open": "Abrir jogo",
+      "score": "Pontuação",
+      "time": "Tempo",
+      "highScore": "Recorde",
+      "instructions": "Clique no alvo quantas vezes conseguir em 30 segundos!",
+      "start": "Iniciar Jogo",
+      "playAgain": "Jogar Novamente",
+      "gameOver": "Fim de jogo! Sua pontuação: {score}",
+      "clickTarget": "Clique no alvo",
+      "difficulty": {
+        "label": "Dificuldade:",
+        "aria": "Selecionar dificuldade",
+        "options": {
+          "easy": "Fácil",
+          "medium": "Médio",
+          "hard": "Difícil"
+        }
+      },
+      "mode": {
+        "label": "Modo:",
+        "aria": "Selecionar modo",
+        "options": {
+          "classic": "Clássico",
+          "survival": "Sobrevivência",
+          "challenge": "Desafio"
+        }
+      }
+    },
+    "messages": {
+      "0": "Oi! Eu sou a Nery, sua assistente virtual! Precisa de ajuda para navegar?",
+      "1": "Sabia que você pode ativar o modo retrô com o Código Konami?",
+      "2": "Hora de fazer uma pausa para um café! ☕",
+      "3": "Ei, encontrei um easter egg escondido! Quer ver?",
+      "4": "Não esqueça de conferir os projetos mais recentes do meu criador, Yuri!",
+      "5": "Bem-vindo ao site! Como posso ajudar hoje?",
+      "6": "Fique à vontade para explorar! Tem muita coisa para descobrir.",
+      "7": "Precisa entrar em contato? Veja a seção de contato!",
+      "8": "Sabia que este site foi feito com Next.js e TypeScript?",
+      "9": "Obrigado pela visita! Espero que você esteja tendo um ótimo dia!",
+      "10": "Quer ver no que meu criador, Yuri, está trabalhando? Confira os projetos!",
+      "11": "Adoro ajudar visitantes e compartilhar conhecimento. E você?",
+      "12": "O visual agora é quente, escuro e bem focado.",
+      "13": "Este site é totalmente responsivo. Tente redimensionar o navegador!",
+      "14": "Encontrou algum bug? Me avise que eu ajudo a reportar!",
+      "15": "Estou sempre aprendendo coisas novas com meu criador, Yuri. Qual sua descoberta mais recente?",
+      "16": "Meu criador, Yuri, constrói e opera sistemas do hardware aos serviços. Legal, né?",
+      "17": "Posso te ajudar a encontrar qualquer coisa no site!",
+      "18": "Sabia que meu criador, Yuri, começou essa jornada em 2018?",
+      "19": "O minigame é uma ótima maneira de fazer uma pausa!",
+      "20": "Estou aqui para tornar sua visita mais agradável!",
+      "21": "Meu criador, Yuri, escreve sobre tecnologia e vida no blog.",
+      "22": "Já viu a seção de projetos? O trabalho do meu criador é incrível!",
+      "23": "Adoro quando visitantes exploram diferentes páginas!",
+      "24": "O livro de visitas é um ótimo lugar para deixar uma mensagem!",
+      "25": "Meu criador, Yuri, está sempre trabalhando em algo novo!",
+      "26": "Sabia que você pode personalizar meu comportamento nas configurações?",
+      "27": "Estou aqui para ajudar a melhorar sua experiência!",
+      "28": "Meu criador, Yuri, adora compartilhar conhecimento pelo blog.",
+      "29": "O site foi projetado para ser acessível a todos!",
+      "30": "Estou aprendendo coisas novas todos os dias com meu criador, Yuri!",
+      "31": "Já conferiu a página de equipamentos? A configuração do meu criador é impressionante!",
+      "32": "Estou aqui para te guiar pelo site!",
+      "33": "Meu criador, Yuri, acredita no poder do código aberto!",
+      "34": "A página do Spotify mostra o que estou ouvindo!",
+      "35": "Estou sempre empolgada para conhecer novos visitantes!",
+      "36": "Meu criador, Yuri, adora ajudar outras pessoas a aprender!",
+      "37": "Sabia que você pode fixar mensagens para mantê-las visíveis?",
+      "38": "Estou aqui para tornar a navegação mais divertida!",
+      "39": "Meu criador, Yuri, é apaixonado por tecnologia!",
+      "40": "A busca pode te ajudar a encontrar qualquer coisa rapidamente!",
+      "41": "Meu criador, Yuri, está sempre aberto a feedbacks e sugestões!",
+      "42": "O painel admin ajuda a gerenciar o site com eficiência!",
+      "43": "Adoro ver novos comentários e interações no site!",
+      "44": "Meu criador, Yuri, acredita em construir coisas que importam!",
+      "45": "O site está em constante evolução com novos recursos!",
+      "46": "Estou aqui para tornar a tecnologia mais acessível a todos!",
+      "47": "Meu criador, Yuri, adora resolver problemas complexos!",
+      "48": "A comunidade ao redor deste site é incrível!",
+      "49": "Estou sempre pronta para ajudar com qualquer dúvida que você tiver!"
+    },
+    "pageMessages": {
+      "404": {
+        "0": "Opa! Parece que você se perdeu! 🗺️",
+        "1": "Não se preocupe, eu posso ajudar a voltar ao caminho!",
+        "2": "Tente usar o menu de navegação ou a busca.",
+        "3": "A página inicial é sempre um bom ponto de partida!",
+        "4": "Meu criador, Yuri, está trabalhando para melhorar a navegação!",
+        "5": "Sinta-se à vontade para reportar links quebrados que encontrar!",
+        "6": "Até os melhores exploradores se perdem às vezes! 🧭",
+        "7": "Esta página pode ter sido movida ou ainda não existe!",
+        "8": "Use a busca para encontrar o que estava procurando!",
+        "9": "O menu de navegação contém todas as seções principais organizadas!",
+        "10": "Às vezes se perder leva a descobrir algo melhor!",
+        "11": "Verifique a URL para erros de digitação - é um motivo comum!",
+        "12": "O site está em constante crescimento, então novos conteúdos aparecem regularmente!",
+        "13": "Links quebrados acontecem - obrigado por ajudar a melhorar o site!",
+        "14": "Cada 404 é uma chance de explorar algo novo!",
+        "15": "Em caso de dúvida, a página inicial tem links para tudo importante! 🏠"
+      },
+      "home": {
+        "0": "Bem-vindo à página inicial! 👋 Eu sou a Nery, sua assistente virtual!",
+        "1": "Aqui é onde tudo começa. Pronto para explorar?",
+        "2": "Meu criador, Yuri, é Infrastructure & Platform Engineer. Quer saber mais?",
+        "3": "Confira os artigos e projetos mais recentes abaixo!",
+        "4": "Sinta-se à vontade para explorar qualquer seção que te interesse!",
+        "5": "O menu de navegação pode te ajudar a encontrar o que procura!",
+        "6": "Lar doce lar! É aqui que a mágica acontece ✨",
+        "7": "Procurando algo específico? Posso te ajudar a navegar!",
+        "8": "Dica: Você pode mudar minha posição nas configurações 📍",
+        "9": "Adoro conhecer novos visitantes! Obrigada por passar por aqui! 😊",
+        "10": "As últimas atualizações e conteúdos sempre aparecem aqui primeiro!",
+        "11": "Com curiosidade? Cada seção tem algo único pra oferecer!",
+        "12": "Dica pro: Use a busca para encontrar exatamente o que precisa! 🔍",
+        "13": "Este site está sempre evoluindo com novos recursos e conteúdo!",
+        "14": "Quer ficar por dentro? Volte sempre para conteúdo novo!",
+        "15": "Estou aqui 24/7 para te ajudar a explorar e descobrir novidades!"
+      },
+      "blog": {
+        "0": "Bem-vindo ao blog! 📝",
+        "1": "Meu criador, Yuri, escreve sobre tecnologia, bancos de dados, e às vezes sobre a vida.",
+        "2": "Sinta-se à vontade para deixar comentários nas postagens!",
+        "3": "Que tópicos você gostaria de ler?",
+        "4": "O blog é atualizado regularmente com conteúdo novo!",
+        "5": "Você pode filtrar artigos por tags e categorias!",
+        "6": "Tantos artigos interessantes para mergulhar! 📚",
+        "7": "Cada post é feito com cuidado e experiência prática!",
+        "8": "Não esqueça de compartilhar artigos que achar valiosos! 🔗",
+        "9": "A seção de comentários é onde as discussões acontecem!",
+        "10": "Procurando algo específico? Tente a busca ou as tags!",
+        "11": "Novos artigos aparecem regularmente - marque seus favoritos! ⭐",
+        "12": "De dicas para iniciantes a conceitos avançados, tem conteúdo pra todo mundo!",
+        "13": "Curte bancos de dados, desenvolvimento web e insights de tecnologia? Você está no lugar certo!",
+        "14": "O blog reflete anos de aprendizado e experiências reais de projeto!",
+        "15": "Tem dúvidas sobre um artigo? Os comentários são perfeitos pra isso!"
+      },
+      "blogPost": {
+        "0": "Vale a pena a leitura! 📖",
+        "1": "Isso me fez pensar... 🤔",
+        "2": "Perspectiva interessante sobre o tema!",
+        "3": "Meu criador, Yuri, colocou muito pensamento nisso.",
+        "4": "Espero que esteja gostando deste artigo!",
+        "5": "Sinta-se à vontade para compartilhar suas ideias nos comentários!",
+        "6": "Este conteúdo vale a pena dedicar um tempo para ler.",
+        "7": "Adoro quando as pessoas se aprofundam em tópicos assim!",
+        "8": "Os insights aqui são realmente valiosos.",
+        "9": "Este tipo de conteúdo torna o aprendizado divertido!"
+      },
+      "snippet": {
+        "0": "Bem-vindo à prateleira de snippets! ✂️",
+        "1": "Notas pequenas conseguem economizar muito tempo de debugging.",
+        "2": "Precisa de uma receita rápida? Esta seção foi feita para leitura ágil.",
+        "3": "Selecione qualquer trecho confuso e eu posso ajudar a explicar.",
+        "4": "Snippets são onde pequenas lições viram ferramentas reutilizáveis.",
+        "5": "São notas práticas de trabalho real, não peças de museu.",
+        "6": "Curto, direto e fácil de revisitar depois.",
+        "7": "Achou um padrão útil? Salve para o próximo projeto."
+      },
+      "projects": {
+        "0": "Aqui estão os projetos! 🚀",
+        "1": "Tudo foi feito com amor e muito café ☕",
+        "2": "Quer colaborar? Vamos construir algo incrível!",
+        "3": "Cada projeto ensinou algo novo ao meu criador, Yuri.",
+        "4": "Todos os projetos são open source e disponíveis no GitHub!",
+        "5": "Sinta-se à vontade para contribuir ou sugerir melhorias!",
+        "6": "De pequenas utilidades a aplicações full-stack - diversidade é chave! 🛠️",
+        "7": "Cada projeto resolve um problema real ou explora nova tecnologia!",
+        "8": "Confira as stacks - sempre experimentando as ferramentas mais recentes!",
+        "9": "Demos ao vivo estão disponíveis na maioria dos projetos - experimente! 🌐",
+        "10": "O código-fonte é limpo, documentado e pronto para contribuições!",
+        "11": "Encontrou um bug ou tem uma ideia? Issues e PRs são bem-vindos!",
+        "12": "Esses projetos representam anos de aprendizado e experimentação!",
+        "13": "Dê uma estrela nos repositórios que você gosta - isso motiva muito! ⭐",
+        "14": "De bancos de dados a apps web, cada projeto tem sua história!",
+        "15": "Quer construir algo junto? Colaboração torna tudo melhor!"
+      },
+      "projectsDetail": {
+        "0": "Belo projeto! 🔧",
+        "1": "Curioso sobre a stack por trás disso?",
+        "2": "Normalmente você encontra o código-fonte no GitHub.",
+        "3": "Se houver uma demo ao vivo, experimente!",
+        "4": "Open source significa que suas ideias são bem-vindas.",
+        "5": "Encontrar algo para melhorar? Issues e PRs são apreciados!",
+        "6": "Ler código pode ser tão divertido quanto usar o app.",
+        "7": "Este projeto reflete aprendizados do mundo real.",
+        "8": "Dê uma estrela no repo se você gostou! ⭐",
+        "9": "O que você construiria em cima disso?"
+      },
+      "about": {
+        "0": "Quer saber mais sobre meu criador, Yuri? 🤔",
+        "1": "Meu criador, Yuri, é apenas uma pessoa que ama bancos de dados e programação.",
+        "2": "Fique à vontade para fazer perguntas!",
+        "3": "A jornada começou em 2018. Ainda aprendendo todo dia!",
+        "4": "Meu criador, Yuri, adora compartilhar conhecimento e ajudar os outros!",
+        "5": "A página sobre traz todos os detalhes da jornada!",
+        "6": "Linux, servidores, containers e bancos de dados: Yuri gosta de ver como o sistema inteiro se encaixa.",
+        "7": "Do Brasil para o mundo - tecnologia nos conecta! 🌎",
+        "8": "Sempre aprendendo, sempre crescendo, sempre curioso por novas tecnologias!",
+        "9": "Acredita em open source, compartilhamento de conhecimento e ajudar os outros a vencer!",
+        "10": "Sessões de programação com cafeína e resolução de problemas até tarde! ☕",
+        "11": "A história inclui falhas, sucessos e tudo mais!",
+        "12": "Acredita que a melhor forma de aprender é construindo e ensinando!",
+        "13": "Bancos de dados fazem parte do trabalho, mas sistemas são o quadro maior.",
+        "14": "Cada projeto é uma oportunidade de aprendizado e ajudar outras pessoas!",
+        "15": "Quer se conectar? As informações de contato estão nesta página!"
+      },
+      "uses": {
+        "0": "Esta é a configuração! 💻",
+        "1": "Configuração bem legal, né? Meu criador, Yuri, ama seus equipamentos!",
+        "2": "Quer saber o que é usado para desenvolvimento?",
+        "3": "Boas ferramentas fazem toda a diferença!",
+        "4": "A configuração está em constante evolução com novas ferramentas!",
+        "5": "Sinta-se à vontade para perguntar sobre qualquer ferramenta ou setup!",
+        "6": "De hardware a software - cada ferramenta foi escolhida com cuidado! ⚙️",
+        "7": "O equilíbrio perfeito entre desempenho, produtividade e estética!",
+        "8": "Sempre experimentando novas ferramentas e fluxos de trabalho!",
+        "9": "Essas ferramentas impulsionaram inúmeros projetos e maratonas de debugging!",
+        "10": "Curioso sobre uma escolha específica? Cada uma tem uma história!",
+        "11": "A configuração evolui com novas descobertas e necessidades!",
+        "12": "De editores a ferramentas de banco de dados - tudo otimizado para eficiência!",
+        "13": "Boas ferramentas não tornam você um dev melhor, mas ajudam muito! 🛠️",
+        "14": "A configuração reflete anos tentando diferentes ferramentas e encontrando o que funciona!",
+        "15": "Quer recomendações? Essas ferramentas foram testadas em projetos reais!"
+      },
+      "music": {
+        "0": "Bem-vindo ao cantinho da música! 🎵",
+        "1": "Música boa ou ruim? Não sei, mas meu criador, Yuri, gosta!",
+        "2": "Música ajuda a focar enquanto código roda.",
+        "3": "O que você está ouvindo ultimamente?",
+        "4": "A playlist é atualizada regularmente com novas descobertas!",
+        "5": "Música é uma ótima forma de se manter motivado durante o trabalho!",
+        "6": "A trilha sonora de muitas sessões de programação e insights criativos! 🎧",
+        "7": "De lo-fi a faixas energéticas - música para todo humor de codar!",
+        "8": "Essas playlists ajudaram a passar por sessões de debugging e builds!",
+        "9": "Música e código combinam como café e noites longas! ☕",
+        "10": "Descubra novos artistas e gêneros que alimentam criatividade e foco!",
+        "11": "A playlist ideal para diferentes tipos de trabalho e níveis de energia!",
+        "12": "O gosto musical evolui assim como as habilidades de programação - sempre descobrindo!",
+        "13": "Qual é sua trilha sonora para codar? Música pode definir uma sessão produtiva!",
+        "14": "De ambient a animado - encontre o ritmo perfeito para seu fluxo! 🎶",
+        "15": "Do ambiente ao animado - encontre o ritmo perfeito para o seu fluxo! 🎶"
+      },
+      "guestbook": {
+        "0": "Deixe uma mensagem no livro de visitas! 📖",
+        "1": "Meu criador, Yuri, adora ler mensagens dos visitantes!",
+        "2": "Sinta-se à vontade para dizer oi ou fazer perguntas!",
+        "3": "Sua mensagem vai alegrar o dia dele!",
+        "4": "O livro de visitas é uma ótima maneira de se conectar com a comunidade!",
+        "5": "Todas as mensagens são moderadas para manter o espaço amigável!",
+        "6": "Um livro de visitas digital para a web moderna - que legal é isso? ✨",
+        "7": "Toda mensagem é lida e apreciada - você faz parte da comunidade!",
+        "8": "Compartilhe suas ideias, feedbacks ou só diga oi - tudo bem vindo!",
+        "9": "O livro conecta visitantes do mundo inteiro! 🌍",
+        "10": "Sua mensagem pode inspirar o próximo post ou projeto!",
+        "11": "De cumprimentos rápidos a feedbacks detalhados - toda mensagem conta!",
+        "12": "O livro de visitas lembra que por trás de cada site existem pessoas reais!",
+        "13": "Participe da conversa e faça parte desta comunidade em crescimento!",
+        "14": "Mensagens aqui já geraram colaborações, amizades e novas ideias!",
+        "15": "Não seja tímido - sua voz agrega muito a este espaço! 💬"
+      },
+      "now": {
+        "0": "Esta é a página now: foco atual, momento atual.",
+        "1": "Um pequeno retrato do que meu criador, Yuri, anda fazendo.",
+        "2": "Páginas now são honestas: nem tudo precisa ser lançamento.",
+        "3": "Esta seção muda conforme as prioridades mudam.",
+        "4": "Curioso sobre o que está ativo agora? Você está no lugar certo.",
+        "5": "Pense nisso como uma atualização de status com um pouco mais de alma."
+      },
+      "settings": {
+        "0": "Configurações são onde preferências ganham um lar decente.",
+        "1": "Pequenos ajustes podem deixar o site inteiro mais confortável.",
+        "2": "Tire um instante para ajustar tudo do seu jeito.",
+        "3": "Bom software lembra o que importa para você.",
+        "4": "Se algo parecer estranho, esta página é um bom começo.",
+        "5": "Preferências devem ser previsíveis do melhor jeito possível."
+      },
+      "notifications": {
+        "0": "Aqui ficam suas notificações. Sinais recentes aparecem por aqui.",
+        "1": "Uma caixa limpa deixa o site mais fácil de acompanhar.",
+        "2": "Vou tentar manter pouco ruído e deixar o útil visível.",
+        "3": "Notificações funcionam melhor quando respeitam sua atenção.",
+        "4": "Atualizações não lidas? É aqui que elas se juntam.",
+        "5": "Um pouco de contexto no momento certo ajuda bastante."
+      },
+      "sitemap": {
+        "0": "O sitemap é o índice do site.",
+        "1": "Quando a navegação parece confusa, esta página mostra o mapa inteiro.",
+        "2": "Todo canto importante do site deve ser alcançável por aqui.",
+        "3": "A busca é rápida, mas às vezes um mapa é melhor.",
+        "4": "Este é um jeito organizado de descobrir páginas que você talvez tenha perdido.",
+        "5": "Todo caminho uma hora volta para a estrutura."
+      },
+      "offline": {
+        "0": "Parece que a conexão fez uma pausa.",
+        "1": "Sem pânico. Algumas partes do site ainda podem estar disponíveis.",
+        "2": "Quando a rede voltar, a página deve se recuperar.",
+        "3": "Estados offline também merecem cuidado."
+      },
+      "admin": {
+        "0": "Bem-vindo ao painel admin! 🔧",
+        "1": "Esta área é para gestão do site e moderação.",
+        "2": "Meu criador, Yuri, usa isso para manter o site funcionando bem.",
+        "3": "Ferramentas de admin ajudam a gerenciar usuários, comentários e conteúdo.",
+        "4": "O painel admin está em constante melhoria!",
+        "5": "Segurança e moderação são prioridades por aqui!"
+      },
+      "search": {
+        "0": "Procurando algo específico? 🔍",
+        "1": "A busca pode te ajudar a encontrar qualquer coisa rapidamente!",
+        "2": "Tente palavras-chave diferentes para obter resultados melhores.",
+        "3": "A busca funciona em todo o conteúdo do site!",
+        "4": "A busca é alimentada por algoritmos avançados!",
+        "5": "Não consegue achar? Me avise!",
+        "6": "Busca inteligente que entende contexto e encontra conteúdo relevante! 🧠",
+        "7": "Pesquise artigos, projetos e páginas em um só lugar!",
+        "8": "Dica: Use termos específicos para resultados mais precisos!",
+        "9": "O índice de busca é atualizado com novos conteúdos constantemente!",
+        "10": "Achou algo interessante? Salve para consultar depois!",
+        "11": "Resultados são ranqueados por relevância e atualidade!",
+        "12": "Não lembra o título exato? Tente buscar por tópico ou palavra-chave!",
+        "13": "A busca aprende e melhora a cada consulta!",
+        "14": "De artigos técnicos a detalhes de projetos - encontre tudo aqui!",
+        "15": "A busca é sua aliada para navegar volumes grandes de conteúdo! 🗂️"
+      },
+      "contact": {
+        "0": "Quer entrar em contato? 📧",
+        "1": "Meu criador, Yuri, adora ouvir dos visitantes!",
+        "2": "Sinta-se à vontade para entrar em contato para colaborações ou perguntas!",
+        "3": "O formulário de contato facilita o envio de mensagens!",
+        "4": "Meu criador, Yuri, geralmente responde em 24-48 horas!",
+        "5": "Você também pode se conectar nas redes sociais!",
+        "6": "De propostas freelance a oportunidades de palestras - tudo bem-vindo! 💼",
+        "7": "Toda mensagem é lida pessoalmente - você não está enviando para um bot!",
+        "8": "Seja uma pergunta, colaboração ou só um oi - entre em contato!",
+        "9": "Os canais de contato estão abertos e receptivos a todos!",
+        "10": "Encontrou um bug ou tem feedback? Este é o lugar para compartilhar!",
+        "11": "Colaborações levaram a alguns dos melhores projetos!",
+        "12": "Propostas profissionais são sempre bem-vindas e apreciadas!",
+        "13": "Sua mensagem pode ser o início de algo incrível!",
+        "14": "Não hesite - meu criador, Yuri, é amigável e responsivo!",
+        "15": "As melhores conexões começam com uma mensagem simples! 🤝"
+      }
+    }
+  },
+  "contact": {
+    "title": "Contato",
+    "description": "Entre em contato para colaborações, perguntas ou apenas para dizer olá",
+    "page-title": "Contato",
+    "page-description": "Vamos nos conectar! Entre em contato para colaborações, perguntas ou apenas para dizer olá",
+    "form": {
+      "title": "Enviar uma Mensagem",
+      "description": "Preencha o formulário abaixo e eu retornarei em breve",
+      "name": {
+        "label": "Nome",
+        "placeholder": "Seu nome",
+        "required": "Nome é obrigatório",
+        "max-length": "Nome deve ter menos de 100 caracteres"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "seu@email.com",
+        "required": "Email é obrigatório",
+        "invalid": "Por favor, insira um endereço de email válido"
+      },
+      "subject": {
+        "label": "Assunto",
+        "placeholder": "Sobre o que é?",
+        "required": "Assunto é obrigatório",
+        "max-length": "Assunto deve ter menos de 200 caracteres"
+      },
+      "message": {
+        "label": "Mensagem",
+        "placeholder": "Conte-me mais sobre seu projeto, pergunta ou ideia...",
+        "required": "Mensagem é obrigatória",
+        "min-length": "Mensagem deve ter pelo menos 10 caracteres",
+        "max-length": "Mensagem deve ter menos de 2000 caracteres",
+        "character-count": "{count}/2000 caracteres"
+      },
+      "submit": "Enviar Mensagem",
+      "submitting": "Enviando...",
+      "success": "Mensagem enviada com sucesso!",
+      "error": "Falha ao enviar mensagem. Por favor, tente novamente.",
+      "network-error": "Erro de rede. Por favor, verifique sua conexão e tente novamente.",
+      "turnstile-required": "Conclua o desafio de verificação",
+      "turnstile-error": "Falha na verificação de segurança. Por favor, tente novamente."
+    },
+    "direct": {
+      "title": "Contato Direto",
+      "description": "Prefere email? Entre em contato diretamente",
+      "email-label": "Email",
+      "response-time": "Geralmente respondo em 24-48 horas.",
+      "urgent": "Para assuntos urgentes, por favor mencione na linha de assunto."
+    },
+    "social": {
+      "title": "Conecte-se nas Redes Sociais",
+      "description": "Me siga em várias plataformas",
+      "github": {
+        "name": "GitHub",
+        "description": "Acompanhe meu código e projetos open source"
+      },
+      "twitter": {
+        "name": "Twitter",
+        "description": "Conecte-se comigo no Twitter"
+      },
+      "linkedin": {
+        "name": "LinkedIn",
+        "description": "Networking profissional e atualizações de carreira"
+      }
+    },
+    "faq": {
+      "title": "Perguntas Rápidas",
+      "description": "Dúvidas comuns e respostas",
+      "freelance": {
+        "question": "Disponível para trabalho freelance?",
+        "answer": "Atualmente aberto a projetos interessantes. Vamos discutir suas necessidades!"
+      },
+      "collaborations": {
+        "question": "Aberto a colaborações?",
+        "answer": "Sempre interessado em trabalhar com outros desenvolvedores em projetos legais."
+      },
+      "speaking": {
+        "question": "Oportunidades de palestras?",
+        "answer": "Feliz em palestrar em eventos sobre desenvolvimento web e open source."
+      }
+    }
+  },
+  "music": {
+    "description": "Histórico recente, principais artistas e estatísticas de música"
+  },
+  "recap": {
+    "title": "Retrospectiva",
+    "description": "Uma janela contínua dos últimos doze meses — o que construí, o que ouvi e o que escrevi — além de alguns recordes de todos os tempos.",
+    "period": "Últimos 12 meses",
+    "all-time": "De todos os tempos",
+    "loading": "Carregando ...",
+    "no-data": "Sem dados ainda",
+    "coding": {
+      "title": "Código",
+      "total": "Total programado",
+      "daily-average": "Média diária",
+      "top-languages": "Linguagens mais usadas",
+      "top-projects": "Projetos principais"
+    },
+    "listening": {
+      "title": "Escuta",
+      "top-artists": "Artistas mais ouvidos",
+      "top-tracks": "Músicas mais ouvidas",
+      "plays": "reproduções"
+    },
+    "content": {
+      "title": "Escrita",
+      "published-last-year": "posts publicados nos últimos 12 meses",
+      "total-posts": "posts no arquivo",
+      "most-read": "Mais lidos",
+      "most-liked": "Mais curtidos",
+      "views": "visualizações",
+      "likes": "curtidas"
+    }
+  }
+}

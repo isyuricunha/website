@@ -1,0 +1,528 @@
+---
+---
+
+este é um inventário completo do hardware que move meu homelab, meu trabalho de desenvolvimento e meu uso diário do computador.
+
+sem marketing, sem links de afiliado, só as máquinas que eu realmente uso e por que elas existem no meu setup.
+
+o hardware está organizado em:
+
+- **notebook pessoal**: meu computador do dia a dia
+- **servidor principal do homelab**: a máquina forte para bancos de dados e serviços
+- **nó arm64 do homelab**: raspberry pi para testes em arm
+- **máquinas x86-64 na nuvem**: dev e prod na nuvem
+- **máquinas arm64 na nuvem**: workloads arm na nuvem
+
+---
+
+## hardware pessoal
+
+### notebook principal
+
+este é o meu computador principal. eu uso para tudo que envolve estudo, código, ssh, documentação e trabalho em geral.
+
+**especificações**
+
+- cpu
+  - **amd ryzen 7 7445hs**
+
+- ram
+  - **64 gb ddr5**
+
+- armazenamento
+  - **256 gb** ssd
+  - **360 gb** ssd
+  - usado para sistema, ferramentas de dev, bancos locais, containers e arquivos
+
+- gpu
+  - **nvidia rtx 4070** (notebook)
+
+principais usos:
+
+- terminais e ides para trabalhar em código e documentação
+- ssh em todas as máquinas do lab e da nuvem via tailscale
+- clientes de banco, ferramentas de administração e dashboards
+- navegadores e apps que conversam com serviços rodando no lab
+- alguns containers locais e vms leves quando necessário
+
+este notebook é o lugar de onde eu controlo o resto.
+
+---
+
+## hardware do homelab
+
+### servidor principal em casa
+
+esta é a máquina grande do homelab, focada em bancos de dados, serviços e experimentos.
+
+**cpu**
+
+- **intel xeon w9 3475x**
+
+**memória**
+
+- **256 gb ecc r**
+- **256 gb ecc r** em configuração espelhada
+- total de **512 gb** de memória ecc, configurada com redundância para reduzir risco de falhas
+
+**armazenamento**
+
+armazenamento rotacional:
+
+- **14 tb hdd** para dados principais
+- **14 tb hdd** para redundância
+- **14 tb hdd** para backups
+
+armazenamento nvme:
+
+- **256 gb nvme** para o sistema
+- **500 gb nvme** usado como cache de arquivos
+- **4 tb nvme** para arquivos frios e armazenamento de longo prazo
+
+**gpus**
+
+- **nvidia gt210** para saída de vídeo
+- **nvidia gt 1050** para cargas pequenas e codecs de vídeo
+- **amd radeon rx 7900 xtx** para workloads de ia
+
+> nota: planejo substituir todo hardware nvidia e intel por componentes amd no futuro
+
+**uso típico:**
+
+- postgresql e outros bancos em setups de lab no estilo real
+- stacks de docker e containers para serviços self-hosted
+- monitoramento, logging e rotinas de backup
+- experimentos de ia usando a rx 7900 xtx
+- armazenamento de mídia, backups e dados do lab com redundância
+
+este é o núcleo do meu homelab e onde a maior parte do trabalho pesado acontece.
+
+---
+
+### nó arm64 no homelab
+
+eu também mantenho um ambiente arm64 em casa para testes e variedade.
+
+**placa**
+
+- **raspberry pi 5**, versão de 16 gb
+
+**soc**
+
+- **broadcom bcm2712**
+- quad core **arm cortex a76**
+
+**memória**
+
+- **16 gb lpddr4x 4267**
+
+**armazenamento**
+
+- **64 gb emmc** para o sistema
+- **512 gb** para containers e arquivos
+
+casos de uso:
+
+- rodar containers arm
+- testar serviços em arm64 antes de levar para arm na nuvem
+- serviços pequenos sempre ligados com baixo consumo
+- experimentos com armazenamento em placas menores
+
+este nó me ajuda a garantir que meus setups não sejam só x86.
+
+---
+
+## hardware na nuvem
+
+eu também rodo workloads de dev e prod na nuvem. hoje existem dois grupos principais de vms.
+
+### x86-64 dev e prod na nuvem
+
+são duas máquinas virtuais com o mesmo hardware, uma para dev e outra para prod.
+
+**especificações por vm**
+
+- cpu
+  - **amd epyc 7551**, **8 vcpu**
+
+- ram
+  - **16 gb**
+
+- armazenamento
+  - **250 gb** para sistema, dados e logs
+
+existem **duas** máquinas com a mesma configuração.
+
+uso principal:
+
+- rodar bancos e serviços em um ambiente mais realista, parecido com produção
+- testar deploys que conversam com o homelab via tailscale
+- simular cenários onde parte do stack está on premises e parte está na nuvem
+
+---
+
+### arm64 dev e prod na nuvem
+
+eu também mantenho máquinas arm64 na nuvem para testes e workloads que façam sentido nessa arquitetura.
+
+**especificações por vm**
+
+- cpu
+  - **8 vcpu**
+
+- ram
+  - **24 gb**
+
+- armazenamento
+  - **150 gb** para sistema e dados
+
+> nota: o modelo exato de cpu não é especificado pelo provedor, o que importa aqui é a performance e a arquitetura arm64
+
+**usado para:**
+
+- rodar containers e serviços arm64
+- comparar diferenças de performance entre arm e x86
+- experimentos com workloads mais eficientes em energia
+
+de novo, a ideia é manter pelo menos dev e prod separados nesse grupo.
+
+---
+
+## por que essa mistura de hardware
+
+esse hardware não é aleatório. ele segue uma ideia simples.
+
+- o notebook é o centro de controle
+- o servidor principal do homelab é onde ficam o trabalho pesado e o armazenamento
+- o nó arm64 em casa dá variedade e experimentos de baixo consumo
+- as máquinas na nuvem me deixam simular setups mais realistas de produção
+
+com essa combinação eu consigo:
+
+- testar bancos e serviços com memória e armazenamento de verdade em casa
+- rodar workloads de ia localmente usando a rx 7900 xtx
+- manter redundância e backups com ram espelhada e múltiplos hdds
+- comparar comportamento de x86 e arm64
+- praticar separação estilo dev, staging e prod
+
+---
+
+este inventário me ajuda a lembrar o que eu realmente tenho e serve como documentação da minha infraestrutura. se você está lendo isso e curte homelabs, agora você sabe o que está rodando por trás das cortinas em yuricunha.com.
+
+<ExpandableSection title='Notebook' icon='Monitor'>
+
+  <div className='mb-6'>
+    <Image
+      src='/images/uses/ideapad-3i.png'
+      alt='Ideapad Gaming 3 R7'
+      width={1920}
+      height={1080}
+      lazy={false}
+      priority
+      className='mx-auto h-48 w-full max-w-xs rounded-lg object-contain shadow-lg'
+    />
+  </div>
+  <div className='bg-bg-surface rounded-lg border border-[var(--border-subtle)] p-4'>
+    <h3 className='mb-2 text-sm font-medium sm:text-base'>Por que escolhi este notebook:</h3>
+    <ul className='text-text-secondary space-y-1 text-xs sm:text-sm'>
+      <li>Equilíbrio perfeito entre desempenho e portabilidade</li>
+      <li>Ótimo para desenvolvimento e jogos ocasionais</li>
+      <li>Excelente custo-benefício</li>
+    </ul>
+  </div>
+</ExpandableSection>
+
+<ExpandableSection title='Acessórios' icon='Smartphone'>
+  <ItemGrid
+    items={[
+      {
+        image: '/images/uses/accessories/s10.png',
+        name: 'S10 5G',
+        description: 'Preto, 512GB',
+        url: 'https://www.samsung.com/uk/smartphones/galaxy-s10.../'
+      },
+      {
+        image: '/images/uses/accessories/quietcontrol30.png',
+        name: 'Bose Quiet Control 30',
+        description: 'Fone de ouvido',
+        url: 'https://www.boselatam.com/en_ar/products/headphones/earbuds/quietcontrol-30.html'
+      }
+    ]}
+  />
+</ExpandableSection>
+
+<ExpandableSection title='PC Gamer - Hardware' icon='Zap'>
+
+<ItemGrid
+  items={[
+    {
+      image: '/images/uses/gaming-pc/monitor.png',
+      name: 'LG 27GR75Q-B',
+      description: 'Monitor 27" 165Hz',
+      url: 'https://www.lg.com/us/monitors/lg-27gr75q-b-gaming-monitor'
+    },
+    {
+      image: '/images/uses/gaming-pc/mx-ergo.png',
+      name: 'Logitech MX Ergo+',
+      description: 'Mouse',
+      url: 'https://www.logitech.com/en-us/shop/p/mx-ergo-wireless-trackball-mouse.910-005177'
+    },
+    {
+      image: '/images/uses/gaming-pc/wooting-60he.png',
+      name: 'Wooting 60HE+',
+      description: 'Teclado Mecânico Personalizado Sem Fio',
+      url: 'https://wooting.io/wooting-60he'
+    },
+    {
+      image: '/images/uses/gaming-pc/i9.png',
+      name: 'Intel® Core™ Ultra 9 Processor 285K',
+      description: 'CPU',
+      url: 'https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html'
+    },
+    {
+      image: '/images/uses/gaming-pc/5070d.png',
+      name: 'RTX 5070D',
+      description: 'Placa de vídeo',
+      url: 'https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/'
+    },
+    {
+      image: '/images/uses/gaming-pc/adata.png',
+      name: 'NVME ADATA Legends',
+      description: '2TB',
+      url: 'https://www.amazon.com/ADATA-800-Internal-Storage-Endurance/dp/B0BWFMXMJR'
+    },
+    {
+      image: '/images/uses/gaming-pc/gamdias.png',
+      name: 'Water Cooler Gamdias Chione M4-420',
+      description: 'Cooler',
+      url: 'https://www.gamdias.com/en/component/cooler/CHIONE_M4-420'
+    },
+    {
+      image: '/images/uses/gaming-pc/fsp-700w.png',
+      name: 'FSP 700W',
+      description: 'Fonte de Alimentação, 80+ Bronze',
+      url: 'https://www.fsplifestyle.com/en/product/Hydro700w.html'
+    },
+    {
+      image: '/images/uses/gaming-pc/32gb-ram.png',
+      name: '96GB',
+      description: 'RAM',
+      url: 'https://www.amazon.com/s?k=96gb+ram'
+    },
+    {
+      image: '/images/uses/gaming-pc/case.png',
+      name: 'Duex DX305T',
+      description: 'Gabinete',
+      url: 'https://www.duex.com.br/produtos/gabinete/gabinete-gamer-dx305t'
+    }
+  ]}
+/>
+
+  <div className='mt-6 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-dim)] p-4'>
+    <h3 className='text-accent-earth-text mb-2 text-sm font-medium'>
+      💡 Dica Pro
+    </h3>
+    <div className='text-text-secondary text-xs sm:text-sm'>
+      Ao montar um PC gamer, invista mais na GPU e CPU primeiro. Você sempre pode atualizar
+      os periféricos depois, mas os componentes principais determinam seu desempenho geral.
+    </div>
+  </div>
+</ExpandableSection>
+
+<ExpandableSection title='Infraestrutura' icon='Shield'>
+
+<ItemGrid
+  items={[
+    {
+      image: '/images/uses/software/docker.png',
+      name: 'Docker',
+      description: 'Plataforma de Contêineres',
+      url: 'https://www.docker.com/'
+    },
+    {
+      image: '/images/uses/software/kubernetes.png',
+      name: 'Kubernetes',
+      description: 'Orquestração de Contêineres',
+      url: 'https://kubernetes.io/'
+    },
+    {
+      image: '/images/uses/software/ansible.png',
+      name: 'Ansible',
+      description: 'Gerenciamento de Configurações',
+      url: 'https://www.ansible.com/'
+    },
+    {
+      image: '/images/uses/software/terraform.png',
+      name: 'Terraform',
+      description: 'Infraestrutura como Código',
+      url: 'https://www.terraform.io/'
+    },
+    {
+      image: '/images/uses/software/prometheus.png',
+      name: 'Prometheus',
+      description: 'Monitoramento e Alertas',
+      url: 'https://prometheus.io/'
+    },
+    {
+      image: '/images/uses/software/grafana.png',
+      name: 'Grafana',
+      description: 'Visualização de Métricas',
+      url: 'https://grafana.com/'
+    },
+    {
+      image: '/images/uses/software/nginx.png',
+      name: 'Nginx',
+      description: 'Servidor Web e Proxy Reverso',
+      url: 'https://nginx.org/'
+    },
+    {
+      image: '/images/uses/software/haproxy.png',
+      name: 'HAProxy',
+      description: 'Balanceador de Carga',
+      url: 'https://www.haproxy.org/'
+    },
+    {
+      image: '/images/uses/software/jenkins.png',
+      name: 'Jenkins',
+      description: 'Automação CI/CD',
+      url: 'https://www.jenkins.io/'
+    },
+    {
+      image: '/images/uses/software/consul.png',
+      name: 'Consul',
+      description: 'Descoberta de Serviços e Configuração',
+      url: 'https://www.consul.io/'
+    },
+    {
+      image: '/images/uses/software/vault.png',
+      name: 'Vault',
+      description: 'Gerenciamento de Segredos',
+      url: 'https://www.vaultproject.io/'
+    },
+    {
+      image: '/images/uses/software/chef.png',
+      name: 'Chef',
+      description: 'Automação de Infraestrutura',
+      url: 'https://www.chef.io/'
+    },
+    {
+      image: '/images/uses/software/puppet.png',
+      name: 'Puppet',
+      description: 'Gerenciamento de Configurações',
+      url: 'https://puppet.com/'
+    },
+    {
+      image: '/images/uses/software/saltstack.png',
+      name: 'SaltStack',
+      description: 'Automação e Gerenciamento de Configurações',
+      url: 'https://www.saltproject.io/'
+    },
+    {
+      image: '/images/uses/software/vagrant.png',
+      name: 'Vagrant',
+      description: 'Automação de Máquinas Virtuais',
+      url: 'https://www.vagrantup.com/'
+    },
+    {
+      image: '/images/uses/software/zabbix.png',
+      name: 'Zabbix',
+      description: 'Solução de Monitoramento',
+      url: 'https://www.zabbix.com/'
+    },
+    {
+      image: '/images/uses/software/datadog.png',
+      name: 'Datadog',
+      description: 'Monitoramento em Nuvem',
+      url: 'https://www.datadoghq.com/'
+    },
+    {
+      image: '/images/uses/software/rabbitmq.png',
+      name: 'RabbitMQ',
+      description: 'Broker de Mensagens',
+      url: 'https://www.rabbitmq.com/'
+    },
+    {
+      image: '/images/uses/software/kafka.png',
+      name: 'Kafka',
+      description: 'Streaming Distribuído',
+      url: 'https://kafka.apache.org/'
+    },
+    {
+      image: '/images/uses/software/splunk.png',
+      name: 'Splunk',
+      description: 'Análise de Logs e Monitoramento',
+      url: 'https://www.splunk.com/'
+    },
+    {
+      image: '/images/uses/software/apache.png',
+      name: 'Apache',
+      description: 'Servidor Web',
+      url: 'https://httpd.apache.org/'
+    }
+  ]}
+/>
+
+  <ComparisonTable
+    items={[
+      {
+        name: 'Docker',
+        pros: ['Containerização fácil', 'Ótimo para desenvolvimento', 'Amplo ecossistema'],
+        cons: ['Uso intensivo de recursos', 'Curva de aprendizado'],
+        price: 'Gratuito',
+        rating: 5
+      },
+      {
+        name: 'Kubernetes',
+        pros: ['Excelente orquestração', 'Auto-scaling', 'Pronto para produção'],
+        cons: ['Configuração complexa', 'Curva de aprendizado íngreme'],
+        price: 'Gratuito',
+        rating: 4
+      },
+      {
+        name: 'Terraform',
+        pros: ['Infraestrutura como código', 'Multi-cloud', 'Ótimo planejamento'],
+        cons: ['Gerenciamento de estado', 'Pode ser complexo'],
+        price: 'Gratuito/Pago',
+        rating: 4
+      }
+    ]}
+    title='Comparação de Ferramentas de Infraestrutura'
+  />
+</ExpandableSection>
+
+<ExpandableSection title='Stacks' icon='Code'>
+  <ItemGrid
+    items={[
+      {
+        image: '/images/uses/software/elk.png',
+        name: 'ELK Stack',
+        description: 'Elasticsearch, Logstash & Kibana para análise de logs',
+        url: 'https://www.elastic.co/what-is/elk-stack'
+      },
+      {
+        image: '/images/uses/software/lamp.png',
+        name: 'LAMP Stack',
+        description: 'Linux, Apache, MySQL & PHP',
+        url: 'https://en.wikipedia.org/wiki/LAMP_(software_bundle)'
+      },
+      {
+        image: '/images/uses/software/mean.png',
+        name: 'MEAN Stack',
+        description: 'MongoDB, Express, Angular & Node.js',
+        url: 'https://en.wikipedia.org/wiki/MEAN_stack'
+      },
+      {
+        image: '/images/uses/software/mern.png',
+        name: 'MERN Stack',
+        description: 'MongoDB, Express, React & Node.js',
+        url: 'https://en.wikipedia.org/wiki/MERN_stack'
+      },
+      {
+        image: '/images/uses/software/jam.png',
+        name: 'JAM Stack',
+        description: 'JavaScript, APIs & Markup',
+        url: 'https://jamstack.org/'
+      }
+    ]}
+  />
+</ExpandableSection>

@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --paper: #14120e;
+  --paper-deep: #1b1917;
+  --ink: #ece7de;
+  --ink-soft: #a49b8d;
+  --ink-line: #2a2620;
+  --riso: #6d8bff;
+  --tex-dot: rgba(236, 231, 222, 0.7);
+  --tex-blend: screen;
+  --grain-blend: overlay;
+}
+
+[data-theme="light"] {
+  --paper: #f1ede3;
+  --paper-deep: #e7e1d3;
+  --ink: #16130e;
+  --ink-soft: #5b5443;
+  --ink-line: #d9d2c0;
+  --riso: #2438e0;
+  --tex-dot: rgba(22, 19, 14, 0.7);
+  --tex-blend: multiply;
+  --grain-blend: multiply;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-line: var(--ink-line);
+  --color-riso: var(--riso);
+
+  --font-sans: var(--font-instrument);
+  --font-display: var(--font-fraunces);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-riso) 25%, transparent);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-riso);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Type-specimen personality: Fraunces variable axes shift on hover. */
+.specimen-type {
+  font-variation-settings: "wght" 900, "opsz" 144, "SOFT" 0, "WONK" 0;
+  transition: font-variation-settings 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.specimen-type:hover {
+  font-variation-settings: "wght" 900, "opsz" 144, "SOFT" 40, "WONK" 1;
+}
+
+/* Slow ambient ink drift on the paper. */
+@keyframes drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(6vw, 4vh, 0) scale(1.15);
+  }
+}
+
+@keyframes drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.1);
+  }
+  to {
+    transform: translate3d(-5vw, -6vh, 0) scale(1);
+  }
+}
