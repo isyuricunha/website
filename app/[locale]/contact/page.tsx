@@ -54,6 +54,7 @@ export default async function ContactPage({ params }: PageProps) {
           email="me@yuricunha.com"
           copyLabel={t("copy")}
           copiedMessage={hook("copy-to-clipboard.copied")}
+          errorMessage={hook("copy-to-clipboard.error")}
         />
         <p className="mt-3 text-sm text-ink-soft">{t("direct.response-time")}</p>
       </section>

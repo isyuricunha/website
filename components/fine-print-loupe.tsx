@@ -83,6 +83,7 @@ export function FinePrintLoupe({ children }: { children: ReactNode }) {
           aria-hidden="true"
           className="loupe-overlay"
           data-active="false"
+          inert
         >
           <div className="loupe-clip">
             <div className="loupe-copy">{children}</div>

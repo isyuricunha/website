@@ -1,21 +1,40 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useLocale } from "next-intl";
 
 // The direct email address on an airmail card. Hovering stamps a dated
-// postmark over it; the copy button stamps again and announces the copy.
+// postmark over it; the copy button stamps again and announces the result.
 export function Postmark({
   email,
   copyLabel,
   copiedMessage,
+  errorMessage,
 }: {
   email: string;
   copyLabel: string;
   copiedMessage: string;
+  errorMessage: string;
 }) {
+  const locale = useLocale();
   const [stamped, setStamped] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [today, setToday] = useState("");
   const timer = useRef<number | null>(null);
+
+  useEffect(() => {
+    setToday(
+      new Date().toLocaleDateString(locale, {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      }),
+    );
+    return () => {
+      if (timer.current) window.clearTimeout(timer.current);
+    };
+  }, [locale]);
 
   const stamp = () => {
     setStamped(true);
@@ -28,17 +47,16 @@ export function Postmark({
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      setFailed(false);
     } catch {
       setCopied(false);
+      setFailed(true);
     }
+    window.setTimeout(() => {
+      setCopied(false);
+      setFailed(false);
+    }, 2000);
   };
-
-  const today = new Date().toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
 
   return (
     <div className="relative mt-4 inline-flex flex-wrap items-baseline gap-x-4 gap-y-2">
@@ -57,7 +75,7 @@ export function Postmark({
         {copyLabel}
       </button>
       <span className="sr-only" role="status" aria-live="polite">
-        {copied ? copiedMessage : ""}
+        {copied ? copiedMessage : failed ? errorMessage : ""}
       </span>
       <div
         aria-hidden="true"

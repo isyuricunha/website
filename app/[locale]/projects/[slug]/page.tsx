@@ -54,7 +54,7 @@ export default async function ProjectPage({ params }: PageProps) {
       pageClass="fx-stickers"
     >
       {project.techstack.length ? (
-        <ul className="mt-6 flex flex-wrap gap-2">
+        <ul className="tech-chips mt-6 flex flex-wrap gap-2">
           {project.techstack.map((tech) => (
             <li
               key={tech}

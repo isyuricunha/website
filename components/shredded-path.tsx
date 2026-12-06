@@ -13,8 +13,9 @@ export function ShreddedPath() {
     const current = window.location.pathname;
     setPath(current);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const settle = Math.min(1100 + current.length * 22 + 700, 4200);
     const t1 = window.setTimeout(() => setShredding(true), 1100);
-    const t2 = window.setTimeout(() => setShredding(false), 2200);
+    const t2 = window.setTimeout(() => setShredding(false), settle);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);

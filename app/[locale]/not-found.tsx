@@ -1,9 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import Link from "next/link";
 
 import { ShreddedPath } from "../../components/shredded-path";
+import { Link } from "../../i18n/routing";
 
 const QUICK = [
   { href: "/", key: "home" },
