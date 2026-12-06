@@ -449,24 +449,15 @@ body {
   box-shadow: 0 14px 30px rgb(0 0 0 / 0.18);
 }
 
-/* A focused row must never sit behind a pending entrance. */
-.fx-sheets ul > li:focus-within,
-.fx-drawer ul > li:focus-within,
-.fx-route .route-station:focus-within {
-  animation: none;
-}
-
 .fx-sheets ul > li:hover .sheet-folio {
   color: var(--color-riso);
 }
 
 @keyframes sheet-in {
   from {
-    opacity: 0;
     transform: translateY(16px) rotate(0.8deg);
   }
   to {
-    opacity: 1;
     transform: translateY(0) rotate(0deg);
   }
 }
@@ -561,11 +552,9 @@ body {
 
 @keyframes drawer-out {
   from {
-    opacity: 0;
     transform: translateY(26px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
@@ -632,11 +621,9 @@ body {
 
 @keyframes station-in {
   from {
-    opacity: 0;
     transform: scale(1.7);
   }
   to {
-    opacity: 1;
     transform: scale(1);
   }
 }

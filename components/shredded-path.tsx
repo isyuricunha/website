@@ -34,7 +34,7 @@ export function ShreddedPath() {
           <span
             key={`${char}-${index}`}
             className={`shred-strip ${shredding ? "is-shredding" : ""}`}
-            style={{ "--shred-i": index } as CSSProperties}
+            style={{ "--shred-i": Math.min(index, 68) } as CSSProperties}
           >
             {char === " " ? "\u00A0" : char}
           </span>
