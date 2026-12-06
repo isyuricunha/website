@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { MdxBody } from "./mdx-body";
+import { PrintShell } from "./print-shell";
 import { getSnippet } from "../lib/snippets-content";
 
 export async function SnippetArticle({
@@ -11,34 +12,29 @@ export async function SnippetArticle({
   locale: string;
   slug: string;
 }) {
+  setRequestLocale(locale);
+  const t = await getTranslations("snippets");
   const snippet = await getSnippet(locale, slug);
   if (!snippet) {
     notFound();
   }
 
   return (
-    <main className="relative z-10 mx-auto max-w-3xl px-6 pb-24 pt-20 md:px-12 md:pb-32 md:pt-28">
-      <Link
-        href={`/${locale}/snippets`}
-        aria-label="Snippets"
-        className="mb-12 inline-block text-2xl text-ink-soft transition-colors hover:text-riso"
-      >
-        ←
-      </Link>
-
-      <h1 className="font-display text-4xl font-black text-ink md:text-5xl">
-        {snippet.title}
-      </h1>
+    <PrintShell
+      eyebrow={t("title")}
+      title={snippet.title}
+      folio="F. 09"
+      backHref={`/${locale}/snippets`}
+      backLabel={t("title")}
+    >
       {snippet.date ? (
-        <p className="mt-3 text-sm text-ink-soft">
-          {snippet.date.slice(0, 10)}
-        </p>
+        <p className="mt-4 text-sm text-ink-soft">{snippet.date.slice(0, 10)}</p>
       ) : null}
       {snippet.author ? (
         <p className="mt-1 text-sm text-ink-soft">{snippet.author}</p>
       ) : null}
       {snippet.tags.length ? (
-        <ul className="mt-4 flex flex-wrap gap-2">
+        <ul className="mt-6 flex flex-wrap gap-2">
           {snippet.tags.map((tag) => (
             <li
               key={tag}
@@ -51,6 +47,6 @@ export async function SnippetArticle({
       ) : null}
 
       <MdxBody source={snippet.body} />
-    </main>
+    </PrintShell>
   );
 }

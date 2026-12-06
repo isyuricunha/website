@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { setRequestLocale } from "next-intl/server";
-import Link from "next/link";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { MdxBody } from "../../../../components/mdx-body";
+import { PrintShell } from "../../../../components/print-shell";
 import { getPost, listSlugs } from "../../../../lib/blog-content";
 import { routing } from "../../../../i18n/routing";
 
@@ -33,6 +33,7 @@ export async function generateMetadata({
 export default async function BlogPostPage({ params }: PageProps) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations("blog");
 
   const post = await getPost(locale, slug);
   if (!post) {
@@ -40,23 +41,19 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   return (
-    <main className="relative z-10 mx-auto max-w-3xl px-6 pb-24 pt-20 md:px-12 md:pb-32 md:pt-28">
-      <Link
-        href={`/${locale}/blog`}
-        aria-label="Blog"
-        className="mb-12 inline-block text-2xl text-ink-soft transition-colors hover:text-riso"
-      >
-        ←
-      </Link>
-
-      <h1 className="font-display text-4xl font-black text-ink md:text-5xl">
-        {post.title}
-      </h1>
+    <PrintShell
+      eyebrow={t("title")}
+      title={post.title}
+      description={post.summary}
+      folio="F. 07"
+      backHref={`/${locale}/blog`}
+      backLabel={t("title")}
+    >
       {post.date ? (
-        <p className="mt-3 text-sm text-ink-soft">{post.date.slice(0, 10)}</p>
+        <p className="mt-4 text-sm text-ink-soft">{post.date.slice(0, 10)}</p>
       ) : null}
 
       <MdxBody source={post.body} />
-    </main>
+    </PrintShell>
   );
 }

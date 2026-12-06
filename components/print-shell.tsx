@@ -22,20 +22,24 @@ export function PrintShell({
   title,
   description,
   folio,
+  backHref = "/",
+  backLabel = "Home",
   children,
 }: {
   eyebrow: string;
   title: string;
   description?: string;
   folio: string;
+  backHref?: string;
+  backLabel?: string;
   children: ReactNode;
 }) {
   return (
     <main id="conteudo" className="relative z-10">
       <div className="mx-auto max-w-3xl px-6 pb-24 pt-14 md:px-12 md:pb-32 md:pt-16">
         <Link
-          href="/"
-          aria-label="Home"
+          href={backHref}
+          aria-label={backLabel}
           className="letterpress print-reveal mb-10 inline-flex h-10 w-10 items-center justify-center border border-ink text-ink transition-colors hover:bg-ink hover:text-paper"
         >
           <span aria-hidden="true" className="text-lg leading-none">
