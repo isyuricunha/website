@@ -34,6 +34,7 @@ export function Postmark({
       }),
     );
     return () => {
+      attempt.current += 1;
       if (timer.current) window.clearTimeout(timer.current);
       if (resetTimer.current) window.clearTimeout(resetTimer.current);
     };
