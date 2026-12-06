@@ -116,6 +116,77 @@ body {
   }
 }
 
+/* Blind emboss: about section headings sit as a relief pressed into the
+   sheet, no ink. Hovering rolls a pass of ink into the impression. */
+.fx-emboss .mdx-body h2 {
+  color: color-mix(in srgb, var(--color-ink) 52%, transparent);
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.10),
+    0 -1px 0 rgb(0 0 0 / 0.28),
+    0 0 18px rgb(0 0 0 / 0.10);
+  transition: color 0.5s ease, text-shadow 0.5s ease;
+}
+
+.fx-emboss .mdx-body h2:hover {
+  color: var(--color-ink);
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.06),
+    0 0 1px rgb(0 0 0 / 0.2);
+}
+
+/* Fine-print loupe: on the privacy page a magnifying lens follows the
+   pointer and enlarges the print beneath it. Pointer/fine only, and the
+   effect is skipped under reduced motion. */
+.loupe-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.loupe-clip {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  clip-path: circle(0px at -200px -200px);
+  transition: clip-path 0.25s ease;
+}
+
+.loupe-overlay[data-active="true"] .loupe-clip {
+  clip-path: circle(120px at var(--lx, 0px) var(--ly, 0px));
+}
+
+.loupe-copy {
+  position: absolute;
+  left: var(--sx, 0px);
+  top: var(--sy, 0px);
+  width: var(--sw, 100%);
+  transform-origin:
+    calc(var(--lx, 0px) - var(--sx, 0px))
+    calc(var(--ly, 0px) - var(--sy, 0px));
+  transform: scale(1.7);
+}
+
+.loupe-ring {
+  position: absolute;
+  left: var(--lx, 0px);
+  top: var(--ly, 0px);
+  width: 240px;
+  height: 240px;
+  margin: -120px 0 0 -120px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--color-riso) 75%, transparent);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 14px 44px rgb(0 0 0 / 0.28);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.loupe-overlay[data-active="true"] .loupe-ring {
+  opacity: 1;
+}
+
 /* Slow ambient ink drift on the paper. */
 @keyframes drift-a {
   from {

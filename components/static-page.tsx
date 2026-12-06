@@ -9,11 +9,13 @@ export async function StaticPage({
   namespace,
   slug,
   folio,
+  effect,
 }: {
   locale: string;
   namespace: string;
   slug: string;
   folio: string;
+  effect?: string;
 }) {
   const t = await getTranslations(namespace);
   const source = await readPageMdx(locale, slug);
@@ -24,6 +26,7 @@ export async function StaticPage({
       title={t("title")}
       description={t("description")}
       folio={folio}
+      pageClass={effect}
     >
       <MdxBody source={source} />
     </PrintShell>

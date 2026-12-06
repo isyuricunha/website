@@ -19,5 +19,5 @@ export default async function AboutPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return <StaticPage locale={locale} namespace="about" slug="about" folio="F. 01" />;
+  return <StaticPage locale={locale} namespace="about" slug="about" folio="F. 01" effect="fx-emboss" />;
 }

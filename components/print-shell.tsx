@@ -24,6 +24,7 @@ export function PrintShell({
   folio,
   backHref = "/",
   backLabel = "Home",
+  pageClass,
   children,
 }: {
   eyebrow: string;
@@ -32,10 +33,11 @@ export function PrintShell({
   folio: string;
   backHref?: string;
   backLabel?: string;
+  pageClass?: string;
   children: ReactNode;
 }) {
   return (
-    <main id="conteudo" className="relative z-10">
+    <main id="conteudo" className={`relative z-10 ${pageClass ?? ""}`}>
       <div className="mx-auto max-w-3xl px-6 pb-24 pt-14 md:px-12 md:pb-32 md:pt-16">
         <Link
           href={backHref}
