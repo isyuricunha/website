@@ -26,6 +26,7 @@ export async function SnippetArticle({
       folio="F. 09"
       backHref={`/${locale}/snippets`}
       backLabel={t("title")}
+      pageClass="fx-carbon"
     >
       {snippet.date ? (
         <p className="mt-4 text-sm text-ink-soft">{snippet.date.slice(0, 10)}</p>

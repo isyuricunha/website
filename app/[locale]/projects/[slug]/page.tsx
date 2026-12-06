@@ -51,6 +51,7 @@ export default async function ProjectPage({ params }: PageProps) {
       folio="F. 08"
       backHref={`/${locale}/projects`}
       backLabel={t("title")}
+      pageClass="fx-stickers"
     >
       {project.techstack.length ? (
         <ul className="mt-6 flex flex-wrap gap-2">

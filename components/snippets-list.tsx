@@ -14,13 +14,19 @@ export async function SnippetsList({ locale }: { locale: string }) {
       title={t("title")}
       description={t("description")}
       folio="F. 09"
+      pageClass="fx-drawer"
     >
       {snippets.length === 0 ? (
         <p className="mt-8 text-ink-soft">{t("empty")}</p>
       ) : (
-        <ul className="mt-4 divide-y divide-ink-line border-t border-ink-line">
+        <>
+          <div aria-hidden="true" className="drawer-lip mt-6" />
+          <ul className="divide-y divide-ink-line border-t border-ink-line">
           {snippets.map((snippet, index) => (
-            <li key={snippet.slug}>
+            <li
+              key={snippet.slug}
+              style={{ animationDelay: `${120 + index * 60}ms` }}
+            >
               <Link
                 href={`/${locale}/snippets/${snippet.slug}`}
                 className="group block py-6"
@@ -59,7 +65,8 @@ export async function SnippetsList({ locale }: { locale: string }) {
               </Link>
             </li>
           ))}
-        </ul>
+          </ul>
+        </>
       )}
     </PrintShell>
   );

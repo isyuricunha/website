@@ -39,13 +39,18 @@ export default async function SitemapPage({ params }: PageProps) {
       title={tSitemap("title")}
       description={tSitemap("description")}
       folio="F. 10"
+      pageClass="fx-route"
     >
-      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-        {SECTIONS.map((section) => (
-          <li key={section.key}>
+      <ul className="route-rail mt-6">
+        {SECTIONS.map((section, index) => (
+          <li
+            key={section.key}
+            className="route-station"
+            style={{ animationDelay: `${260 + index * 140}ms` }}
+          >
             <Link
               href={section.href}
-              className="overprint block border border-ink-line px-4 py-3 text-sm uppercase tracking-[0.2em] text-ink transition-colors hover:border-riso hover:text-riso"
+              className="overprint block border-b border-ink-line py-3.5 pr-4 text-sm uppercase tracking-[0.2em] text-ink transition-colors hover:text-riso"
             >
               {tLayout(section.key)}
             </Link>

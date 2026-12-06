@@ -3,8 +3,19 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 
+import { ShreddedPath } from "../../components/shredded-path";
+
+const QUICK = [
+  { href: "/", key: "home" },
+  { href: "/blog", key: "blog" },
+  { href: "/projects", key: "projects" },
+  { href: "/snippets", key: "snippets" },
+  { href: "/contact", key: "contact" },
+] as const;
+
 export default function NotFound() {
   const t = useTranslations("notFound");
+  const tLayout = useTranslations("layout");
 
   return (
     <main className="relative z-10 mx-auto max-w-3xl px-6 pb-24 pt-20 md:px-12 md:pb-32 md:pt-28">
@@ -20,6 +31,20 @@ export default function NotFound() {
         {t("badge")}
       </h1>
       <p className="mt-6 max-w-2xl text-lg text-ink-soft">{t("subtitle")}</p>
+
+      <ShreddedPath />
+
+      <nav aria-label={tLayout("navigation")} className="mt-10 flex flex-wrap gap-2.5">
+        {QUICK.map((item) => (
+          <Link
+            key={item.key}
+            href={item.href}
+            className="letterpress border border-ink-line px-3 py-1.5 text-[10px] uppercase tracking-[0.25em] text-ink-soft transition-colors hover:border-riso hover:text-riso"
+          >
+            {tLayout(item.key)}
+          </Link>
+        ))}
+      </nav>
 
       <Link
         href="/"

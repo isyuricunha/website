@@ -35,6 +35,7 @@ export default async function ProjectsPage({ params }: PageProps) {
       title={t("title")}
       description={t("description")}
       folio="F. 08"
+      pageClass="fx-cyanotype"
     >
       <ul className="mt-4 grid gap-6 sm:grid-cols-2">
         {sorted.map((project, index) => (
