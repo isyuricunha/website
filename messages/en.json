@@ -2790,6 +2790,7 @@
   },
   "contact": {
     "title": "Contact",
+    "copy": "Copy email",
     "description": "Get in touch for collaborations, questions, or just to say hello",
     "page-title": "Contact",
     "page-description": "Let's connect! Reach out for collaborations, questions, or just to say hello",

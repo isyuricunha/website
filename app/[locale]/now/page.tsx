@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { StaticPage } from "../../../components/static-page";
+import { MdxBody } from "../../../components/mdx-body";
+import { PrintShell } from "../../../components/print-shell";
+import { StampReveal } from "../../../components/stamp-reveal";
 import { namespaceMetadata } from "../../../lib/metadata";
+import { readPageMdx } from "../../../lib/page-content";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -18,6 +21,20 @@ export async function generateMetadata({
 export default async function NowPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations("now");
+  const source = await readPageMdx(locale, "now");
 
-  return <StaticPage locale={locale} namespace="now" slug="now" folio="F. 03" />;
+  return (
+    <PrintShell
+      eyebrow={t("title")}
+      title={t("title")}
+      description={t("description")}
+      folio="F. 03"
+      pageClass="fx-stamp"
+    >
+      <StampReveal>
+        <MdxBody source={source} />
+      </StampReveal>
+    </PrintShell>
+  );
 }

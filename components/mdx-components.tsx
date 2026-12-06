@@ -2,11 +2,13 @@ import type { ReactNode } from "react";
 
 function Image({ src, alt }: { src?: string; alt?: string }) {
   return (
-    <img
-      src={src}
-      alt={alt ?? ""}
-      className="my-4 w-full border border-ink-line"
-    />
+    <span className="mdx-plate my-4">
+      <img
+        src={src}
+        alt={alt ?? ""}
+        className="border border-ink-line"
+      />
+    </span>
   );
 }
 
