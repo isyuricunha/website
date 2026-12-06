@@ -32,6 +32,7 @@ control are preserved; no page or content was removed.
 | Blog post `/blog/[slug]` | F. 07 | Ink-fill heading + drop cap | Back to blog section, reading-width column |
 | Projects list `/projects` | F. 08 | Overprint names + letterpress featured cards | Numbered cards, featured emphasis |
 | Project detail `/projects/[slug]` | F. 08 | Ink-fill heading + ink-underline links | Tech list, website and repository links |
+| Snippets list `/snippets` and `/snippet` | F. 09 | Ink-underline titles + numbered index + letterpress tag chips | Covers both the plural route and the singular alias |
 | Snippet detail `/snippet/[slug]` | F. 09 | Ink-fill heading | Back to snippets section, tag chips |
 | Sitemap `/sitemap` | F. 10 | Overprint section links | Grid index, section links |
 | Not found `/404` | n/a | Global ink-bleed + registration marks | Localized copy in all 7 locales |
