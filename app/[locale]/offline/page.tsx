@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Link from "next/link";
 
-import { ReloadButton } from "../../../components/reload-button";
+import { TearReload } from "../../../components/tear-reload";
 import { PrintShell } from "../../../components/print-shell";
 import { namespaceMetadata } from "../../../lib/metadata";
 
@@ -34,6 +34,7 @@ export default async function OfflinePage({ params }: PageProps) {
       title={t("title")}
       description={t("description")}
       folio="F. 06"
+      pageClass="fx-tear"
     >
       <section className="mt-12 border-t border-ink-line pt-10">
         <h2 className="overprint font-display text-2xl font-black text-ink">
@@ -53,7 +54,7 @@ export default async function OfflinePage({ params }: PageProps) {
       </section>
 
       <div className="mt-12 flex flex-wrap items-center gap-4">
-        <ReloadButton label={t("try-again")} />
+        <TearReload label={t("try-again")} />
         <Link
           href="/"
           className="ink-underline font-display text-lg font-bold text-riso"

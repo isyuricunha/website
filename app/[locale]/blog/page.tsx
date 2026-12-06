@@ -29,10 +29,11 @@ export default async function BlogPage({ params }: PageProps) {
       title={t("title")}
       description={t("description")}
       folio="F. 07"
+      pageClass="fx-sheets"
     >
       <ul className="mt-4 divide-y divide-ink-line border-t border-ink-line">
         {posts.map((post, index) => (
-          <li key={post.slug}>
+          <li key={post.slug} style={{ animationDelay: `${140 + index * 70}ms` }}>
             <Link
               href={`/${locale}/blog/${post.slug}`}
               className="group block py-6"
@@ -40,7 +41,7 @@ export default async function BlogPage({ params }: PageProps) {
               <div className="flex items-baseline gap-4">
                 <span
                   aria-hidden="true"
-                  className="shrink-0 text-[10px] uppercase tracking-[0.3em] text-ink-soft"
+                  className="sheet-folio shrink-0 text-[10px] uppercase tracking-[0.3em] text-ink-soft transition-colors duration-300"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>

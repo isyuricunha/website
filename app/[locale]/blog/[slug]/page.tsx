@@ -53,7 +53,9 @@ export default async function BlogPostPage({ params }: PageProps) {
         <p className="mt-4 text-sm text-ink-soft">{post.date.slice(0, 10)}</p>
       ) : null}
 
-      <MdxBody source={post.body} />
+      <div className="page-turn">
+        <MdxBody source={post.body} />
+      </div>
     </PrintShell>
   );
 }
