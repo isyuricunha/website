@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Link from "next/link";
 
@@ -46,7 +47,7 @@ export default async function SitemapPage({ params }: PageProps) {
           <li
             key={section.key}
             className="route-station"
-            style={{ animationDelay: `${260 + index * 140}ms` }}
+            style={{ "--station-i": index } as CSSProperties}
           >
             <Link
               href={section.href}

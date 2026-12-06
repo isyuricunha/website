@@ -79,7 +79,6 @@ body {
   .ink-fill[data-animate],
   .fx-sheets ul > li,
   .fx-drawer ul > li,
-  .fx-route .route-station,
   .fx-route .route-station::before,
   .fx-route .route-rail::before,
   .page-turn {
@@ -593,9 +592,10 @@ body {
 
 .fx-route .route-station {
   position: relative;
-  animation: station-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
 }
 
+/* The label never transforms; only the station marker stamps in, so
+   content is never held at a foreign scale during the stagger. */
 .fx-route .route-station::before {
   content: "";
   position: absolute;
@@ -607,7 +607,8 @@ body {
   border-radius: 50%;
   border: 2px solid var(--color-riso);
   background: var(--paper);
-  animation: station-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: station-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: calc(260ms + var(--station-i, 0) * 140ms);
 }
 
 @keyframes route-draw {

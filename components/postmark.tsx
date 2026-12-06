@@ -23,6 +23,7 @@ export function Postmark({
   const [today, setToday] = useState("");
   const timer = useRef<number | null>(null);
   const resetTimer = useRef<number | null>(null);
+  const attempt = useRef(0);
 
   useEffect(() => {
     setToday(
@@ -46,16 +47,23 @@ export function Postmark({
 
   const onCopy = async () => {
     stamp();
-    if (resetTimer.current) window.clearTimeout(resetTimer.current);
+    const generation = ++attempt.current;
+    if (resetTimer.current) {
+      window.clearTimeout(resetTimer.current);
+      resetTimer.current = null;
+    }
+    let ok = false;
     try {
       await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setFailed(false);
+      ok = true;
     } catch {
-      setCopied(false);
-      setFailed(true);
+      ok = false;
     }
+    if (generation !== attempt.current) return;
+    setCopied(ok);
+    setFailed(!ok);
     resetTimer.current = window.setTimeout(() => {
+      resetTimer.current = null;
       setCopied(false);
       setFailed(false);
     }, 2000);
