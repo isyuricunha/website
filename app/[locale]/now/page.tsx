@@ -19,5 +19,5 @@ export default async function NowPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return <StaticPage locale={locale} namespace="now" slug="now" />;
+  return <StaticPage locale={locale} namespace="now" slug="now" folio="F. 03" />;
 }

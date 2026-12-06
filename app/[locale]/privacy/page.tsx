@@ -19,5 +19,5 @@ export default async function PrivacyPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return <StaticPage locale={locale} namespace="privacy" slug="privacy" />;
+  return <StaticPage locale={locale} namespace="privacy" slug="privacy" folio="F. 02" />;
 }

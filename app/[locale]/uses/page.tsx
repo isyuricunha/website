@@ -19,5 +19,5 @@ export default async function UsesPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return <StaticPage locale={locale} namespace="uses" slug="uses" />;
+  return <StaticPage locale={locale} namespace="uses" slug="uses" folio="F. 04" />;
 }

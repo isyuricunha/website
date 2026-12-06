@@ -5,6 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { SiteHeader } from "../../components/site-header";
+import { PrintRoller } from "../../components/print-roller";
 import { routing } from "../../i18n/routing";
 import "../globals.css";
 
@@ -39,6 +40,7 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <SiteHeader />
+          <PrintRoller />
           {children}
         </NextIntlClientProvider>
       </body>

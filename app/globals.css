@@ -103,3 +103,107 @@ body {
     transform: translate3d(-5vw, -6vh, 0) scale(1);
   }
 }
+
+/* Print-process motion. Base states stay fully visible so reduced-motion
+   and no-animation environments always show the content; keyframes run
+   from hidden to visible once per page load. */
+
+/* Ink fill: the heading absorbs ink from left to right, like wet ink
+   soaking into an uncoated sheet. */
+.ink-fill {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-ink) 0%,
+    var(--color-ink) 55%,
+    color-mix(in srgb, var(--color-riso) 75%, var(--color-ink)) 100%
+  );
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.ink-fill[data-animate="true"] {
+  animation: ink-fill 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+@keyframes ink-fill {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* Print reveal: the sheet is pressed into view top-down, like a page
+   leaving the press. One orchestrated moment per load. */
+.print-reveal {
+  animation: print-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes print-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 92% 0);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+/* Letterpress: controls sit debossed into the sheet. */
+.letterpress {
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.16),
+    inset 0 -1px 0 rgb(255 255 255 / 0.05);
+}
+
+/* Overprint: riso misregistration on hover, like two passes of ink
+   slightly out of register. */
+.overprint {
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.overprint:hover {
+  text-shadow:
+    -2px 0 color-mix(in srgb, var(--color-riso) 80%, transparent),
+    2px 0 rgb(0 0 0 / 0.08);
+}
+
+/* Ink underline draws like a roller pass on hover. */
+.ink-underline {
+  background-image: linear-gradient(var(--color-riso), var(--color-riso));
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ink-underline:hover,
+a:hover > .ink-underline {
+  background-size: 100% 2px;
+}
+
+/* Drop cap for long-form printed pages. */
+.drop-cap > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-display), serif;
+  font-size: 3.4em;
+  line-height: 0.82;
+  padding-right: 0.14em;
+  padding-top: 0.06em;
+  font-weight: 900;
+  color: var(--color-riso);
+}
+
+/* MDX body imagery sits in the sheet with a plate border. */
+.mdx-body img {
+  border: 1px solid var(--color-ink-line);
+  height: auto;
+}
