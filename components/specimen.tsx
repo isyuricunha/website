@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useTranslations } from "next-intl";
 import {
   motion,
   useMotionValue,
@@ -26,27 +27,21 @@ const WORK = [
   {
     index: "01",
     title: "Vai Brasil!",
-    description:
-      "Platform and community for translating games into Brazilian Portuguese.",
     href: "https://traducao.yuricunha.com",
   },
   {
     index: "02",
     title: "Nery",
-    description: "The mascot and the interactive experiences of my ecosystem.",
     href: "https://github.com/isyuricunha/nery",
   },
   {
     index: "03",
     title: "Top GitHub Users",
-    description:
-      "A GitHub users ranking, rebuilt from zero on GitHub Actions.",
     href: "https://github.com/isyuricunha/top-github-users",
   },
   {
     index: "04",
     title: "Rain For Relax",
-    description: "A rain ambience to relax, static and light.",
     href: "https://github.com/isyuricunha/rain-for-relax",
   },
 ];
@@ -167,12 +162,15 @@ function SectionHead({ children }: { children: ReactNode }) {
 }
 
 // Giant name with living risograph misregistration: a blue ink plate sits
-// slightly off the black plate and drifts with the cursor.
+// slightly off the black plate and drifts with the cursor. The front plate
+// is pulled from a split-fountain roller: two inks churning, panning with
+// the pointer.
 function MisregisterName() {
   const reduce = useReducedMotion();
   const px = useMotionValue(0);
   const py = useMotionValue(0);
   const h1Ref = useRef<HTMLHeadingElement>(null);
+  const fountainShift = useTransform(px, (v) => `${(v * 70).toFixed(1)}px`);
 
   // Ink-bleed settle: the name starts as wet, wobbling ink and dries crisp.
   useEffect(() => {
@@ -221,12 +219,15 @@ function MisregisterName() {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
       className="specimen-type relative font-display text-ink"
-      style={{
-        fontSize: "clamp(3.5rem, 13vw, 12rem)",
-        fontWeight: 900,
-        lineHeight: 0.9,
-        letterSpacing: "-0.02em",
-      }}
+      style={
+        {
+          fontSize: "clamp(3.5rem, 13vw, 12rem)",
+          fontWeight: 900,
+          lineHeight: 0.9,
+          letterSpacing: "-0.02em",
+          "--fountain-shift": fountainShift,
+        } as CSSProperties
+      }
     >
       <span aria-hidden="true" className="absolute inset-0 text-riso">
         <motion.span style={{ x: bx, y: by }} className="block">
@@ -234,7 +235,7 @@ function MisregisterName() {
           <span className="block">CUNHA</span>
         </motion.span>
       </span>
-      <span className="relative block">
+      <span className="split-fountain relative block">
         <span className="block">YURI</span>
         <span className="block">CUNHA</span>
       </span>
@@ -258,6 +259,7 @@ const r3 = (n: number) => Math.round(n * 1000) / 1000;
 // A generated personal seal: unique tick ring + monogram, riso overprint,
 // pressed into the paper on view.
 function Seal() {
+  const t = useTranslations("home");
   const reduce = useReducedMotion();
   const rnd = mulberry32(20261205);
   const ticks = Array.from({ length: 28 }, (_, i) => ({
@@ -268,7 +270,7 @@ function Seal() {
   return (
     <motion.div
       role="img"
-      aria-label="Personal seal of Yuri Cunha"
+      aria-label={t("seal-label")}
       suppressHydrationWarning
       initial={reduce ? false : { opacity: 0, scale: 1.25, filter: "blur(6px)" }}
       whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -314,6 +316,11 @@ function Seal() {
 
 export default function Specimen() {
   const reduce = useReducedMotion();
+  const t = useTranslations("home");
+  const work = WORK.map((item, index) => ({
+    ...item,
+    description: t(`work-${index + 1}`),
+  }));
 
   return (
     <>
@@ -355,7 +362,7 @@ export default function Specimen() {
         <section className="px-6 pb-24 pt-20 md:px-12 md:pb-32 md:pt-28">
           <div className="mx-auto max-w-6xl">
             <p className="mb-8 text-[10px] font-semibold uppercase tracking-[0.35em] text-ink-soft">
-              Engineering · Data · Product
+              {t("tagline")}
             </p>
 
             <MisregisterName />
@@ -367,8 +374,7 @@ export default function Specimen() {
               transition={{ duration: 0.9, delay: 0.7 }}
               className="mt-10 max-w-xl text-lg leading-relaxed text-ink-soft md:text-xl"
             >
-              I build the invisible part and the part people feel:
-              infrastructure, data, and digital products.
+              {t("intro")}
             </motion.p>
           </div>
         </section>
@@ -381,11 +387,11 @@ export default function Specimen() {
         >
           <div className="mx-auto max-w-6xl">
             <SectionHead>
-              <span id="trabalhos-label">Plates · Work</span>
+              <span id="trabalhos-label">{t("work-label")}</span>
             </SectionHead>
 
             <ul className="mt-12 border-t border-ink">
-              {WORK.map((item, index) => (
+              {work.map((item, index) => (
                 <motion.li
                   key={item.href}
                   suppressHydrationWarning
@@ -458,14 +464,14 @@ export default function Specimen() {
                 aria-hidden="true"
                 className="absolute inset-0 translate-x-1 translate-y-1 text-riso opacity-20"
               >
-                I work with infrastructure and data and build products from zero.
-                I care about finish: clean code, intentional design, and
-                accessibility <span className="text-riso">that is real</span>.
+                {t.rich("about-quote", {
+                  accent: (chunks) => <span className="text-riso">{chunks}</span>,
+                })}
               </span>
               <span className="relative">
-                I work with infrastructure and data and build products from zero.
-                I care about finish: clean code, intentional design, and
-                accessibility <span className="text-riso">that is real</span>.
+                {t.rich("about-quote", {
+                  accent: (chunks) => <span className="text-riso">{chunks}</span>,
+                })}
               </span>
             </motion.blockquote>
           </div>
@@ -508,7 +514,7 @@ export default function Specimen() {
 
           <div className="mt-16 flex flex-col gap-2 border-t border-ink-line pt-6 text-xs text-ink-soft md:flex-row md:items-center md:justify-between">
             <span>© 2026 Yuri Cunha · São Bernardo do Campo, Brazil</span>
-            <span>Set in Fraunces and Instrument Sans · Ink on paper</span>
+            <span>{t("colophon")}</span>
           </div>
         </div>
       </footer>

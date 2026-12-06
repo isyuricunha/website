@@ -1,4 +1,16 @@
 {
+  "home": {
+    "tagline": "エンジニアリング · データ · プロダクト",
+    "intro": "見えない部分と、人が感じる部分の両方を作ります。インフラ、データ、デジタルプロダクト。",
+    "work-label": "原版 · 作品",
+    "work-1": "ゲームをブラジルポルトガル語に翻訳するためのプラットフォームとコミュニティ。",
+    "work-2": "私のエコシステムのマスコットとインタラクティブな体験。",
+    "work-3": "GitHub Actions 上でゼロから再構築した GitHub ユーザーランキング。",
+    "work-4": "静かで軽い、雨の環境音でリラックスを。",
+    "about-quote": "インフラとデータを扱い、ゼロからプロダクトを作ります。仕上げにこだわります。きれいなコード、意図のあるデザイン、そして<accent>本物の</accent>アクセシビリティ。",
+    "colophon": "Fraunces と Instrument Sans で組版 · 紙の上のインク",
+    "seal-label": "Yuri Cunha の個人印"
+  },
   "about": {
     "title": "について",
     "description": "Yuri Cunha は、ハードウェアからサービスまでのシステムを構築・運用する Infrastructure & Platform Engineer です。"

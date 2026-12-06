@@ -1,4 +1,16 @@
 {
+  "home": {
+    "tagline": "Engineering · Data · Product",
+    "intro": "I build the invisible part and the part people feel: infrastructure, data, and digital products.",
+    "work-label": "Plates · Work",
+    "work-1": "Platform and community for translating games into Brazilian Portuguese.",
+    "work-2": "The mascot and the interactive experiences of my ecosystem.",
+    "work-3": "A GitHub users ranking, rebuilt from zero on GitHub Actions.",
+    "work-4": "A rain ambience to relax, static and light.",
+    "about-quote": "I work with infrastructure and data and build products from zero. I care about finish: clean code, intentional design, and accessibility <accent>that is real</accent>.",
+    "colophon": "Set in Fraunces and Instrument Sans · Ink on paper",
+    "seal-label": "Personal seal of Yuri Cunha"
+  },
   "about": {
     "title": "About",
     "description": "Yuri Cunha is an Infrastructure & Platform Engineer who builds and operates systems from hardware to services."

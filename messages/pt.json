@@ -1,4 +1,16 @@
 {
+  "home": {
+    "tagline": "Engenharia · Dados · Produto",
+    "intro": "Eu construo a parte invisível e a parte que as pessoas sentem: infraestrutura, dados e produtos digitais.",
+    "work-label": "Chapas · Trabalho",
+    "work-1": "Plataforma e comunidade para traduzir jogos para o português brasileiro.",
+    "work-2": "O mascote e as experiências interativas do meu ecossistema.",
+    "work-3": "Um ranking de usuários do GitHub, reconstruído do zero no GitHub Actions.",
+    "work-4": "Um ambiente de chuva para relaxar, estático e leve.",
+    "about-quote": "Eu trabalho com infraestrutura e dados e construo produtos do zero. Eu me importo com o acabamento: código limpo, design intencional e acessibilidade <accent>de verdade</accent>.",
+    "colophon": "Composto em Fraunces e Instrument Sans · Tinta sobre papel",
+    "seal-label": "Selo pessoal de Yuri Cunha"
+  },
   "about": {
     "title": "Sobre",
     "description": "Yuri Cunha é um Infrastructure & Platform Engineer que constrói e opera sistemas do hardware aos serviços."

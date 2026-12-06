@@ -94,7 +94,7 @@ export function SiteHeader() {
                 key={item.key}
                 href={item.href}
                 className={
-                  "text-[11px] uppercase tracking-[0.2em] transition-colors " +
+                  "whitespace-nowrap text-[11px] uppercase tracking-[0.2em] transition-colors " +
                   (active ? "text-riso" : "text-ink-soft hover:text-ink")
                 }
               >

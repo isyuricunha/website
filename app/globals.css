@@ -85,6 +85,37 @@ body {
   font-variation-settings: "wght" 900, "opsz" 144, "SOFT" 40, "WONK" 1;
 }
 
+/* Split fountain: the cover name is pulled from a two-ink roller that never
+   fully mixes. The fountain churns slowly and pans with the pointer. */
+.split-fountain {
+  background-image: linear-gradient(
+    105deg,
+    var(--color-ink) 0%,
+    var(--color-ink) 34%,
+    color-mix(in srgb, var(--color-riso) 70%, var(--color-ink)) 47%,
+    var(--color-ink) 60%,
+    color-mix(in srgb, var(--color-riso) 45%, var(--color-ink)) 78%,
+    var(--color-ink) 100%
+  );
+  background-size: 240% 100%;
+  background-position: calc(50% + var(--fountain-shift, 0px)) 0%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: fountain-churn 14s ease-in-out infinite alternate;
+}
+
+@keyframes fountain-churn {
+  from {
+    background-size: 240% 100%;
+  }
+  to {
+    background-size: 320% 100%;
+  }
+}
+
 /* Slow ambient ink drift on the paper. */
 @keyframes drift-a {
   from {

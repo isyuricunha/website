@@ -1,4 +1,16 @@
 {
+  "home": {
+    "tagline": "工程 · 数据 · 产品",
+    "intro": "我构建看不见的部分，也构建人们能感受到的部分：基础设施、数据和数字产品。",
+    "work-label": "印版 · 作品",
+    "work-1": "把游戏翻译成巴西葡萄牙语的平台与社区。",
+    "work-2": "我生态系统中的吉祥物与互动体验。",
+    "work-3": "在 GitHub Actions 上从零重建的 GitHub 用户排行。",
+    "work-4": "一个放松用的雨天氛围网站，静态而轻量。",
+    "about-quote": "我与基础设施和数据打交道，从零构建产品。我在意完成度：干净的代码、有意图的设计，以及<accent>真正的</accent>无障碍。",
+    "colophon": "以 Fraunces 与 Instrument Sans 排版 · 纸上的墨",
+    "seal-label": "Yuri Cunha 的个人印章"
+  },
   "about": {
     "title": "关于",
     "description": "Yuri Cunha 是一名 Infrastructure & Platform Engineer，构建和运行从硬件到服务的系统。"
