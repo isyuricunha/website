@@ -1,5 +1,6 @@
 {
   "about": {
+    "kicker": "プロフィール",
     "title": "について",
     "description": "Yuri Cunha は、ハードウェアからサービスまでのシステムを構築・運用する Infrastructure & Platform Engineer です。"
   },
@@ -1191,6 +1192,8 @@
     }
   },
   "blog": {
+    "kicker": "Writing",
+    "headline": "執筆",
     "comments": {
       "author": "投稿者",
       "comment-label": "コメント",
@@ -1763,6 +1766,15 @@
         "timezone": "timezone = \"UTC/GMT -3\""
       }
     },
+    "marquee": {
+      "linux": "Linux",
+      "containers": "コンテナ",
+      "postgresql": "PostgreSQL",
+      "networking": "ネットワーク",
+      "automation": "自動化",
+      "self-hosting": "セルフホスティング",
+      "databases": "データベース"
+    },
     "hero": {
       "title-top": "Yuriです。Infrastructure & Platform Engineerとして",
       "title-middle-left": "ハードウェアからサービスまでの",
@@ -1772,6 +1784,7 @@
       "fantastic": "堅牢な",
       "stunning": "セキュアな",
       "title-bottom": "構築しています",
+      "role": "インフラ＆プラットフォームエンジニア",
       "location-timezone": "ブラジル • UTC/GMT -3",
       "view-projects": "プロジェクトを見る",
       "read-blog": "ブログを読む",
@@ -1832,6 +1845,8 @@
     "min-read": "{minutes} 分で読めます"
   },
   "layout": {
+    "lets-chat": "お話ししよう",
+    "lets-talk": "お話ししよう",
     "navigation": "ナビゲーション",
     "home": "ホーム",
     "blog": "ブログ",
@@ -1902,6 +1917,8 @@
           "description": "短い実用的なメモやコードレシピ"
         },
         "projects": {
+          "kicker": "Selected Work",
+          "headline": "作品",
           "description": "開発プロジェクトやGitHubリポジトリのポートフォリオ"
         },
         "guestbook": {

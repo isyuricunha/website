@@ -7,7 +7,7 @@ import { NextIntlClientProvider } from '@isyuricunha/i18n/client'
 import { i18n } from '@isyuricunha/i18n/config'
 import { getMessages, getTranslations, setRequestLocale } from '@isyuricunha/i18n/server'
 import { cn } from '@isyuricunha/utils'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Geist, Geist_Mono, UnifrakturCook } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import Script from 'next/script'
 import { NuqsAdapter } from 'nuqs/adapters/next/app'
@@ -34,6 +34,7 @@ type LayoutProps = {
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geist_mono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
+const display = UnifrakturCook({ subsets: ['latin'], weight: '700', variable: '--font-display' })
 
 export const generateStaticParams = (): Array<{ locale: string }> => {
   return i18n.locales.map((locale) => ({ locale }))
@@ -158,7 +159,7 @@ const Layout = async (props: LayoutProps) => {
   return (
     <html
       lang={locale}
-      className={cn(geist.variable, geist_mono.variable, 'dark')}
+      className={cn(geist.variable, geist_mono.variable, display.variable, 'dark')}
       data-theme='yu-dark'
       data-scroll-behavior='smooth'
       suppressHydrationWarning

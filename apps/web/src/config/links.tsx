@@ -1,4 +1,3 @@
-import { type IconType, SiGithub, SiX } from '@icons-pack/react-simple-icons'
 import {
   FlameIcon,
   CalendarIcon,
@@ -11,13 +10,7 @@ import {
   UserCircleIcon
 } from 'lucide-react'
 
-import { SITE_GITHUB_URL, SITE_X_URL } from '@/lib/constants'
-
-type SocialLinks = Array<{
-  href: string
-  title: string
-  icon: IconType
-}>
+import { SITE_GITHUB_URL } from '@/lib/constants'
 
 export const HEADER_LINKS = [
   {
@@ -99,16 +92,3 @@ export const FOOTER_LINKS = [
     ]
   }
 ] as const
-
-export const SOCIAL_LINKS: SocialLinks = [
-  {
-    href: SITE_GITHUB_URL,
-    title: 'GitHub',
-    icon: SiGithub
-  },
-  {
-    href: SITE_X_URL,
-    title: 'X',
-    icon: SiX
-  }
-]

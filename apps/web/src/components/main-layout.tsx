@@ -1,24 +1,32 @@
+import { cn } from '@isyuricunha/utils'
+
+import AnnouncementToast from './announcement-toast'
+import Breadcrumbs from './breadcrumbs'
+import BrutalistFooter from './layout/brutalist-footer'
+import BrutalistHeader from './layout/brutalist-header'
 import Footer from './layout/footer'
 import Header from './layout/header'
-import Breadcrumbs from './breadcrumbs'
-import AnnouncementToast from './announcement-toast'
 
 type MainLayoutProps = {
   children: React.ReactNode
   staticPathname?: string
+  // Immersive mode renders the approved brutalist shell (minimal nav,
+  // full-bleed content, brutalist footer) used by the home page and the
+  // redesigned index pages.
+  immersive?: boolean
 }
 
 const MainLayout = (props: MainLayoutProps) => {
-  const { children, staticPathname } = props
+  const { children, staticPathname, immersive = false } = props
 
   return (
-    <div className='orbita-site'>
-      <Header />
-      <main id='skip-nav' className='orbita-shell flex-1 pt-24 pb-16'>
-        <Breadcrumbs staticPathname={staticPathname} />
+    <div className={cn(immersive ? 'bx-site' : 'orbita-site')}>
+      {immersive ? <BrutalistHeader /> : <Header />}
+      <main id='skip-nav' className={cn('flex-1', immersive ? '' : 'orbita-shell pt-24 pb-16')}>
+        {immersive ? null : <Breadcrumbs staticPathname={staticPathname} />}
         {children}
       </main>
-      <Footer />
+      {immersive ? <BrutalistFooter /> : <Footer />}
       <AnnouncementToast />
     </div>
   )
