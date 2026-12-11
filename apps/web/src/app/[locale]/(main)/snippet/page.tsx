@@ -113,7 +113,7 @@ const Page = async (props: PageProps) => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <PageHead title={title} description={description} />
+      <PageHead contained title={title} description={description} />
       <div className='bx-container bx-page-body'>
         {snippets.length === 0 ? (
           <div className='text-muted-foreground px-4 text-sm sm:px-0'>{t('empty')}</div>

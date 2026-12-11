@@ -143,7 +143,7 @@ const Page = async (props: PageProps) => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className='mb-10'>
-        <PageHead title={title} description={description} />
+        <PageHead contained title={title} description={description} />
         <div className='bx-container bx-page-body'>
           <div className='mx-auto max-w-3xl space-y-6'>
             <div className='flex items-start justify-between gap-6'>

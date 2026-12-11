@@ -53,7 +53,7 @@ const NotFound = async (props: PageProps) => {
 
   return (
     <MainLayout>
-      <div className='mx-auto flex w-full max-w-4xl min-w-0 flex-col gap-10 pt-10 sm:pt-14'>
+      <div className='mx-auto flex w-full max-w-4xl min-w-0 flex-col gap-10 pt-28'>
         <div className='flex min-w-0 flex-col items-start'>
           <div className='label-mono bg-bg-surface mb-4 inline-flex items-center gap-2 rounded-sm border border-[var(--border-subtle)] px-3 py-1'>
             <span>404</span>

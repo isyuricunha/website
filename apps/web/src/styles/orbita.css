@@ -1,5 +1,5 @@
 /* Public site palette. Keep the vendored YuTheme and admin theme untouched. */
-html[data-theme='yu-dark']:has(.orbita-site) {
+html[data-theme='yu-dark'] {
   --yu-bg-canvas: #08090c;
   --yu-bg-sidebar: #0e1016;
   --yu-bg-desktop: #08090c;
@@ -44,78 +44,17 @@ html[data-theme='yu-dark']:has(.orbita-site) {
   --input: 226 18% 29%;
   --ring: 232 100% 86%;
 }
-.orbita-site {
-  --orbita-width: 92rem;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  color: var(--text-primary);
-}
-.orbita-site .orbita-shell {
-  width: min(100% - clamp(2rem, 7vw, 7.5rem), var(--orbita-width));
-  margin-inline: auto;
-  padding-inline: 0;
-  max-width: none;
-}
-.orbita-header {
-  background: var(--bg-base);
-  border-bottom: 1px solid var(--border-faint);
-}
-.orbita-header .orbita-shell {
-  min-height: 72px;
-}
-.orbita-title {
-  margin-block: clamp(2rem, 5vw, 5rem) clamp(2.5rem, 5vw, 5rem);
-  padding-block-end: clamp(1.6rem, 4vw, 3.5rem);
-  position: relative;
-  isolation: isolate;
-  border-bottom: 1px solid var(--border-faint);
-}
-.orbita-title::before {
-  position: absolute;
-  content: '';
-  pointer-events: none;
-  inset: -2rem 0 0 36%;
-  z-index: -1;
-  opacity: 0.6;
-  background: repeating-radial-gradient(ellipse at 82% 86%, #b8c1ff25 0 1px, transparent 2px 15px);
-  mask-image: radial-gradient(ellipse at 80% 71%, #000, transparent 70%);
-}
-.orbita-title h1,
 .orbita-detail h1 {
-  font-size: clamp(2.8rem, 7vw, 6.5rem);
+  font-size: clamp(2.4rem, 5.75vw, 5.2rem);
   letter-spacing: -0.07em;
   line-height: 0.99;
   font-weight: 680;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-.orbita-title p {
-  max-width: 53ch;
-  margin-top: 1.15rem;
-  color: var(--text-secondary);
-  font-size: clamp(1rem, 1.35vw, 1.2rem);
-}
 .orbita-detail {
   position: relative;
 }
-.orbita-detail h1 {
-  font-size: clamp(2.4rem, 5.75vw, 5.2rem);
-}
-.orbita-footer {
-  padding-block: 2rem;
-}
-@keyframes orbita-enter {
-  from {
-    opacity: 0;
-    transform: translateY(13px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.orbita-pane:hover,
 .orbita-archive {
   border-block-start: 1px solid var(--border-faint);
 }
@@ -154,16 +93,7 @@ html[data-theme='yu-dark']:has(.orbita-site) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .orbita-pane::before,
-  .orbita-action,
   .orbita-post {
     transition: none;
   }
-}
-
-.orbita-site .orbita-uses-title {
-  font-size: clamp(2.8rem, 7vw, 6.5rem);
-  font-weight: 680;
-  line-height: 0.99;
-  letter-spacing: -0.07em;
 }

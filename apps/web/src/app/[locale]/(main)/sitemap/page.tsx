@@ -171,7 +171,7 @@ const SitemapPage = async (props: PageProps) => {
 
   return (
     <>
-      <PageHead title={t('title')} description={t('description')} />
+      <PageHead contained title={t('title')} description={t('description')} />
       <div className='bx-container bx-page-body'>
         <div className='space-y-8'>
           {/* Main Pages */}

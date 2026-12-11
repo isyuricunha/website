@@ -91,7 +91,11 @@ const ContactPage = async (props: PageProps) => {
 
   return (
     <>
-      <PageHead title={t('contact.page-title')} description={t('contact.page-description')} />
+      <PageHead
+        contained
+        title={t('contact.page-title')}
+        description={t('contact.page-description')}
+      />
       <div className='bx-container bx-page-body'>
         <div className='grid grid-cols-1 gap-8 lg:grid-cols-2'>
           {/* Contact Form */}

@@ -89,7 +89,7 @@ const Page = async (props: PageProps) => {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageHead title={title} description={description} />
+      <PageHead contained title={title} description={description} />
       <div className='bx-container bx-page-body'>
         <section className='grid gap-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-20'>
           <aside className='border-t-[0.5px] border-[var(--border-faint)] pt-6 lg:sticky lg:top-28 lg:self-start'>

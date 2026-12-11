@@ -88,7 +88,7 @@ const Page = async (props: PageProps) => {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageHead title={title} description={description} />
+      <PageHead contained title={title} description={description} />
       <div className='bx-container bx-page-body'>
         <div className='mx-auto max-w-xl space-y-10'>
           <Pinned />

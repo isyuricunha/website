@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from '@isyuricunha/i18n/server'
 import { allPages } from 'content-collections'
 import { notFound } from 'next/navigation'
 
+import PageHead from '@/components/page-head'
 import Mdx from '@/components/mdx'
 import { SITE_GITHUB_URL, SITE_NAME, SITE_URL, SITE_X_URL } from '@/lib/constants'
 import { build_alternates } from '@/lib/seo'
@@ -90,10 +91,7 @@ const Page = async (props: PageProps) => {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <header className='bx-page-head'>
-        <span className='bx-kicker'>({t('about.kicker')})</span>
-        <h1 className='bx-page-title'>{title}</h1>
-      </header>
+      <PageHead kicker={t('about.kicker')} title={title} />
       <section className='bx-section'>
         <article className='bx-about-article'>
           <Mdx code={code} />

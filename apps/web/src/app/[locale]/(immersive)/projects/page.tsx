@@ -5,6 +5,7 @@ import { i18n } from '@isyuricunha/i18n/config'
 import { getTranslations, setRequestLocale } from '@isyuricunha/i18n/server'
 import { allProjects } from 'content-collections'
 
+import PageHead from '@/components/page-head'
 import { WorkPreview } from '@/components/brutalist-effects'
 
 import Link from '@/components/link'
@@ -94,10 +95,7 @@ const Page = async (props: PageProps) => {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <header className='bx-page-head'>
-        <span className='bx-kicker'>({t('projects.kicker')})</span>
-        <h1 className='bx-page-title'>{t('projects.headline')}</h1>
-      </header>
+      <PageHead kicker={t('projects.kicker')} title={t('projects.headline')} />
       <section className='bx-section'>
         <ul className='bx-work-list'>
           {projects.map((project) => (

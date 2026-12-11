@@ -404,8 +404,17 @@
 }
 
 .bx-page-head {
-  padding: clamp(110px, 16vh, 170px) var(--bx-pad) clamp(28px, 4vh, 48px);
+  padding: clamp(110px, 16vh, 170px) 0 clamp(28px, 4vh, 48px);
   border-bottom: 1px solid var(--bx-line);
+}
+
+.bx-page-head-inner {
+  padding-inline: var(--bx-pad);
+}
+
+.bx-page-head-inner-contained {
+  max-width: 72rem;
+  margin-inline: auto;
 }
 
 .bx-kicker {

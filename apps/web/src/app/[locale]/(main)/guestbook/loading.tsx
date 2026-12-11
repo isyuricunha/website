@@ -14,7 +14,7 @@ const Loading = () => {
 
   return (
     <>
-      <PageHead title={title} description={description} />
+      <PageHead contained title={title} description={description} />
       <div className='bx-container bx-page-body'>
         <div className='mx-auto max-w-xl space-y-10'>
           <Pinned />

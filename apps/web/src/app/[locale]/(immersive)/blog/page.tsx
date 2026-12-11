@@ -5,6 +5,7 @@ import { i18n } from '@isyuricunha/i18n/config'
 import { getTranslations, setRequestLocale } from '@isyuricunha/i18n/server'
 import { allPosts } from 'content-collections'
 
+import PageHead from '@/components/page-head'
 import Link from '@/components/link'
 import { SITE_NAME, SITE_URL } from '@/lib/constants'
 import { build_alternates } from '@/lib/seo'
@@ -93,10 +94,7 @@ const Page = async (props: PageProps) => {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <header className='bx-page-head'>
-        <span className='bx-kicker'>({t('kicker')})</span>
-        <h1 className='bx-page-title'>{t('headline')}</h1>
-      </header>
+      <PageHead kicker={t('kicker')} title={t('headline')} />
       <section className='bx-section'>
         {posts.map((post) => (
           <Link key={post.slug} className='bx-post' href={`/blog/${post.slug}`}>
