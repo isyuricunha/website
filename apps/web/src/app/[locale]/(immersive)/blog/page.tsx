@@ -5,6 +5,7 @@ import { i18n } from '@isyuricunha/i18n/config'
 import { getTranslations, setRequestLocale } from '@isyuricunha/i18n/server'
 import { allPosts } from 'content-collections'
 
+import Link from '@/components/link'
 import { SITE_NAME, SITE_URL } from '@/lib/constants'
 import { build_alternates } from '@/lib/seo'
 import { getLocalizedPath } from '@/utils/get-localized-path'
@@ -98,16 +99,12 @@ const Page = async (props: PageProps) => {
       </header>
       <section className='bx-section'>
         {posts.map((post) => (
-          <a
-            key={post.slug}
-            className='bx-post'
-            href={getLocalizedPath({ slug: `/blog/${post.slug}`, locale })}
-          >
+          <Link key={post.slug} className='bx-post' href={`/blog/${post.slug}`}>
             <span>{post.title}</span>
             <span className='bx-date'>
               {new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(post.date))}
             </span>
-          </a>
+          </Link>
         ))}
       </section>
     </>

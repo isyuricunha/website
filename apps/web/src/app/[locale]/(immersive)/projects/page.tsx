@@ -6,6 +6,8 @@ import { getTranslations, setRequestLocale } from '@isyuricunha/i18n/server'
 import { allProjects } from 'content-collections'
 
 import { WorkPreview } from '@/components/brutalist-effects'
+
+import Link from '@/components/link'
 import { SITE_URL } from '@/lib/constants'
 import { build_alternates } from '@/lib/seo'
 import { getLocalizedPath } from '@/utils/get-localized-path'
@@ -100,13 +102,13 @@ const Page = async (props: PageProps) => {
         <ul className='bx-work-list'>
           {projects.map((project) => (
             <li key={project.slug}>
-              <a
-                href={getLocalizedPath({ slug: `/projects/${project.slug}`, locale })}
+              <Link
+                href={`/projects/${project.slug}`}
                 data-cover={`/images/projects/${project.slug}/cover.png`}
               >
                 <span className='bx-name'>{project.name}</span>
                 <span className='bx-desc'>{project.description}</span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

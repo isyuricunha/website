@@ -89,18 +89,19 @@ const WorkPreview = () => {
     const rows = Array.from(document.querySelectorAll<HTMLAnchorElement>('.bx-work-list a'))
     const cleanups: Array<() => void> = []
 
+    const on_img_error = () => {
+      preview.classList.remove('bx-preview-visible')
+      preview_img.removeAttribute('src')
+    }
+    preview_img.addEventListener('error', on_img_error)
+    cleanups.push(() => preview_img.removeEventListener('error', on_img_error))
+
     for (const row of rows) {
       const on_enter = (e: MouseEvent) => {
         if (getComputedStyle(preview).display === 'none') return
         const cover = row.dataset.cover
         if (!cover) return
         active = true
-        const on_img_error = () => {
-          preview.classList.remove('bx-preview-visible')
-          preview_img.removeAttribute('src')
-          preview_img.removeEventListener('error', on_img_error)
-        }
-        preview_img.addEventListener('error', on_img_error)
         preview_img.src = cover
         ts = 1
         place(e)

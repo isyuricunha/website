@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { i18n } from '@isyuricunha/i18n/config'
 import { getTranslations, setRequestLocale } from '@isyuricunha/i18n/server'
 
+import AnnouncementBanner from '@/components/announcement-banner'
 import BrutalistHero from '@/components/home/brutalist-hero'
 import BrutalistMarquee from '@/components/home/brutalist-marquee'
 import { build_alternates } from '@/lib/seo'
@@ -46,6 +47,7 @@ const Page = async (props: PageProps) => {
 
   return (
     <>
+      <AnnouncementBanner />
       <BrutalistHero role={t('homepage.hero.role')} />
       <BrutalistMarquee items={marquee_items} />
     </>
