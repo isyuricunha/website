@@ -4,7 +4,7 @@ import type { WebPage, WithContext } from 'schema-dts'
 import { i18n } from '@isyuricunha/i18n/config'
 import { getTranslations, setRequestLocale } from '@isyuricunha/i18n/server'
 
-import PageTitle from '@/components/page-title'
+import PageHead from '@/components/page-head'
 import RecapCoding from '@/components/recap/recap-coding'
 import RecapContent from '@/components/recap/recap-content'
 import RecapListening from '@/components/recap/recap-listening'
@@ -82,20 +82,21 @@ const Page = async (props: PageProps) => {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageTitle title={title} description={description} />
+      <PageHead title={title} description={description} />
+      <div className='bx-container bx-page-body'>
+        <div className='space-y-20'>
+          <section className='cursor-reveal'>
+            <RecapCoding />
+          </section>
 
-      <div className='space-y-20'>
-        <section className='cursor-reveal'>
-          <RecapCoding />
-        </section>
+          <section className='border-t-[0.5px] border-[var(--border-faint)] pt-20'>
+            <RecapListening />
+          </section>
 
-        <section className='border-t-[0.5px] border-[var(--border-faint)] pt-20'>
-          <RecapListening />
-        </section>
-
-        <section className='border-t-[0.5px] border-[var(--border-faint)] pt-20'>
-          <RecapContent />
-        </section>
+          <section className='border-t-[0.5px] border-[var(--border-faint)] pt-20'>
+            <RecapContent />
+          </section>
+        </div>
       </div>
     </>
   )

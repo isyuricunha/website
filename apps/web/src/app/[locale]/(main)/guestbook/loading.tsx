@@ -3,7 +3,7 @@
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { Skeleton } from '@isyuricunha/ui'
 
-import PageTitle from '@/components/page-title'
+import PageHead from '@/components/page-head'
 
 import Pinned from './pinned'
 
@@ -14,14 +14,16 @@ const Loading = () => {
 
   return (
     <>
-      <PageTitle title={title} description={description} />
-      <div className='mx-auto max-w-xl space-y-10'>
-        <Pinned />
-        <div className='flex gap-3'>
-          <Skeleton className='size-10 shrink-0 rounded-full' />
-          <div className='w-full space-y-4'>
-            <Skeleton className='h-20' />
-            <Skeleton className='ml-auto h-10 w-40' />
+      <PageHead title={title} description={description} />
+      <div className='bx-container bx-page-body'>
+        <div className='mx-auto max-w-xl space-y-10'>
+          <Pinned />
+          <div className='flex gap-3'>
+            <Skeleton className='size-10 shrink-0 rounded-full' />
+            <div className='w-full space-y-4'>
+              <Skeleton className='h-20' />
+              <Skeleton className='ml-auto h-10 w-40' />
+            </div>
           </div>
         </div>
       </div>

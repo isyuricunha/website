@@ -7,7 +7,7 @@ import { allPages } from 'content-collections'
 import { notFound } from 'next/navigation'
 
 import Mdx from '@/components/mdx'
-import PageTitle from '@/components/page-title'
+import PageHead from '@/components/page-head'
 import { SITE_URL } from '@/lib/constants'
 import { build_alternates } from '@/lib/seo'
 import { getLocalizedPath } from '@/utils/get-localized-path'
@@ -92,8 +92,10 @@ const Page = async (props: PageProps) => {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageTitle title={title} description={description} />
-      <Mdx code={code} />
+      <PageHead title={title} description={description} />
+      <div className='bx-container bx-page-body'>
+        <Mdx code={code} />
+      </div>
     </>
   )
 }

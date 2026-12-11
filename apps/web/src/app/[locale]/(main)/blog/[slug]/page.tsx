@@ -120,37 +120,39 @@ const Page = async (props: PageProps) => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <Providers post={post}>
-        <Header />
+      <div className='bx-container pt-24'>
+        <Providers post={post}>
+          <Header />
 
-        <div className='mt-8 flex flex-col justify-between lg:flex-row'>
-          <article className='w-full lg:w-[670px]'>
-            <Mdx code={code} />
-          </article>
-          <aside className='lg:max-w-[270px] lg:min-w-[270px]'>
-            <div className='sticky top-24 space-y-6'>
-              {toc.length > 0 ? <TableOfContents toc={toc} /> : null}
-              {flags.likeButton ? <LikeButton slug={slug} /> : null}
-            </div>
-          </aside>
-        </div>
-        <ProgressBar />
+          <div className='mt-8 flex flex-col justify-between lg:flex-row'>
+            <article className='w-full lg:w-[670px]'>
+              <Mdx code={code} />
+            </article>
+            <aside className='lg:max-w-[270px] lg:min-w-[270px]'>
+              <div className='sticky top-24 space-y-6'>
+                {toc.length > 0 ? <TableOfContents toc={toc} /> : null}
+                {flags.likeButton ? <LikeButton slug={slug} /> : null}
+              </div>
+            </aside>
+          </div>
+          <ProgressBar />
 
-        {toc.length > 0 ? <MobileTableOfContents toc={toc} /> : null}
-        <Footer />
+          {toc.length > 0 ? <MobileTableOfContents toc={toc} /> : null}
+          <Footer />
 
-        {recommended_posts.length > 0 ? (
-          <Recommendations recommendations={recommended_posts} className='mt-10' />
+          {recommended_posts.length > 0 ? (
+            <Recommendations recommendations={recommended_posts} className='mt-10' />
+          ) : null}
+        </Providers>
+
+        {flags.comment ? (
+          <div className='mt-10'>
+            <Suspense>
+              <Comments slug={slug} />
+            </Suspense>
+          </div>
         ) : null}
-      </Providers>
-
-      {flags.comment ? (
-        <div className='mt-10'>
-          <Suspense>
-            <Comments slug={slug} />
-          </Suspense>
-        </div>
-      ) : null}
+      </div>
     </>
   )
 }

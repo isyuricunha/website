@@ -11,7 +11,7 @@ type LayoutProps = {
 const Layout = (props: LayoutProps) => {
   const { children } = props
 
-  return <MainLayout immersive>{children}</MainLayout>
+  return <MainLayout>{children}</MainLayout>
 }
 
 export default Layout

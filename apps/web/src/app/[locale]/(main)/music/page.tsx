@@ -13,7 +13,7 @@ import MusicTimeline from '@/components/music/music-timeline'
 import ListeningHeatmap from '@/components/music/listening-heatmap'
 import LocalHistoryImport from '@/components/music/local-history-import'
 import SocialSharing from '@/components/music/social-sharing'
-import PageTitle from '@/components/page-title'
+import PageHead from '@/components/page-head'
 import { SITE_NAME, SITE_URL } from '@/lib/constants'
 import { build_alternates } from '@/lib/seo'
 import { getLocalizedPath } from '@/utils/get-localized-path'
@@ -89,54 +89,55 @@ const Page = async (props: PageProps) => {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageTitle title={title} description={description} />
+      <PageHead title={title} description={description} />
+      <div className='bx-container bx-page-body'>
+        <div className='space-y-20'>
+          <section className='grid min-w-0 gap-8 lg:grid-cols-[1.25fr_0.85fr] lg:items-start'>
+            <div className='cursor-reveal min-w-0'>
+              <NowListeningSection />
+            </div>
+            <div className='cursor-reveal cursor-reveal-delay-1 min-w-0'>
+              <MusicStatsSection />
+            </div>
+          </section>
 
-      <div className='space-y-20'>
-        <section className='grid min-w-0 gap-8 lg:grid-cols-[1.25fr_0.85fr] lg:items-start'>
-          <div className='cursor-reveal min-w-0'>
-            <NowListeningSection />
-          </div>
-          <div className='cursor-reveal cursor-reveal-delay-1 min-w-0'>
-            <MusicStatsSection />
-          </div>
-        </section>
+          <section className='grid min-w-0 gap-8 border-t-[0.5px] border-[var(--border-faint)] pt-20 lg:grid-cols-[0.9fr_1.1fr] lg:items-start'>
+            <div className='space-y-3'>
+              <span className='label-mono'>{t('spotify.sections.listening-data.label')}</span>
+              <h2 className='max-w-lg text-[clamp(28px,3vw,40px)] font-medium tracking-tighter'>
+                {t('spotify.sections.listening-data.title')}
+              </h2>
+            </div>
+            <div className='cursor-reveal cursor-reveal-delay-1 min-w-0'>
+              <ListeningHeatmap />
+            </div>
+          </section>
 
-        <section className='grid min-w-0 gap-8 border-t-[0.5px] border-[var(--border-faint)] pt-20 lg:grid-cols-[0.9fr_1.1fr] lg:items-start'>
-          <div className='space-y-3'>
-            <span className='label-mono'>{t('spotify.sections.listening-data.label')}</span>
-            <h2 className='max-w-lg text-[clamp(28px,3vw,40px)] font-medium tracking-tighter'>
-              {t('spotify.sections.listening-data.title')}
-            </h2>
-          </div>
-          <div className='cursor-reveal cursor-reveal-delay-1 min-w-0'>
-            <ListeningHeatmap />
-          </div>
-        </section>
+          <section className='grid min-w-0 gap-8 border-t-[0.5px] border-[var(--border-faint)] pt-20 lg:grid-cols-2'>
+            <div className='cursor-reveal min-w-0'>
+              <TopArtistsSection />
+            </div>
+            <div className='cursor-reveal cursor-reveal-delay-1 min-w-0'>
+              <TopSongsSection />
+            </div>
+          </section>
 
-        <section className='grid min-w-0 gap-8 border-t-[0.5px] border-[var(--border-faint)] pt-20 lg:grid-cols-2'>
-          <div className='cursor-reveal min-w-0'>
-            <TopArtistsSection />
-          </div>
-          <div className='cursor-reveal cursor-reveal-delay-1 min-w-0'>
-            <TopSongsSection />
-          </div>
-        </section>
+          <section className='grid min-w-0 grid-cols-1 gap-8 border-t-[0.5px] border-[var(--border-faint)] pt-20 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]'>
+            <div className='cursor-reveal min-w-0'>
+              <RecentlyPlayedSection />
+            </div>
+            <div className='cursor-reveal cursor-reveal-delay-1 min-w-0'>
+              <MusicTimeline />
+            </div>
+          </section>
 
-        <section className='grid min-w-0 grid-cols-1 gap-8 border-t-[0.5px] border-[var(--border-faint)] pt-20 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]'>
-          <div className='cursor-reveal min-w-0'>
-            <RecentlyPlayedSection />
-          </div>
-          <div className='cursor-reveal cursor-reveal-delay-1 min-w-0'>
-            <MusicTimeline />
-          </div>
-        </section>
-
-        <section className='grid gap-8 border-t-[0.5px] border-[var(--border-faint)] pt-20'>
-          <div className='cursor-reveal'>
-            <SocialSharing />
-          </div>
-          <LocalHistoryImport />
-        </section>
+          <section className='grid gap-8 border-t-[0.5px] border-[var(--border-faint)] pt-20'>
+            <div className='cursor-reveal'>
+              <SocialSharing />
+            </div>
+            <LocalHistoryImport />
+          </section>
+        </div>
       </div>
     </>
   )

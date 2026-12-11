@@ -140,7 +140,7 @@ const Page = async (props: PageProps) => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className='mx-auto max-w-3xl'>
+      <div className='mx-auto max-w-3xl pt-28 pb-12'>
         <header className='orbita-detail space-y-4 border-b border-[var(--border-faint)] py-12'>
           <span className='label-mono'>{t('content-label')}</span>
           <h1 className='text-[clamp(32px,4vw,52px)] font-normal tracking-tighter'>

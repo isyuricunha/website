@@ -17,5 +17,5 @@ export default async function StaticNotFound({ params }: PageProps) {
   const { locale } = await params
   setRequestLocale(locale)
 
-  return <LocalizedNotFound params={params} staticPathname='/404' />
+  return <LocalizedNotFound params={params} />
 }

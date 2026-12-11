@@ -424,6 +424,24 @@
   line-height: 0.95;
 }
 
+.bx-page-desc {
+  margin-top: 14px;
+  max-width: 60ch;
+  color: var(--bx-muted);
+  font-size: 15px;
+}
+
+.bx-container {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--bx-pad);
+}
+
+.bx-page-body {
+  padding-top: clamp(36px, 6vh, 72px);
+  padding-bottom: clamp(48px, 8vh, 96px);
+}
+
 .bx-section {
   padding-left: var(--bx-pad);
   padding-right: var(--bx-pad);

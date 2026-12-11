@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 
-import PageTitle from '@/components/page-title'
+import PageHead from '@/components/page-head'
 import UserName from '@/components/user/user-name'
 import { SITE_URL } from '@/lib/constants'
 import { build_alternates } from '@/lib/seo'
@@ -143,35 +143,37 @@ const Page = async (props: PageProps) => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className='mb-10'>
-        <PageTitle title={title} description={description} />
-        <div className='mx-auto max-w-3xl space-y-6'>
-          <div className='flex items-start justify-between gap-6'>
-            <div className='flex min-w-0 items-start gap-6'>
-              <Image
-                src={profile.image}
-                alt={profile.name}
-                width={80}
-                height={80}
-                className='size-20 shrink-0 rounded-full'
-              />
-              <div className='min-w-0'>
-                <div className='text-2xl font-medium tracking-tighter'>
-                  <UserName
-                    name={profile.name}
-                    color={profile.nameColor}
-                    effect={profile.nameEffect}
-                  />
-                </div>
-                <div className='text-muted-foreground mt-1 text-sm'>
-                  @{profile.username ?? profile.id}
+        <PageHead title={title} description={description} />
+        <div className='bx-container bx-page-body'>
+          <div className='mx-auto max-w-3xl space-y-6'>
+            <div className='flex items-start justify-between gap-6'>
+              <div className='flex min-w-0 items-start gap-6'>
+                <Image
+                  src={profile.image}
+                  alt={profile.name}
+                  width={80}
+                  height={80}
+                  className='size-20 shrink-0 rounded-full'
+                />
+                <div className='min-w-0'>
+                  <div className='text-2xl font-medium tracking-tighter'>
+                    <UserName
+                      name={profile.name}
+                      color={profile.nameColor}
+                      effect={profile.nameEffect}
+                    />
+                  </div>
+                  <div className='text-muted-foreground mt-1 text-sm'>
+                    @{profile.username ?? profile.id}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-      <div className='mx-auto max-w-3xl'>
-        <UserComments handle={handle} />
+        <div className='mx-auto max-w-3xl'>
+          <UserComments handle={handle} />
+        </div>
       </div>
     </>
   )
