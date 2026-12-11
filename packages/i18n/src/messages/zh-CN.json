@@ -1,5 +1,6 @@
 {
   "about": {
+    "kicker": "关于",
     "title": "关于",
     "description": "Yuri Cunha 是一名 Infrastructure & Platform Engineer，构建和运行从硬件到服务的系统。"
   },
@@ -1191,6 +1192,8 @@
     }
   },
   "blog": {
+    "kicker": "写作",
+    "headline": "写作",
     "comments": {
       "author": "作者",
       "comment-label": "评论",
@@ -1763,6 +1766,15 @@
         "timezone": "timezone = \"UTC/GMT -3\""
       }
     },
+    "marquee": {
+      "linux": "Linux",
+      "containers": "容器",
+      "postgresql": "PostgreSQL",
+      "networking": "网络",
+      "automation": "自动化",
+      "self-hosting": "自托管",
+      "databases": "数据库"
+    },
     "hero": {
       "title-top": "我是 Yuri，一名 Infrastructure & Platform Engineer，",
       "title-middle-left": "构建",
@@ -1772,6 +1784,7 @@
       "fantastic": "稳健",
       "stunning": "安全",
       "title-bottom": "从硬件到服务",
+      "role": "基础设施与平台工程师",
       "location-timezone": "巴西 • UTC/GMT -3",
       "view-projects": "查看项目",
       "read-blog": "阅读博客",
@@ -1832,6 +1845,8 @@
     "min-read": "{minutes} 分钟阅读"
   },
   "layout": {
+    "lets-chat": "聊聊",
+    "lets-talk": "聊聊吧",
     "navigation": "导航",
     "home": "首页",
     "blog": "博客",
@@ -1902,6 +1917,8 @@
           "description": "简短实用的笔记和代码示例"
         },
         "projects": {
+          "kicker": "精选作品",
+          "headline": "作品",
           "description": "开发项目和 GitHub 仓库的作品集"
         },
         "guestbook": {

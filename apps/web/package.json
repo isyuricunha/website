@@ -47,7 +47,6 @@
     "@upstash/redis": "^1.41.1",
     "better-auth": "1.7.29",
     "class-variance-authority": "^0.7.1",
-    "cobe": "^2.1.0",
     "dayjs": "^1.11.23",
     "gray-matter": "^4.0.3",
     "js-sha512": "^0.10.0",

@@ -7,7 +7,7 @@ import { allPages } from 'content-collections'
 import { notFound } from 'next/navigation'
 
 import Mdx from '@/components/mdx'
-import PageTitle from '@/components/page-title'
+import PageHead from '@/components/page-head'
 import { SITE_URL } from '@/lib/constants'
 import { build_alternates } from '@/lib/seo'
 import { getLocalizedPath } from '@/utils/get-localized-path'
@@ -89,16 +89,18 @@ const Page = async (props: PageProps) => {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageTitle title={title} description={description} />
-      <section className='grid gap-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-20'>
-        <aside className='border-t-[0.5px] border-[var(--border-faint)] pt-6 lg:sticky lg:top-28 lg:self-start'>
-          <span className='label-mono'>{title}</span>
-          <p className='text-text-secondary mt-4 text-[15px] leading-relaxed'>{description}</p>
-        </aside>
-        <article className='cursor-reveal min-w-0'>
-          <Mdx code={code} />
-        </article>
-      </section>
+      <PageHead contained title={title} description={description} />
+      <div className='bx-container bx-page-body'>
+        <section className='grid gap-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-20'>
+          <aside className='border-t-[0.5px] border-[var(--border-faint)] pt-6 lg:sticky lg:top-28 lg:self-start'>
+            <span className='label-mono'>{title}</span>
+            <p className='text-text-secondary mt-4 text-[15px] leading-relaxed'>{description}</p>
+          </aside>
+          <article className='cursor-reveal min-w-0'>
+            <Mdx code={code} />
+          </article>
+        </section>
+      </div>
     </>
   )
 }

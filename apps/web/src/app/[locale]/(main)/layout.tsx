@@ -2,7 +2,7 @@ import type { Viewport } from 'next'
 
 import MainLayout from '@/components/main-layout'
 
-export const viewport: Viewport = { themeColor: '#08090c' }
+export const viewport: Viewport = { themeColor: '#101010' }
 
 type LayoutProps = {
   children: React.ReactNode

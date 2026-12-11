@@ -1,5 +1,6 @@
 {
   "about": {
+    "kicker": "About",
     "title": "About",
     "description": "Yuri Cunha is an Infrastructure & Platform Engineer who builds and operates systems from hardware to services."
   },
@@ -1191,6 +1192,8 @@
     }
   },
   "blog": {
+    "kicker": "Writing",
+    "headline": "Writing",
     "comments": {
       "author": "Author",
       "comment-label": "Comment",
@@ -1763,6 +1766,15 @@
         "timezone": "timezone = \"UTC/GMT -3\""
       }
     },
+    "marquee": {
+      "linux": "Linux",
+      "containers": "Containers",
+      "postgresql": "PostgreSQL",
+      "networking": "Networking",
+      "automation": "Automation",
+      "self-hosting": "Self-Hosting",
+      "databases": "Databases"
+    },
     "hero": {
       "title-top": "I’m Yuri, an Infrastructure & Platform Engineer",
       "title-middle-left": "building",
@@ -1772,6 +1784,7 @@
       "fantastic": "robust",
       "stunning": "secure",
       "title-bottom": "from hardware to services",
+      "role": "Infrastructure & Platform Engineer",
       "location-timezone": "Brazil • UTC/GMT -3",
       "view-projects": "View Projects",
       "read-blog": "Read Blog",
@@ -1832,6 +1845,8 @@
     "min-read": "{minutes} min read"
   },
   "layout": {
+    "lets-chat": "Let's Chat",
+    "lets-talk": "Let's Talk",
     "navigation": "Navigation",
     "home": "Home",
     "blog": "Blog",
@@ -1902,6 +1917,8 @@
           "description": "Short, practical notes and code recipes"
         },
         "projects": {
+          "kicker": "Selected Work",
+          "headline": "Work",
           "description": "Portfolio of development projects and GitHub repositories"
         },
         "guestbook": {

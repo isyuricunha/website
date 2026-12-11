@@ -1,18 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import {
-  ChevronDown,
-  ChevronUp,
-  Calendar,
-  Star,
-  Zap,
-  Shield,
-  Code,
-  Monitor,
-  Smartphone
-} from 'lucide-react'
-import { Badge } from '@isyuricunha/ui'
+import { ChevronDown, ChevronUp, Star, Zap, Shield, Code, Monitor, Smartphone } from 'lucide-react'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import Image from 'next/image'
 
@@ -163,12 +152,10 @@ const ExpandableSection = ({
 }
 
 type UsesPageClientProps = {
-  title: string
-  description: string
   mdxContent?: React.ReactNode
 }
 
-const UsesPageClient = ({ title, description, mdxContent }: UsesPageClientProps) => {
+const UsesPageClient = ({ mdxContent }: UsesPageClientProps) => {
   const t = useTranslations('component.uses-page')
   // Sample comparison data for development tools
   const devToolsComparison: ComparisonItem[] = [
@@ -201,18 +188,6 @@ const UsesPageClient = ({ title, description, mdxContent }: UsesPageClientProps)
 
   return (
     <div className='mx-auto max-w-4xl'>
-      {/* Header with last updated */}
-      <div className='mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center'>
-        <div>
-          <h1 className='orbita-uses-title mb-3 text-balance'>{title}</h1>
-          <p className='text-muted-foreground text-sm sm:text-base'>{description}</p>
-        </div>
-        <Badge variant='outline' className='self-start sm:self-auto'>
-          <Calendar className='mr-1 h-3 w-3' />
-          {t('badge.updated-recently')}
-        </Badge>
-      </div>
-
       {/* Enhanced MDX content wrapper with interactive sections */}
       {mdxContent && <div className='uses-content-wrapper'>{mdxContent}</div>}
 

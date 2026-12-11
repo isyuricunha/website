@@ -4,7 +4,7 @@ import type { WebPage, WithContext } from 'schema-dts'
 import { i18n } from '@isyuricunha/i18n/config'
 import { getTranslations, setRequestLocale } from '@isyuricunha/i18n/server'
 
-import PageTitle from '@/components/page-title'
+import PageHead from '@/components/page-head'
 import NotificationsPage from '@/components/notifications/notifications-page'
 import { SITE_NAME, SITE_URL } from '@/lib/constants'
 import { build_alternates } from '@/lib/seo'
@@ -83,9 +83,11 @@ const Page = async (props: PageProps) => {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageTitle title={title} description={description} />
-      <div className='mx-auto max-w-3xl'>
-        <NotificationsPage />
+      <PageHead contained title={title} description={description} />
+      <div className='bx-container bx-page-body'>
+        <div className='mx-auto max-w-3xl'>
+          <NotificationsPage />
+        </div>
       </div>
     </>
   )

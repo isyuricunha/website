@@ -5,12 +5,12 @@ import { i18n } from '@isyuricunha/i18n/config'
 import { getTranslations, setRequestLocale } from '@isyuricunha/i18n/server'
 import { allProjects } from 'content-collections'
 
-import GithubRepos from '@/components/github-repos'
-import PageTitle from '@/components/page-title'
-import ProjectCards from '@/components/project-cards'
+import PageHead from '@/components/page-head'
+import { WorkPreview } from '@/components/brutalist-effects'
+
+import Link from '@/components/link'
 import { SITE_URL } from '@/lib/constants'
 import { build_alternates } from '@/lib/seo'
-import { getPublicGithubRepos } from '@/lib/public-github-repos'
 import { getLocalizedPath } from '@/utils/get-localized-path'
 
 type PageProps = {
@@ -64,12 +64,9 @@ const Page = async (props: PageProps) => {
   const title = t('projects.title')
   const description = t('projects.description')
   const url = `${SITE_URL}${getLocalizedPath({ slug: '/projects', locale })}`
-
-  const repos = (await getPublicGithubRepos()).map((repo) => ({
-    ...repo,
-    stargazersCount: repo.stargazersCount ?? 0
-  }))
-  const projects = allProjects.filter((project) => project.locale === locale)
+  const projects = allProjects
+    .filter((project) => project.locale === locale)
+    .toSorted((a, b) => a.name.localeCompare(b.name))
 
   const jsonLd: WithContext<CollectionPage> = {
     '@context': 'https://schema.org',
@@ -98,18 +95,26 @@ const Page = async (props: PageProps) => {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageTitle title={title} description={description} />
-      <ProjectCards projects={projects} />
-
-      <section className='mt-12'>
-        <h2 className='mb-6 text-lg font-medium tracking-tighter sm:text-xl'>
-          {t('projects.all-repos')}
-        </h2>
-        {repos.length === 0 ? (
-          <p className='text-muted-foreground text-sm sm:text-base'>{t('projects.repos.empty')}</p>
-        ) : (
-          <GithubRepos repos={repos} />
-        )}
+      <PageHead kicker={t('projects.kicker')} title={t('projects.headline')} />
+      <section className='bx-section'>
+        <ul className='bx-work-list'>
+          {projects.map((project) => (
+            <li key={project.slug}>
+              <Link
+                href={`/projects/${project.slug}`}
+                data-cover={`/images/projects/${project.slug}/cover.png`}
+              >
+                <span className='bx-name'>{project.name}</span>
+                <span className='bx-desc'>{project.description}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div id='preview' className='bx-preview' aria-hidden='true'>
+          {/* eslint-disable-next-line @next/next/no-img-element -- src is assigned at runtime by WorkPreview; next/image cannot handle a dynamic non-optimized source here */}
+          <img alt='' />
+        </div>
+        <WorkPreview />
       </section>
     </>
   )

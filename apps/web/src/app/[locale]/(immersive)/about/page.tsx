@@ -1,13 +1,14 @@
 import type { Metadata, ResolvingMetadata } from 'next'
-import type { Blog, WithContext } from 'schema-dts'
+import type { AboutPage, WithContext } from 'schema-dts'
 
 import { i18n } from '@isyuricunha/i18n/config'
 import { getTranslations, setRequestLocale } from '@isyuricunha/i18n/server'
-import { allPosts } from 'content-collections'
+import { allPages } from 'content-collections'
+import { notFound } from 'next/navigation'
 
-import FilteredPosts from '@/components/filtered-posts'
-import PageTitle from '@/components/page-title'
-import { SITE_NAME, SITE_URL } from '@/lib/constants'
+import PageHead from '@/components/page-head'
+import Mdx from '@/components/mdx'
+import { SITE_GITHUB_URL, SITE_NAME, SITE_URL, SITE_X_URL } from '@/lib/constants'
 import { build_alternates } from '@/lib/seo'
 import { getLocalizedPath } from '@/utils/get-localized-path'
 
@@ -29,10 +30,10 @@ export const generateMetadata = async (
   const { locale } = await props.params
   const previousOpenGraph = (await parent).openGraph ?? {}
   const previousTwitter = (await parent).twitter ?? {}
-  const t = await getTranslations({ locale, namespace: 'blog' })
+  const t = await getTranslations({ locale, namespace: 'about' })
   const title = t('title')
   const description = t('description')
-  const alternates = build_alternates({ slug: '/blog', locale })
+  const alternates = build_alternates({ slug: '/about', locale })
   const fullUrl = `${SITE_URL}${alternates.canonical}`
 
   return {
@@ -42,6 +43,7 @@ export const generateMetadata = async (
     openGraph: {
       ...previousOpenGraph,
       url: fullUrl,
+      type: 'profile',
       title,
       description
     },
@@ -56,37 +58,32 @@ export const generateMetadata = async (
 const Page = async (props: PageProps) => {
   const { locale } = await props.params
   setRequestLocale(locale)
-  const t = await getTranslations('blog')
-  const title = t('title')
-  const description = t('description')
-  const url = `${SITE_URL}${getLocalizedPath({ slug: '/blog', locale })}`
+  const t = await getTranslations()
+  const title = t('about.title')
+  const description = t('about.description')
+  const url = `${SITE_URL}${getLocalizedPath({ slug: '/about', locale })}`
+  const page = allPages.find((p) => p.slug === 'about' && p.locale === locale)
 
-  const posts = allPosts
-    .toSorted((a, b) => {
-      return new Date(b.date).getTime() - new Date(a.date).getTime()
-    })
-    .filter((post) => post.locale === locale)
-
-  const jsonLd: WithContext<Blog> = {
+  const jsonLd: WithContext<AboutPage> = {
     '@context': 'https://schema.org',
-    '@type': 'Blog',
-    '@id': url,
+    '@type': 'AboutPage',
     name: title,
     description,
     url,
-    author: {
+    mainEntity: {
       '@type': 'Person',
       name: SITE_NAME,
-      url: SITE_URL
-    },
-    blogPost: posts.map((post) => ({
-      '@type': 'BlogPosting',
-      headline: post.title,
-      url: `${SITE_URL}${getLocalizedPath({ slug: `/blog/${post.slug}`, locale })}`,
-      datePublished: post.date,
-      dateModified: post.modifiedTime
-    }))
+      description: t('metadata.site-description'),
+      url: SITE_URL,
+      sameAs: [SITE_X_URL, SITE_GITHUB_URL]
+    }
   }
+
+  if (!page) {
+    return notFound()
+  }
+
+  const { code } = page
 
   return (
     <>
@@ -94,8 +91,12 @@ const Page = async (props: PageProps) => {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageTitle title={title} description={description} />
-      <FilteredPosts posts={posts} />
+      <PageHead kicker={t('about.kicker')} title={title} />
+      <section className='bx-section'>
+        <article className='bx-about-article'>
+          <Mdx code={code} />
+        </article>
+      </section>
     </>
   )
 }

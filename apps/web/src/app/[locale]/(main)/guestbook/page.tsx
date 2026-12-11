@@ -5,7 +5,7 @@ import { flags } from '@isyuricunha/env'
 import { i18n } from '@isyuricunha/i18n/config'
 import { getTranslations, setRequestLocale } from '@isyuricunha/i18n/server'
 
-import PageTitle from '@/components/page-title'
+import PageHead from '@/components/page-head'
 import { SITE_URL } from '@/lib/constants'
 import { build_alternates } from '@/lib/seo'
 import { getLocalizedPath } from '@/utils/get-localized-path'
@@ -88,11 +88,13 @@ const Page = async (props: PageProps) => {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageTitle title={title} description={description} />
-      <div className='mx-auto max-w-xl space-y-10'>
-        <Pinned />
-        <GuestbookComposer />
-        <Messages />
+      <PageHead contained title={title} description={description} />
+      <div className='bx-container bx-page-body'>
+        <div className='mx-auto max-w-xl space-y-10'>
+          <Pinned />
+          <GuestbookComposer />
+          <Messages />
+        </div>
       </div>
     </>
   )
