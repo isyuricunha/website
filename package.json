@@ -81,7 +81,7 @@
     "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=24"
+    "node": "26.x"
   },
   "lint-staged": {
     "*.{cjs,mjs,js,jsx,cts,mts,ts,tsx}": "eslint --fix --max-warnings 999",

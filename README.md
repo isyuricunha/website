@@ -5,7 +5,7 @@
 Personal website, documentation site and shared package workspace.
 
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](./license.md)
-[![Node](https://img.shields.io/badge/Node.js-%3E%3D24-339933?logo=node.js&logoColor=white)](.nvmrc)
+[![Node](https://img.shields.io/badge/Node.js-26.x-339933?logo=node.js&logoColor=white)](.nvmrc)
 [![pnpm](https://img.shields.io/badge/pnpm-12.3.4-F69220?logo=pnpm&logoColor=white)](package.json)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white)](apps/web)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)](tsconfig.json)
@@ -106,7 +106,7 @@ The website and docs share the [local YuTheme primitives](packages/ui/styles/REA
 
 Core tooling:
 
-- Node.js: `>=24` (see `package.json#engines.node` and `.nvmrc`)
+- Node.js: `26.x` (see `package.json#engines.node` and `.nvmrc`)
 - pnpm: `12.3.4` (see `package.json#packageManager`)
 - TypeScript: `7.0.2` compiler via the official side-by-side aliases (`tsc` from `@typescript/native`, while the `typescript` module serves the 6.0.x API that typescript-eslint and Next build-time checking consume)
 - Turbo: `^2.11.13`
@@ -294,7 +294,7 @@ If upgrades introduce runtime issues, prefer debugging in development mode (`pnp
 
 ## Deployment
 
-The project deploys on Vercel as two monorepo-aware projects with Node.js 24.x:
+The project deploys on Vercel as two monorepo-aware projects with Node.js 26.x:
 
 - `website-web`: Root Directory `apps/web`, serving `yuricunha.com`
 - `website-docs`: Root Directory `apps/docs`, serving `docs.yuricunha.com`
