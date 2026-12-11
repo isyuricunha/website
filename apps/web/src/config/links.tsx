@@ -10,8 +10,6 @@ import {
   UserCircleIcon
 } from 'lucide-react'
 
-import { SITE_GITHUB_URL } from '@/lib/constants'
-
 export const HEADER_LINKS = [
   {
     icon: <FlameIcon className='size-3.5' />,
@@ -57,38 +55,5 @@ export const HEADER_LINKS = [
     icon: <SparklesIcon className='size-3.5' />,
     href: '/recap',
     key: 'recap'
-  }
-] as const
-
-export const FOOTER_LINKS = [
-  {
-    id: 1,
-    links: [
-      { href: '/', key: 'home' },
-      { href: '/blog', key: 'blog' },
-      { href: '/snippet', key: 'snippets' },
-      { href: '/about', key: 'about' },
-      { href: '/contact', key: 'contact' }
-    ]
-  },
-  {
-    id: 2,
-    links: [
-      { href: '/guestbook', key: 'guestbook' },
-      { href: '/now', key: 'now' },
-      { href: '/uses', key: 'uses' },
-      { href: '/projects', key: 'projects' },
-      { href: '/music', key: 'music' },
-      { href: '/recap', key: 'recap' },
-      { href: '/sitemap', key: 'sitemap' },
-      { href: '/privacy', key: 'privacy' }
-    ]
-  },
-  {
-    id: 3,
-    links: [
-      { href: SITE_GITHUB_URL, key: 'github' },
-      { href: 'https://links.yuricunha.com', key: 'links' }
-    ]
   }
 ] as const
