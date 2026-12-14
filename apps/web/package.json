@@ -32,7 +32,6 @@
     "@isyuricunha/ui": "workspace:*",
     "@isyuricunha/utils": "workspace:*",
     "@marsidev/react-turnstile": "^1.7.0",
-    "@mistralai/mistralai": "^4.1.0",
     "@number-flow/react": "^0.6.2",
     "@octokit/rest": "^22.0.1",
     "@paralleldrive/cuid2": "^3.3.0",

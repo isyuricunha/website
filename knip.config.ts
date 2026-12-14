@@ -25,8 +25,7 @@ const config: KnipConfig = {
       ]
     },
     'apps/web': {
-      entry: ['content-collections.ts', 'src/app/**/*.{ts,tsx}', 'src/e2e/auth.setup.ts'],
-      ignoreDependencies: ['@mistralai/mistralai']
+      entry: ['content-collections.ts', 'src/app/**/*.{ts,tsx}', 'src/e2e/auth.setup.ts']
     },
     'packages/ui': {
       entry: ['styles/vendor/typography.css']
