@@ -21,7 +21,7 @@
     "@hookform/resolvers": "7.0.9",
     "@isyuricunha/ui": "workspace:*",
     "@isyuricunha/utils": "workspace:*",
-    "@tanstack/react-table": "^8.21.3",
+    "@tanstack/react-table": "^9.3.1",
     "class-variance-authority": "^0.7.1",
     "hast-util-to-jsx-runtime": "^2.3.7",
     "lucide-react": "^1.82.0",
