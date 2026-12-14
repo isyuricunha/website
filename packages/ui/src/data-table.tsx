@@ -1,4 +1,23 @@
-import { type Column, flexRender, type Table as TanstackTable } from '@tanstack/react-table'
+import {
+  type Column,
+  columnFacetingFeature,
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  createFacetedRowModel,
+  createFacetedUniqueValues,
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  filterFns,
+  flexRender,
+  type RowData,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  sortFns,
+  tableFeatures,
+  useTable
+} from '@tanstack/react-table'
 import { cn, range } from './cn'
 import { createListCollection, type ListCollection } from '@ark-ui/react/combobox'
 import {
@@ -45,11 +64,31 @@ import { Separator } from './separator'
 import { Skeleton } from './skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table'
 
-type DataTableProps<TData> = {
-  table: TanstackTable<TData>
+const dataTableFeatures = tableFeatures({
+  columnFacetingFeature,
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  facetedRowModel: createFacetedRowModel(),
+  facetedUniqueValues: createFacetedUniqueValues(),
+  filteredRowModel: createFilteredRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortedRowModel: createSortedRowModel(),
+  filterFns,
+  sortFns
+})
+
+export type DataTableFeatures = typeof dataTableFeatures
+
+type DataTableTable<TData extends RowData> = ReturnType<typeof useTable<DataTableFeatures, TData>>
+
+type DataTableProps<TData extends RowData> = {
+  table: DataTableTable<TData>
 } & React.ComponentProps<'div'>
 
-const DataTable = <TData,>(props: DataTableProps<TData>) => {
+const DataTable = <TData extends RowData>(props: DataTableProps<TData>) => {
   const { table, children, ...rest } = props
 
   return (
@@ -100,14 +139,14 @@ const DataTable = <TData,>(props: DataTableProps<TData>) => {
   )
 }
 
-type DataTablePaginationProps<TData> = {
-  table: TanstackTable<TData>
+type DataTablePaginationProps<TData extends RowData> = {
+  table: DataTableTable<TData>
   pageSizeOptions?: number[]
 }
 
 const defaultPageSizeOptions = [10, 20, 30, 40, 50]
 
-const DataTablePagination = <TData,>(props: DataTablePaginationProps<TData>) => {
+const DataTablePagination = <TData extends RowData>(props: DataTablePaginationProps<TData>) => {
   const { table, pageSizeOptions = defaultPageSizeOptions } = props
 
   return (
@@ -120,13 +159,13 @@ const DataTablePagination = <TData,>(props: DataTablePaginationProps<TData>) => 
         <div className='flex items-center gap-2'>
           <p className='text-sm font-medium whitespace-nowrap'>Rows per page</p>
           <Select
-            value={String(table.getState().pagination.pageSize)}
+            value={String(table.state.pagination.pageSize)}
             onValueChange={(value) => {
               table.setPageSize(Number(value))
             }}
           >
             <SelectTrigger className='h-8 w-[4.5rem]'>
-              <SelectValue placeholder={table.getState().pagination.pageSize} />
+              <SelectValue placeholder={table.state.pagination.pageSize} />
             </SelectTrigger>
             <SelectContent side='top'>
               {pageSizeOptions.map((pageSize) => (
@@ -138,7 +177,7 @@ const DataTablePagination = <TData,>(props: DataTablePaginationProps<TData>) => 
           </Select>
         </div>
         <div className='flex items-center justify-center text-sm font-medium'>
-          Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount()}
+          Page {table.state.pagination.pageIndex + 1} of {table.getPageCount()}
         </div>
         <div className='flex items-center gap-2'>
           <Button
@@ -186,12 +225,14 @@ const DataTablePagination = <TData,>(props: DataTablePaginationProps<TData>) => 
   )
 }
 
-type DataTableColumnHeaderProps<TData, TValue> = {
-  column: Column<TData, TValue>
+type DataTableColumnHeaderProps<TData extends RowData, TValue> = {
+  column: Column<DataTableFeatures, TData, TValue>
   title: string
 } & React.ComponentProps<'div'>
 
-const DataTableColumnHeader = <TData, TValue>(props: DataTableColumnHeaderProps<TData, TValue>) => {
+const DataTableColumnHeader = <TData extends RowData, TValue>(
+  props: DataTableColumnHeaderProps<TData, TValue>
+) => {
   const { column, title, className } = props
 
   if (!column.getCanSort()) {
@@ -233,11 +274,11 @@ const DataTableColumnHeader = <TData, TValue>(props: DataTableColumnHeaderProps<
   )
 }
 
-type DataTableViewOptionsProps<TData> = {
-  table: TanstackTable<TData>
+type DataTableViewOptionsProps<TData extends RowData> = {
+  table: DataTableTable<TData>
 }
 
-const DataTableViewOptions = <TData,>(props: DataTableViewOptionsProps<TData>) => {
+const DataTableViewOptions = <TData extends RowData>(props: DataTableViewOptionsProps<TData>) => {
   const { table } = props
 
   return (
@@ -286,13 +327,13 @@ type DataTableFilterField<TData> = {
   options?: Option[]
 }
 
-type DataTableFacetedFilterProps<TData, TValue> = {
-  column?: Column<TData, TValue>
+type DataTableFacetedFilterProps<TData extends RowData, TValue> = {
+  column?: Column<DataTableFeatures, TData, TValue>
   title?: string
   options: Option[]
 }
 
-const DataTableFacetedFilter = <TData, TValue>(
+const DataTableFacetedFilter = <TData extends RowData, TValue>(
   props: DataTableFacetedFilterProps<TData, TValue>
 ) => {
   const { column, title, options } = props
@@ -415,14 +456,14 @@ const DataTableFacetedFilter = <TData, TValue>(
   )
 }
 
-type DataTableToolbarProps<TData> = {
-  table: TanstackTable<TData>
+type DataTableToolbarProps<TData extends RowData> = {
+  table: DataTableTable<TData>
   filterFields?: Array<DataTableFilterField<TData>>
 }
 
 const defaultFilterFields: Array<DataTableFilterField<unknown>> = []
 
-const DataTableToolbar = <TData,>(props: DataTableToolbarProps<TData>) => {
+const DataTableToolbar = <TData extends RowData>(props: DataTableToolbarProps<TData>) => {
   const { table, filterFields = defaultFilterFields } = props
 
   const { searchableColumns, filterableColumns } = useMemo(
@@ -433,7 +474,7 @@ const DataTableToolbar = <TData,>(props: DataTableToolbarProps<TData>) => {
     [filterFields]
   )
 
-  const isFiltered = table.getState().columnFilters.length > 0
+  const isFiltered = table.state.columnFilters.length > 0
 
   return (
     <div className='flex items-center justify-between'>
@@ -587,6 +628,7 @@ const DataTableSkeleton = (props: DataTableSkeletonProps) => {
 export {
   DataTable,
   DataTableColumnHeader,
+  dataTableFeatures,
   type DataTableFilterField,
   DataTableSkeleton,
   DataTableToolbar

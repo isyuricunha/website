@@ -1,19 +1,14 @@
 'use client'
 
-import {
-  type ColumnDef,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable
-} from '@tanstack/react-table'
+import { type ColumnDef, useTable } from '@tanstack/react-table'
 import {
   Badge,
   Button,
   Checkbox,
   DataTable,
   DataTableColumnHeader,
+  dataTableFeatures,
+  type DataTableFeatures,
   type DataTableFilterField,
   DataTableToolbar,
   DropdownMenu,
@@ -832,7 +827,7 @@ const priorities = [
   }
 ]
 
-const columns: Array<ColumnDef<Task>> = [
+const columns: Array<ColumnDef<DataTableFeatures, Task>> = [
   {
     id: 'select',
     header: ({ table }) => (
@@ -977,14 +972,11 @@ const filterFields: Array<DataTableFilterField<Task>> = [
 ]
 
 const DataTableDemo = () => {
-  const table = useReactTable({
+  const table = useTable({
     data,
     columns,
     enableRowSelection: true,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel()
+    features: dataTableFeatures
   })
 
   return (

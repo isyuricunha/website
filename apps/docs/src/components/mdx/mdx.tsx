@@ -11,6 +11,9 @@ type MdxProps = {
   code: string
 } & React.ComponentProps<'div'>
 
+// dataTableFeatures is table configuration, not an MDX-renderable component.
+const { dataTableFeatures: _dataTableFeatures, ...mdxUiComponents } = uiComponents
+
 const components = {
   h2: (props: React.ComponentProps<'h2'>) => <Heading as='h2' {...props} />,
   h3: (props: React.ComponentProps<'h3'>) => <Heading as='h3' {...props} />,
@@ -26,7 +29,7 @@ const components = {
   },
 
   // Custom components
-  ...uiComponents,
+  ...mdxUiComponents,
   Callout: (props: React.ComponentProps<typeof uiComponents.Callout>) => (
     <uiComponents.Callout className='[&_p]:m-0' {...props} />
   ),

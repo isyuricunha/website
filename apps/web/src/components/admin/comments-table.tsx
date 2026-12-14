@@ -2,19 +2,13 @@
 
 import type { GetCommentsOutput } from '@/trpc/routers/comments'
 
-import {
-  type ColumnDef,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  type SortingState,
-  useReactTable
-} from '@tanstack/react-table'
+import { type ColumnDef, type SortingState, useTable } from '@tanstack/react-table'
 import { useTranslations } from '@isyuricunha/i18n/client'
 import {
   DataTable,
   DataTableColumnHeader,
+  dataTableFeatures,
+  type DataTableFeatures,
   type DataTableFilterField,
   DataTableToolbar,
   Button,
@@ -99,7 +93,7 @@ const CommentsTable = (props: CommentsTableProps) => {
     toast.success(t('admin.table.comments.export-success'))
   }
 
-  const columns: Array<ColumnDef<Comment>> = [
+  const columns: Array<ColumnDef<DataTableFeatures, Comment>> = [
     {
       accessorKey: 'userId',
       header: ({ column }) => (
@@ -169,17 +163,14 @@ const CommentsTable = (props: CommentsTableProps) => {
     }
   ]
 
-  const table = useReactTable({
+  const table = useTable({
     data: filteredData,
     columns,
     state: {
       sorting
     },
     onSortingChange: setSorting,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel()
+    features: dataTableFeatures
   })
 
   return (
