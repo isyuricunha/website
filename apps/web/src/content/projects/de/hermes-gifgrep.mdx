@@ -1,0 +1,31 @@
+---
+name: Hermes GIFgrep
+description: Ein natives Hermes-Agent-Plugin und Skill für Reaktions-GIFs im Chat, mit fünf Anbietern, automatischem Fallback, optionaler Cross-Suche und visueller Prüfung.
+homepage: https://github.com/isyuricunha/hermes-gifgrep
+github: https://github.com/isyuricunha/hermes-gifgrep
+techstack:
+  - Python
+  - Hermes Agent
+  - GIPHY API
+  - Gifukai
+  - Nekos.best
+selected: true
+status: active
+---
+
+## Über Hermes GIFgrep
+
+Ein natives Plugin und Skill für Hermes Agent, das Chat-Assistenten eine Möglichkeit gibt, mit animierten Reaktions-GIFs zu antworten. Sechs native Werkzeuge verbinden fünf Anbieter, der Agent kann also suchen, prüfen und die Originalanimation teilen, ohne sie neu zu hosten, ohne zusätzlichen Server, ohne Container und ohne Änderungen am Hermes-Kern.
+
+### Funktionen
+
+- Fünf Anbieter hinter nativen Werkzeugen: GIPHY, KLIPY, GIFs.so, Gifukai und Nekos.best
+- Anime-Reaktionen ohne API-Schlüssel über Gifukai und Nekos.best, ohne Registrierung oder Zugangsdaten
+- Sequenzieller Anbieter-Fallback, explizite Anbieterauswahl und optionale Cross-Suche
+- Visuelle Prüfung vor dem Senden: Batch-Kontaktbögen und Einzelbilder über Hermes Vision
+- URL-Validierung, Anbieterattribuierung und native Zustellung direkt in die Konversation
+- Installation mit einem Befehl: `hermes plugins install isyuricunha/hermes-gifgrep`
+
+### Warum es existiert
+
+Statt den Agenten ein CLI ausführen und dessen Ausgabe interpretieren zu lassen, überführt das Plugin diesen Ablauf in native Werkzeuge mit konfigurierbarem Routing und sicherer Medienvorbereitung. Das Ergebnis wirkt menschlich: Bittet man um ein Jubel-GIF, wählt der Agent eines aus, prüft, was darin passiert, und antwortet mit der Animation samt Quellenangabe.

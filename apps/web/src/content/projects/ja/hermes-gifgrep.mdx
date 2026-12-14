@@ -1,0 +1,31 @@
+---
+name: Hermes GIFgrep
+description: チャットでリアクション GIF を送れる Hermes Agent のネイティブプラグインとスキル。5 プロバイダ対応、自動フォールバック、オプトインのクロス検索、ビジュアル検査を搭載。
+homepage: https://github.com/isyuricunha/hermes-gifgrep
+github: https://github.com/isyuricunha/hermes-gifgrep
+techstack:
+  - Python
+  - Hermes Agent
+  - GIPHY API
+  - Gifukai
+  - Nekos.best
+selected: true
+status: active
+---
+
+## Hermes GIFgrep について
+
+チャットの AI アシスタントがアニメーション GIF で反応できるようにする、Hermes Agent のネイティブプラグイン兼スキルです。6 つのネイティブツールが 5 つのプロバイダに接続し、エージェントは再ホストせずに検索・確認・元アニメーションの共有まで行えます。追加サーバー、コンテナ、Hermes コアへの変更は不要です。
+
+### 特徴
+
+- ネイティブツールで 5 プロバイダに対応: GIPHY、KLIPY、GIFs.so、Gifukai、Nekos.best
+- Gifukai と Nekos.best は登録や API キー不要のアニメリアクション
+- プロバイダの逐次フォールバック、明示的な選択、オプトインのクロス検索
+- 送信前のビジュアル検査: Hermes ビジョンによるコンタクトシートの一括比較と単一フレーム
+- URL 検証、プロバイダの帰属表示、会話へのネイティブ配信
+- コマンド 1 つでインストール: `hermes plugins install isyuricunha/hermes-gifgrep`
+
+### なぜ作ったのか
+
+エージェントに CLI を実行させて出力を解釈させる代わりに、このプラグインはその流れを、設定可能なルーティングと安全なメディア準備を備えたネイティブツールに載せ替えました。結果は人のように見えます。祝 GIF を頼むと、エージェントが 1 つを選び、何が起きているかを確認し、出典クレジット付きでアニメーションを返信します。

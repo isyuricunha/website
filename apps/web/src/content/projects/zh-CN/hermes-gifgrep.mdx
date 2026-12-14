@@ -1,0 +1,31 @@
+---
+name: Hermes GIFgrep
+description: 面向 Hermes Agent 的原生插件与技能，让聊天助手用动图表情回应，支持五个提供商、自动回退、可选交叉搜索与视觉检查。
+homepage: https://github.com/isyuricunha/hermes-gifgrep
+github: https://github.com/isyuricunha/hermes-gifgrep
+techstack:
+  - Python
+  - Hermes Agent
+  - GIPHY API
+  - Gifukai
+  - Nekos.best
+selected: true
+status: active
+---
+
+## 关于 Hermes GIFgrep
+
+一个让聊天 AI 助手能用动画表情 GIF 回应的原生 Hermes Agent 插件与技能。六个原生工具连接五个提供商，代理无需重新托管即可搜索、检查并分享原始动画，也不需要额外的服务器、容器或改动 Hermes 核心。
+
+### 功能
+
+- 原生工具背后的五个提供商：GIPHY、KLIPY、GIFs.so、Gifukai 与 Nekos.best
+- 通过 Gifukai 与 Nekos.best 获取免密钥的动漫表情，无需注册或 API 密钥
+- 提供商顺序回退、显式指定与可选的交叉搜索
+- 发送前的视觉检查：通过 Hermes 视觉能力进行批量接触表与单帧检查
+- URL 校验、提供商署名以及直接送达会话的原生投递
+- 一条命令即可安装：`hermes plugins install isyuricunha/hermes-gifgrep`
+
+### 为什么做这个
+
+与其让代理去运行命令行工具再解析输出，这个插件把整个流程移植为带可配置路由与安全媒体准备的原生工具。效果像真人：请求一张庆祝 GIF，代理会挑一张、确认画面里发生了什么，然后连同来源署名一起把动画发给你。
