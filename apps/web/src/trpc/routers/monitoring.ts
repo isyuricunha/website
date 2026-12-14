@@ -468,8 +468,8 @@ export const monitoringRouter = createTRPCRouter({
       // Group by endpoint and status code
       for (const item of usage) {
         stats.topEndpoints[item.endpoint] = (stats.topEndpoints[item.endpoint] || 0) + 1
-        stats.statusCodes[item.statusCode.toString()] =
-          (stats.statusCodes[item.statusCode.toString()] || 0) + 1
+        stats.statusCodes[String(item.statusCode)] =
+          (stats.statusCodes[String(item.statusCode)] || 0) + 1
       }
 
       return {

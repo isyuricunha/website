@@ -21,7 +21,7 @@ const getSavedHighScore = () => {
 
 const saveHighScore = (score: number) => {
   try {
-    globalThis.localStorage?.setItem('vc_mascot_game_high_score', score.toString())
+    globalThis.localStorage?.setItem('vc_mascot_game_high_score', String(score))
   } catch {
     // Ignore localStorage errors
   }

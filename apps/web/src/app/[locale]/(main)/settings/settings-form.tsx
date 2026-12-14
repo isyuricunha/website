@@ -25,6 +25,9 @@ import { api } from '@/trpc/react'
 import { getAvatarAbbreviation } from '@/utils/get-avatar-abbreviation'
 import { getDefaultImage } from '@/utils/get-default-image'
 
+// Information Separator One (U+001F): safe delimiter for serialized profile form values.
+const FORM_VALUES_SEPARATOR = '\u{1F}'
+
 const SettingsForm = () => {
   type ProfileForm = {
     image: string
@@ -67,7 +70,7 @@ const SettingsForm = () => {
     String(profileFormDefaults.isPublic),
     profileFormDefaults.nameColor,
     profileFormDefaults.nameEffect
-  ].join('\u{1F}')
+  ].join(FORM_VALUES_SEPARATOR)
 
   const [profileFormState, setProfileFormState] = useState<ProfileFormState>(() => {
     return {

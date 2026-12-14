@@ -94,8 +94,14 @@ const removeTrailingParenthesizedText = (name: string): string => {
   const closingCharacter = name[suffixEnd - 1]
   if (closingCharacter !== ')' && closingCharacter !== ']') return name
 
+  // Line separators recognized by the ECMAScript spec: newline, carriage
+  // return, line separator (U+2028) and paragraph separator (U+2029).
+  const LINE_SEPARATOR = '\u{2028}'
+  const PARAGRAPH_SEPARATOR = '\u{2029}'
+  const LINE_TERMINATORS = new Set(['\n', '\r', LINE_SEPARATOR, PARAGRAPH_SEPARATOR])
+
   let lineStart = suffixEnd - 1
-  while (lineStart > 0 && !['\n', '\r', '\u{2028}', '\u{2029}'].includes(name[lineStart - 1]!)) {
+  while (lineStart > 0 && !LINE_TERMINATORS.has(name[lineStart - 1]!)) {
     lineStart--
   }
 

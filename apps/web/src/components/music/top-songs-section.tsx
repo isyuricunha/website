@@ -42,7 +42,7 @@ const TopSongsSection = () => {
   const formatDuration = (ms: number) => {
     const minutes = Math.floor(ms / 60_000)
     const seconds = Math.floor((ms % 60_000) / 1000)
-    return `${minutes}:${seconds.toString().padStart(2, '0')}`
+    return `${minutes}:${String(seconds).padStart(2, '0')}`
   }
 
   const handleExportCsv = () => {

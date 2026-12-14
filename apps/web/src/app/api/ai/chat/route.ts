@@ -121,9 +121,9 @@ const is_short_follow_up_navigation = (message: string): boolean => {
 }
 
 const pick_last_user_intent = (
-  conversation?: Array<{ role: 'user' | 'assistant'; content: string }>
+  conversation: Array<{ role: 'user' | 'assistant'; content: string }> = []
 ) => {
-  const msgs = (conversation ?? []).slice(-10)
+  const msgs = conversation.slice(-10)
 
   for (let i = msgs.length - 1; i >= 0; i -= 1) {
     const msg = msgs[i]
