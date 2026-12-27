@@ -17,12 +17,12 @@
   },
   "types": "./dist/index.d.ts",
   "dependencies": {
-    "@shikijs/rehype": "^4.6.1",
-    "@shikijs/transformers": "^4.6.1",
+    "@shikijs/rehype": "^4.8.2",
+    "@shikijs/transformers": "^4.8.2",
     "github-slugger": "^2.0.0",
     "remark": "^15.0.1",
     "remark-gfm": "^4.0.1",
-    "shiki": "^4.6.1",
+    "shiki": "^4.8.2",
     "unified": "^11.0.5",
     "unist-util-visit": "^5.2.0",
     "vfile": "^6.0.3"

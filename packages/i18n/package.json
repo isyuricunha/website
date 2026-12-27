@@ -27,7 +27,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "next-intl": "^4.17.3"
+    "next-intl": "^4.17.5"
   },
   "peerDependencies": {
     "next": "^15 || ^16"
