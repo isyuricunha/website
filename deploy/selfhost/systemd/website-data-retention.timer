@@ -1,0 +1,10 @@
+[Unit]
+Description=Website daily data retention (03:30 UTC)
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 UTC
+Persistent=false
+Unit=website-cron@data-retention.service
+
+[Install]
+WantedBy=timers.target

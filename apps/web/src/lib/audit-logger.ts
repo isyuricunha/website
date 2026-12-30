@@ -1,5 +1,6 @@
 import { randomBytes } from 'crypto'
 import { auditLogs } from '@isyuricunha/db'
+import { getClientIp } from '@/lib/spam-detection'
 
 type database = typeof import('@isyuricunha/db').db
 
@@ -168,6 +169,11 @@ export class AuditLogger {
 
 // Helper function to get IP address from headers
 export function getIpFromHeaders(headers: Headers): string | undefined {
+  if (process.env.WEBSITE_PROXY_MODE === 'cloudflare') {
+    const ip = getClientIp(headers)
+    return ip === 'unknown' ? undefined : ip
+  }
+
   return (
     headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
     headers.get('x-real-ip') ||

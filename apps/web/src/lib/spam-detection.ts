@@ -2,6 +2,8 @@
 Anti-spam utilities for contact form
 */
 
+import { isIP } from 'node:net'
+
 // In-memory rate limiter (em produção, considere usar Redis ou similar)
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>()
 
@@ -155,13 +157,20 @@ export function getClientIp(headers: Headers): string {
   // - x-vercel-forwarded-for is injected by Vercel's edge from the actual
   //   connection and cannot be spoofed by clients.
   // - cf-connecting-ip is written by Cloudflare's edge (overwriting anything
-  //   the client sent) and is only trusted when cf-ray proves the request
-  //   actually transited Cloudflare.
+  //   the client sent). The Ray ID is a consistency check, not proof by
+  //   itself; the self-hosted origin must only receive public traffic via Cloudflare.
+  const cloudflareOrigin = process.env.WEBSITE_PROXY_MODE === 'cloudflare'
   const cfRay = headers.get('cf-ray')
   if (cfRay) {
     const cfConnectingIp = normalizeIp(headers.get('cf-connecting-ip'))
-    if (cfConnectingIp) return cfConnectingIp
+    if (cfConnectingIp && (!cloudflareOrigin || isIP(cfConnectingIp))) return cfConnectingIp
   }
+
+  // The self-hosted origin is loopback-only, reachable publicly via
+  // cloudflared. A Ray ID alone does not authenticate a proxy. Never fall
+  // back to a Vercel header on this origin: Cloudflare forwards arbitrary
+  // client-supplied headers alongside its own.
+  if (cloudflareOrigin) return 'unknown'
 
   const vercelForwardedFor = normalizeIp(headers.get('x-vercel-forwarded-for'))
   if (vercelForwardedFor) return vercelForwardedFor

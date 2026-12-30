@@ -19,6 +19,11 @@ const withBundleAnalyzer = bundleAnalyzer({
 })
 
 const config: NextConfig = {
+  // Keep Vercel's native build unchanged; opt in only from the local builder.
+  ...(process.env.WEBSITE_STANDALONE === '1' && {
+    output: 'standalone',
+    outputFileTracingRoot: path.resolve(import.meta.dirname, '../..')
+  }),
   env: {
     LOCALIZED_ROUTE_ROOTS: JSON.stringify(
       discoverLocalizedRouteRoots(path.resolve('src/app'), path.resolve('public'))
@@ -31,8 +36,11 @@ const config: NextConfig = {
     )
   },
 
-  // dev server is reached over the tailnet IP (QA browser and Yuri's machine)
-  allowedDevOrigins: ['100.78.106.99'],
+  // Configure additional trusted development hostnames locally, never in source.
+  allowedDevOrigins: (process.env.WEBSITE_DEV_ALLOWED_ORIGINS ?? '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
 
   // generated agent rule files are noise in a two-maintainer repo
   agentRules: false,

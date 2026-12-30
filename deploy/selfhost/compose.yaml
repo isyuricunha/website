@@ -1,0 +1,77 @@
+name: website
+
+services:
+  web:
+    image: website-web:${WEBSITE_IMAGE_TAG:-local}
+    pull_policy: never
+    env_file:
+      - ./website.env
+    environment:
+      NODE_ENV: production
+      CI: 'false'
+      PORT: '3000'
+      HOSTNAME: 0.0.0.0
+      WEBSITE_PROXY_MODE: cloudflare
+      NEXT_TELEMETRY_DISABLED: '1'
+    ports:
+      - '127.0.0.1:${WEBSITE_WEB_PORT:-18080}:3000'
+    volumes:
+      - type: bind
+        source: ${WEBSITE_DATA_DIR:-../../docker-data/website}/web-cache
+        target: /app/apps/web/.next/cache
+        bind:
+          create_host_path: false
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 20s
+    mem_limit: 2g
+    cpus: 2.0
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test:
+        [
+          'CMD',
+          '/nodejs/bin/node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exitCode=1}).catch(()=>process.exitCode=1)"
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+
+  docs:
+    image: website-docs:${WEBSITE_IMAGE_TAG:-local}
+    pull_policy: never
+    ports:
+      - '127.0.0.1:${WEBSITE_DOCS_PORT:-18081}:8080'
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    mem_limit: 64m
+    cpus: 0.25
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: local
+      options:
+        max-size: 5m
+        max-file: '3'

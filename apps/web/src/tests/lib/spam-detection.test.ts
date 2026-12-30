@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { getClientIp } from '@/lib/spam-detection'
 
@@ -40,6 +40,44 @@ describe('getClientIp', () => {
     })
 
     expect(getClientIp(headers)).toBe('203.0.113.10')
+  })
+
+  describe('self-hosted Cloudflare origin', () => {
+    afterEach(() => vi.unstubAllEnvs())
+
+    it('does not trust a client-supplied Vercel header', () => {
+      vi.stubEnv('WEBSITE_PROXY_MODE', 'cloudflare')
+      const headers = new Headers({ 'x-vercel-forwarded-for': '198.51.100.1' })
+      expect(getClientIp(headers)).toBe('unknown')
+    })
+
+    it('rejects a missing Ray ID and never falls back to Vercel', () => {
+      vi.stubEnv('WEBSITE_PROXY_MODE', 'cloudflare')
+      const headers = new Headers({
+        'cf-connecting-ip': '203.0.113.10',
+        'x-vercel-forwarded-for': '198.51.100.1'
+      })
+      expect(getClientIp(headers)).toBe('unknown')
+    })
+
+    it('accepts the Cloudflare visitor IP over any supplied forwarding header', () => {
+      vi.stubEnv('WEBSITE_PROXY_MODE', 'cloudflare')
+      const headers = new Headers({
+        'cf-connecting-ip': '2001:db8::1',
+        'cf-ray': 'abc123-FRA',
+        'x-vercel-forwarded-for': '198.51.100.1'
+      })
+      expect(getClientIp(headers)).toBe('2001:db8::1')
+    })
+
+    it('rejects an invalid Cloudflare IP', () => {
+      vi.stubEnv('WEBSITE_PROXY_MODE', 'cloudflare')
+      const headers = new Headers({
+        'cf-connecting-ip': 'not-a-valid-ip',
+        'cf-ray': 'abc123-FRA'
+      })
+      expect(getClientIp(headers)).toBe('unknown')
+    })
   })
 
   it('returns unknown when no trusted headers are present', () => {

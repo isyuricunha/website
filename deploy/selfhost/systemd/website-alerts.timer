@@ -1,0 +1,10 @@
+[Unit]
+Description=Website daily alerts (03:00 UTC)
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 UTC
+Persistent=false
+Unit=website-cron@alerts.service
+
+[Install]
+WantedBy=timers.target

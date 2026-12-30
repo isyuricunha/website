@@ -1,0 +1,7 @@
+[Unit]
+Description=Website scheduled job (%i)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker compose --project-directory %h/docker/docker-compose/website -f %h/docker/docker-compose/website/compose.yaml exec -T web /nodejs/bin/node /app/cron.mjs %i
+TimeoutStartSec=10min

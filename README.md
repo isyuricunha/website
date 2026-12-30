@@ -285,7 +285,7 @@ pnpm --filter @isyuricunha/web build
 pnpm --filter @isyuricunha/docs build
 ```
 
-If upgrades introduce runtime issues, prefer debugging in development mode (`pnpm dev:web`) to get non-minified React errors.
+If upgrades introduce runtime issues, prefer debugging in development mode (`pnpm dev:web`) to get non-minified React errors. For trusted remote development, set `WEBSITE_DEV_ALLOWED_ORIGINS` in the ignored `apps/web/.env.local` file to a comma-separated list of hostnames (without schemes or ports).
 
 ## Deployment
 
@@ -298,14 +298,14 @@ The repository is mirrored across three git sources. GitHub is the primary sourc
 
 - **GitHub**: `github.com/isyuricunha/website` (primary source; GitHub Actions CI)
 - **GitLab**: `gitlab.com:isyuricunha/website` (deploy source for Vercel)
-- **YuGit/Forgejo**: self-hosted mirror at `ssh.git.yuricunha.com`
+- **Additional Git mirror**: configure its URL locally; the public repository does not include private infrastructure details.
 
-Push to all three:
+Push to the configured repositories (set `MIRROR_REMOTE` to the local mirror remote name):
 
 ```bash
 git push gitlab main
 git push origin main
-git push yugit main
+git push "$MIRROR_REMOTE" main
 ```
 
 Notes:
@@ -315,6 +315,8 @@ Notes:
 - Two Vercel cron jobs are defined in `vercel.json`: `/api/cron/alerts` daily at 03:00 UTC and `/api/cron/data-retention` daily at 03:30 UTC.
 - If a push does not trigger a deploy, run a manual production deploy from the repository root: `pnpm exec vercel deploy --prod --yes`. Deploying from inside `apps/web` fails because the project Root Directory is `apps/web`.
 - Verify the serving revision with endpoint probes and response headers rather than dashboard status alone.
+
+For the temporary self-hosted deployment (Docker, local builds, and Cloudflare Tunnel), see [the self-hosting guide](deploy/selfhost/README.md). Vercel remains the default deployment.
 
 More recipes for operating this workspace live in the docs app: website architecture, abuse protection, Vercel deploy, SEO, translation and validation.
 

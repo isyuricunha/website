@@ -1,0 +1,14 @@
+# Runtime only. build.sh supplies a secret-free standalone artifact context.
+ARG RUNTIME_IMAGE=gcr.io/distroless/nodejs26-debian13:nonroot@sha256:1999add58ac3e8267655ac284abb7a518edd4bc39c2d41fa77beb50844421661
+FROM ${RUNTIME_IMAGE}
+ARG APP_UID=1000
+ARG APP_GID=1000
+WORKDIR /app
+ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0 NEXT_TELEMETRY_DISABLED=1
+COPY --chown=${APP_UID}:${APP_GID} standalone/ ./
+COPY --chown=${APP_UID}:${APP_GID} cron.mjs ./cron.mjs
+USER ${APP_UID}:${APP_GID}
+EXPOSE 3000
+# Explicit executable: do not depend on the base's default entrypoint.
+ENTRYPOINT ["/nodejs/bin/node"]
+CMD ["apps/web/server.js"]
