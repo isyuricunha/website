@@ -89,7 +89,7 @@
       "prettier --write --ignore-unknown"
     ]
   },
-  "packageManager": "pnpm@12.3.4",
+  "packageManager": "pnpm@12.31.0",
   "simple-git-hooks": {
     "pre-commit": "pnpm lint-staged --concurrent false",
     "commit-msg": "pnpm commitlint --edit $1"
