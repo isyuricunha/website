@@ -1,354 +1,233 @@
 <div align="center">
 
+<img src="apps/web/public/favicon/logo-192x192.png" width="96" height="96" alt="Yuri Cunha logo" />
+
 # yuricunha.com
 
-Personal website, documentation site and shared package workspace.
+**A personal corner of the web, built as a production-grade TypeScript monorepo.**
 
-[![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](./license.md)
-[![Node](https://img.shields.io/badge/Node.js-%3E%3D24-339933?logo=node.js&logoColor=white)](.nvmrc)
-[![pnpm](https://img.shields.io/badge/pnpm-12.3.4-F69220?logo=pnpm&logoColor=white)](package.json)
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white)](apps/web)
-[![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)](tsconfig.json)
-[![Vercel](https://img.shields.io/badge/deployed%20on-Vercel-black?logo=vercel&logoColor=white)](https://yuricunha.com)
+Portfolio, technical writing, interactive experiences, documentation and reusable UI components.
 
-**[Website](https://yuricunha.com)** · **[Docs](https://docs.yuricunha.com)**
+[![Node.js 26](https://img.shields.io/badge/Node.js-26-339933?logo=node.js&logoColor=white)](.nvmrc)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-171717?logo=next.js&logoColor=white)](apps/web)
+[![React 19](https://img.shields.io/badge/React-19-087EA4?logo=react&logoColor=white)](apps/web)
+[![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)](package.json)
+[![pnpm 12](https://img.shields.io/badge/pnpm-12-F69220?logo=pnpm&logoColor=white)](package.json)
+[![License](https://img.shields.io/badge/license-AGPL--3.0-2A9D8F)](license.md)
+
+**[Website](https://yuricunha.com)** · **[Documentation](https://docs.yuricunha.com)** · **[Tech stack](#tech-stack)** · **[Getting started](#getting-started)**
 
 </div>
 
-## Notice
+## The project
 
-Please use your own AI/mascot name, model and provider credentials when adapting this project.
+Two applications, one shared workspace.
 
-## Table of contents
+| Application                    | What it does                                                                                                                                       |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**Website**](apps/web)        | The localized personal site, blog, projects, snippets, tools, account experience and administration. Built with the Next.js App Router.            |
+| [**Documentation**](apps/docs) | The component library, usage examples and engineering recipes. Built as a static Next.js export that can be served without an application runtime. |
 
-- [Project overview](#project-overview)
-- [Features](#features)
-- [Repository layout](#repository-layout)
-- [Tech stack](#tech-stack)
-- [Local development](#local-development)
-- [Environment variables](#environment-variables)
-- [Localization and translation](#localization-and-translation)
-- [SEO and indexing](#seo-and-indexing)
-- [Scripts](#scripts)
-- [Validation](#validation)
-- [Maintenance](#maintenance)
-- [Deployment](#deployment)
-- [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
-- [License](#license)
-- [Credits](#credits)
-- [Contact](#contact)
+Both applications share [YuTheme](packages/ui/styles/README.md), a consistent dark visual system, reusable UI primitives, typography and motion utilities.
 
-## Project overview
+### Highlights
 
-This is the source code for my personal website, docs app and shared package workspace.
-
-The repository is organized as a monorepo (Turbo + pnpm) so that the main app and internal packages can evolve together.
-
-## Features
-
-- Localized portfolio, blog, projects, snippets, about, music, contact and sitemap pages.
-- Rolling 12-month recap page aggregating Last.fm, WakaTime and site stats.
-- Authenticated admin area covering content, users, security, monitoring, communication and operational workflows.
-- Layered abuse protection: platform-trusted client IP extraction, fail-closed Upstash rate limiting, server-side Turnstile verification and newsletter double opt-in.
-- Hardened Content-Security-Policy in report-only mode, with `unsafe-eval` removed from the policy.
-- Cursor-inspired warm visual system shared between the website and docs app.
-- MDX content collections for blog posts, project pages, snippets and docs.
-- SEO surfaces for search engines and LLM crawlers: `sitemap.xml`, `robots.txt`, `rss.xml`, locale RSS feeds and `llms.txt`.
-- Dev-only OpenAI-compatible translation generator for adding new locales locally.
-
-## Repository layout
-
-```text
-apps/
-  web/        main website (Next.js App Router)
-  docs/       documentation site (docs.yuricunha.com)
-packages/
-  db/         database access (Drizzle)
-  emails/     email templates (React Email)
-  env/        validated environment variables
-  eslint-config/  shared ESLint config
-  i18n/       internationalization
-  kv/         Upstash Redis client, rate limiters and fail-closed wrapper
-  mdx-plugins/  rehype/remark MDX plugins and the shared Shiki theme
-  prettier-config/  shared Prettier config
-  prettier-plugin-package-json/  Prettier plugin for package.json files
-  shared/     shared constants and helpers
-  tsconfig/   shared TypeScript config
-  utils/      shared utilities
-scripts/
-  translate-site.mjs  OpenAI-compatible locale translation generator
-  vercel-ignore.js    Vercel ignore command
-  clean-cache.mjs     Turborepo cache cleaner
-```
-
-The website and docs share the [local YuTheme primitives](packages/ui/styles/README.md) in `packages/ui`. Product-specific components live in each app.
+- **Content:** localized MDX articles, projects and snippets, alongside a guestbook, live music insights and a rolling twelve-month recap.
+- **Experience:** responsive components, seven supported locales, accessible interactions and shared visual primitives.
+- **Application platform:** authenticated user accounts and an administration area for content, moderation, analytics, communications and site configuration.
+- **Security:** trusted proxy headers, fail-closed rate limiting, server-side Turnstile verification, newsletter double opt-in and a report-only Content Security Policy.
+- **Search and discovery:** canonical URLs, locale alternates, structured data, sitemaps, RSS, robots directives and `llms.txt`.
+- **Deployment:** native Vercel support and a lightweight, locally built container deployment with independent web and static documentation services.
 
 ## Tech stack
 
-| Layer         | Technology                                                                   |
-| ------------- | ---------------------------------------------------------------------------- |
-| Monorepo      | Turborepo + pnpm                                                             |
-| Web           | Next.js App Router, React, TypeScript                                        |
-| API           | tRPC                                                                         |
-| Database      | PostgreSQL, Drizzle ORM                                                      |
-| Auth          | better-auth                                                                  |
-| Rate limiting | Upstash Redis sliding windows with a fail-closed wrapper (`@isyuricunha/kv`) |
-| Email         | React Email, Resend                                                          |
-| i18n          | next-intl (localized routes under `apps/web/src/app/[locale]`)               |
-| Content       | content-collections + MDX                                                    |
-| Styling       | Tailwind CSS v4 and [YuTheme Dark](packages/ui/styles/README.md)             |
-| Testing       | Vitest (unit), Playwright (e2e)                                              |
-| Hosting       | Vercel                                                                       |
+The table lists the principal direct dependencies and tooling in this workspace. Versions are intentionally shown at **major** level only; the exact resolutions live in [`pnpm-lock.yaml`](pnpm-lock.yaml) and the package manifests.
 
-### Versions
+| Area                           | Technologies                                                                                                                       |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Runtime and workspace**      | Node.js **26**, pnpm **12**, Turborepo **2**                                                                                       |
+| **Application framework**      | Next.js **16**, React **19**, TypeScript **7** (native compiler)                                                                   |
+| **Styling and UI**             | Tailwind CSS **4**, Ark UI **5**, Radix UI primitives **1.x / 2.x**, Lucide React **1**, Motion **15**, YuTheme                    |
+| **Client data and state**      | TanStack Query **5**, TanStack Table **9**, Zustand **5**, nuqs **2**                                                              |
+| **Forms and validation**       | React Hook Form **7**, Zod **4**                                                                                                   |
+| **API and serialization**      | tRPC **11**, SuperJSON **2**                                                                                                       |
+| **Database**                   | PostgreSQL **17**, node-postgres **8**, Drizzle ORM **0.x**, Drizzle Kit **0.x**                                                   |
+| **Authentication**             | Better Auth **1**                                                                                                                  |
+| **Cache and abuse protection** | Upstash Redis client **1**, Upstash Rate Limit **2**, React Turnstile **1**                                                        |
+| **Content and localization**   | Content Collections **0.x**, MDX, Shiki **4**, remark **15**, next-intl **4**                                                      |
+| **Media and charts**           | Sharp **0.x**, Recharts **3**                                                                                                      |
+| **Email and storage**          | React Email **6**, Resend **6**, AWS SDK for S3 **3** (S3-compatible storage)                                                      |
+| **Build tooling**              | Vite **8**, tsup **9**                                                                                                             |
+| **Testing and quality**        | Vitest **5**, Playwright **1**, React Testing Library **16**, axe-core Playwright **4**, ESLint **10**, Prettier **3**, Knip **6** |
+| **Release tooling**            | Changesets **3**, Commitlint **21**, GitHub Actions                                                                                |
+| **Deployment**                 | Next.js standalone, Docker Compose, Distroless Node.js **26**, Nginx **1**, Cloudflare Tunnel and Vercel                           |
 
-Core tooling:
+**TypeScript compatibility:** the workspace uses the TypeScript **7** native compiler for `tsc` and the TypeScript **6** API through a side-by-side package alias for tooling that still consumes that API. Both are intentional.
 
-- Node.js: `>=24` (see `package.json#engines.node` and `.nvmrc`)
-- pnpm: `12.3.4` (see `package.json#packageManager`)
-- TypeScript: `7.0.2` compiler via the official side-by-side aliases (`tsc` from `@typescript/native`, while the `typescript` module serves the 6.0.x API that typescript-eslint and Next build-time checking consume)
-- Turbo: `^2.11.13`
-- Vitest: `^5.1.2`
-- ESLint: `^10.15.0`
-- Prettier: `^3.10.1`
+Some libraries have not reached their first stable major; `0.x` denotes major zero, not a pinned minor version.
 
-Web apps:
-
-- Next.js: `16.4.6`
-- React: `19.3.1`
-- Zod: `4.6.7`
-- tRPC: `11.31.6` (client/server; `@trpc/react-query` stays at 11.28.5, the newest non-deprecated release)
-- TanStack React Query: `^5.108.4`
-- better-auth: `1.7.28`
-- TailwindCSS: `^4.3.5`
-
-To list all installed versions in the workspace:
+To inspect all exact direct package versions:
 
 ```bash
 pnpm -r list --depth 0
 ```
 
-## Local development
-
-### Prerequisites
-
-- Node.js (aligned with `.nvmrc`)
-- pnpm
-- PostgreSQL (or a compatible managed provider)
-
-### Setup
-
-1. Install dependencies
-
-   ```bash
-   pnpm install
-   ```
-
-2. Create your local env file
-
-   ```bash
-   cp .env.example .env.local
-   ```
-
-3. Initialize the database (optional, if you need DB features locally)
-
-   ```bash
-   pnpm db:migrate
-   ```
-
-4. Start the dev servers
-
-   ```bash
-   pnpm dev
-   ```
-
-## Environment variables
-
-Environment variables are documented in `.env.example`.
-
-The canonical schema is defined in `packages/env/src/index.ts`.
-
-For production URLs (used in emails, canonical links, etc.), set:
-
-```env
-NEXT_PUBLIC_WEBSITE_URL="https://yuricunha.com"
-```
-
-## Localization and translation
-
-Supported locales are defined in `packages/i18n/src/config.ts`. Message files live in `packages/i18n/src/messages`.
-
-The local translation generator can create a new locale from an OpenAI-compatible endpoint. It is designed for developer machines and refuses production/Vercel environments.
-
-Required local variables:
-
-```env
-OPENAI_COMPATIBLE_BASE_URL="https://provider.example/v1"
-OPENAI_COMPATIBLE_API_KEY="..."
-OPENAI_COMPATIBLE_MODEL="model-name"
-```
-
-Plan a translation without writing files:
-
-```bash
-pnpm translate:site -- --target es --dry-run
-```
-
-Use smaller batches for slower or timeout-prone models:
-
-```bash
-pnpm translate:site -- --target es --batch-size small
-pnpm translate:site -- --target es --batch-size medium
-pnpm translate:site -- --target es --batch-size large
-```
-
-`jp` resolves to `ja`; `cn` and `zh` resolve to `zh-CN`.
-
-## SEO and indexing
-
-The site exposes:
+## Repository layout
 
 ```text
-/sitemap.xml
-/robots.txt
-/rss.xml
-/llms.txt
-/<locale>/rss.xml
+apps/
+├── web/                         # Dynamic website and application
+└── docs/                        # Static component and engineering documentation
+
+packages/
+├── db/                          # Schema, database client and migrations
+├── emails/                      # React Email templates
+├── env/                         # Validated environment configuration
+├── i18n/                        # Locales and translations
+├── kv/                          # Redis integration and rate limiting
+├── mdx-plugins/                 # Shared MDX plugins and syntax highlighting
+├── ui/                          # YuTheme and reusable UI primitives
+├── shared/                      # Shared constants and configuration
+├── utils/                       # Utilities
+├── eslint-config/               # Shared lint rules
+├── prettier-config/             # Shared formatter configuration
+├── prettier-plugin-package-json/ # Package manifest formatting
+└── tsconfig/                    # Shared TypeScript configuration
+
+deploy/selfhost/                 # Dockerfiles, Compose, local build and health checks
+scripts/                         # Translation, maintenance and deployment utilities
 ```
 
-Admin, API and password-reset surfaces are marked as non-indexable. Public content pages provide canonical metadata, locale alternates, Open Graph/Twitter data and structured data where applicable.
+## Getting started
 
-## Scripts
+### Requirements
 
-| Task                                      | Command                                        |
-| ----------------------------------------- | ---------------------------------------------- |
-| Dev servers                               | `pnpm dev`                                     |
-| Web app only                              | `pnpm dev:web`                                 |
-| Docs app only                             | `pnpm dev:docs`                                |
-| Build everything                          | `pnpm build`                                   |
-| Build MDX content                         | `pnpm build:mdx`                               |
-| Lint                                      | `pnpm lint`                                    |
-| Type check                                | `pnpm type-check`                              |
-| Format check / write                      | `pnpm format:check` / `pnpm format:write`      |
-| Unit tests                                | `pnpm test:unit`                               |
-| E2E tests                                 | `pnpm test:e2e`                                |
-| Unused exports check                      | `pnpm check:knip`                              |
-| Full check (lint + types + format + knip) | `pnpm check:all`                               |
-| Translation generator                     | `pnpm translate:site -- --target es --dry-run` |
+- Node.js **26**, using the version specified in [`.nvmrc`](.nvmrc).
+- pnpm **12**, using the version declared in [`package.json`](package.json).
+- A PostgreSQL database and the integrations needed by the features you want to run.
 
-Database tasks:
+### Local setup
+
+From the repository root:
 
 ```bash
-pnpm db:check
-pnpm db:generate
+pnpm install --frozen-lockfile
+cp .env.example .env.local
+```
+
+Configure the new environment file with your own values. If you need database-backed features, point it at a **development** database and apply its migrations:
+
+```bash
 pnpm db:migrate
-pnpm db:push
-pnpm db:seed
-pnpm db:studio
+pnpm dev
 ```
 
-## Validation
+Run an application independently with `pnpm dev:web` or `pnpm dev:docs`.
 
-Run this sequence before committing:
+| Local application | URL                                            |
+| ----------------- | ---------------------------------------------- |
+| Website           | [http://localhost:3000](http://localhost:3000) |
+| Documentation     | [http://localhost:3002](http://localhost:3002) |
+
+### Environment configuration
+
+Use [`.env.example`](.env.example) as the starting point and [`packages/env/src/index.ts`](packages/env/src/index.ts) as the authoritative schema.
+
+- Keep local environment files and production credentials out of Git.
+- Use the correct public website URL for canonical links and emails.
+- Configure optional integrations only when needed.
+- For trusted remote development, set `WEBSITE_DEV_ALLOWED_ORIGINS` in an ignored `apps/web/.env.local` file as a comma-separated list of hostnames, without schemes or ports.
+
+See the [environment recipe](apps/docs/src/content/recipes/env.mdx) for details. When adapting the project, replace the personal branding, mascot identity and provider credentials with your own.
+
+## Development workflow
+
+| Task                                | Command                                        |
+| ----------------------------------- | ---------------------------------------------- |
+| Start development                   | `pnpm dev`                                     |
+| Build apps and packages             | `pnpm build`                                   |
+| Generate MDX collections            | `pnpm build:mdx`                               |
+| Lint, type-check and format         | `pnpm check`                                   |
+| Full static checks                  | `pnpm check:all`                               |
+| Unit tests                          | `pnpm test:unit`                               |
+| End-to-end tests                    | `pnpm test:e2e`                                |
+| Unused dependency and export checks | `pnpm check:knip`                              |
+| Inspect local database              | `pnpm db:studio`                               |
+| Plan a translation                  | `pnpm translate:site -- --target es --dry-run` |
+
+Before publishing changes, run:
 
 ```bash
 pnpm build:mdx
-pnpm check
+pnpm check:all
 pnpm test:unit
+pnpm build
 ```
 
-The docs build exports HTML, assets, sitemap, robots and llms.txt into `apps/docs/out/`. Use `pnpm dev:docs` for interactive development. For the built version, use a static host that supports clean URLs, not `next start`.
+Install the Playwright browsers with `pnpm test:e2e:install` before running browser tests. See the [validation guide](apps/docs/src/content/recipes/validation.mdx) for the full workflow.
 
-For full verification:
+### Content and localization
 
-```bash
-pnpm check:knip
-pnpm --filter @isyuricunha/web build
-pnpm --filter @isyuricunha/docs build
-```
+The website supports English, Portuguese, Spanish, Japanese, Simplified Chinese, French and German. Locales and messages are managed in [`packages/i18n`](packages/i18n).
 
-## Maintenance
+The local-only translation tool works with an OpenAI-compatible endpoint and supports dry runs and adjustable batch sizes. See the [translation recipe](apps/docs/src/content/recipes/site-translation.mdx) for configuration and examples.
 
-This repository is actively maintained and dependencies across all apps and packages are updated regularly.
+### Database changes
 
-Recommended upgrade workflow:
-
-```bash
-pnpm -r up --latest
-pnpm install
-pnpm build:mdx
-pnpm check
-pnpm test:unit
-pnpm check:knip
-pnpm --filter @isyuricunha/web build
-pnpm --filter @isyuricunha/docs build
-```
-
-If upgrades introduce runtime issues, prefer debugging in development mode (`pnpm dev:web`) to get non-minified React errors. For trusted remote development, set `WEBSITE_DEV_ALLOWED_ORIGINS` in the ignored `apps/web/.env.local` file to a comma-separated list of hostnames (without schemes or ports).
+Generate and review migrations before applying them. Use the [Drizzle recipe](apps/docs/src/content/recipes/drizzle.mdx) for the development and production preflight checklist. Production migrations are explicit operations, not part of the hosting pipeline.
 
 ## Deployment
 
-The project deploys on Vercel as two monorepo-aware projects with Node.js 24.x:
+This workspace supports two deployment models without changing the application code.
 
-- `website-web`: Root Directory `apps/web`, serving `yuricunha.com`
-- `website-docs`: Root Directory `apps/docs`, serving `docs.yuricunha.com` from a static Next.js export in `out/` (no runtime functions).
+| Target          | Website                                                       | Documentation                              |
+| --------------- | ------------------------------------------------------------- | ------------------------------------------ |
+| **Self-hosted** | Next.js standalone in a non-root Distroless Node.js container | Static export served by unprivileged Nginx |
+| **Vercel**      | Next.js application                                           | Static Next.js export served by Vercel     |
 
-The repository is mirrored across three git sources. GitHub is the primary source, where GitHub Actions CI runs; GitLab is the deploy source connected to Vercel's Git integration:
+### Self-hosted
 
-- **GitHub**: `github.com/isyuricunha/website` (primary source; GitHub Actions CI)
-- **GitLab**: `gitlab.com:isyuricunha/website` (deploy source for Vercel)
-- **Additional Git mirror**: configure its URL locally; the public repository does not include private infrastructure details.
+The containerized target uses local image builds, separate web and docs services, persistent cache, health checks and scheduled jobs. Cloudflare Tunnel can provide public HTTPS ingress while the origins remain private.
 
-Push to the configured repositories (set `MIRROR_REMOTE` to the local mirror remote name):
+Start with the [self-hosting guide](deploy/selfhost/README.md). It covers preparation, environment configuration, image builds, smoke tests, Compose, cron scheduling and rollback.
 
-```bash
-git push gitlab main
-git push origin main
-git push "$MIRROR_REMOTE" main
-```
+### Vercel
 
-Notes:
+The repository also supports two monorepo-aware Vercel projects, with root directories `apps/web` and `apps/docs`. The docs build exports HTML and assets to `apps/docs/out/`; it does not require a Next.js runtime.
 
-- Ensure all required environment variables are set; the canonical schema is `packages/env/src/index.ts` and examples live in `.env.example`.
-- Vercel builds do not run database migrations. Apply schema changes manually with `pnpm db:migrate` after merging; run the production preflight checklist from the Drizzle recipe (`apps/docs/src/content/recipes/drizzle.mdx`) first.
-- Two Vercel cron jobs are defined in `vercel.json`: `/api/cron/alerts` daily at 03:00 UTC and `/api/cron/data-retention` daily at 03:30 UTC.
-- If a push does not trigger a deploy, run a manual production deploy from the repository root: `pnpm exec vercel deploy --prod --yes`. Deploying from inside `apps/web` fails because the project Root Directory is `apps/web`.
-- Verify the serving revision with endpoint probes and response headers rather than dashboard status alone.
+GitHub is the primary source and the home of GitHub Actions CI. GitLab and an additional configured Git mirror keep the source synchronized. Deployment environment variables, private remote URLs and production configuration remain outside this repository.
 
-For the temporary self-hosted deployment (Docker, local builds, and Cloudflare Tunnel), see [the self-hosting guide](deploy/selfhost/README.md). Vercel remains the default deployment.
+See the [Vercel deployment recipe](apps/docs/src/content/recipes/vercel-deploy.mdx) for hosting settings and verification. Do not run the local scheduled jobs alongside active Vercel cron schedules.
 
-More recipes for operating this workspace live in the docs app: website architecture, abuse protection, Vercel deploy, SEO, translation and validation.
+## Project documentation
 
-## Troubleshooting
+More detailed guides are maintained alongside the source:
 
-Common browser console messages:
+| Guide                                                                          | Purpose                                                |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| [Website architecture](apps/docs/src/content/recipes/website-architecture.mdx) | Application boundaries, packages and content structure |
+| [YuTheme](packages/ui/styles/README.md)                                        | Shared design tokens and UI conventions                |
+| [Environment](apps/docs/src/content/recipes/env.mdx)                           | Configuration and integrations                         |
+| [Abuse protection](apps/docs/src/content/recipes/abuse-protection.mdx)         | Rate limiting and security controls                    |
+| [SEO and indexing](apps/docs/src/content/recipes/seo-indexing.mdx)             | Search visibility and crawler surfaces                 |
+| [Self-hosting](deploy/selfhost/README.md)                                      | Local container deployment and rollback                |
 
-- `Failed to load resource: net::ERR_BLOCKED_BY_CLIENT` typically indicates a browser extension (ad blocker/privacy tooling) is blocking a request.
-- Minified React errors in production builds are best debugged by reproducing the issue in development mode.
+For maintenance, inspect the exact installed packages and verify dependency upgrades using the same checks and builds above. Diagnose minified browser errors in development mode rather than relaxing production protections.
 
 ## Contributing
 
-This is primarily a personal project.
+This is primarily a personal project, but thoughtful contributions are welcome. Open an issue to describe a change, keep pull requests focused, follow the existing conventions and include tests for non-trivial behavior.
 
-If you want to contribute:
+## License and acknowledgements
 
-- Open an issue describing the change.
-- Keep changes small and focused.
-- Prefer tests for non-trivial logic.
+Distributed under the [GNU Affero General Public License, version 3](license.md).
 
-## License
+Originally inspired by Nelson Lai's personal website, this project has evolved into its own design and engineering workspace. Thank you to Nelson for the inspiration.
 
-Distributed under the [GNU AGPL-3.0](./license.md). See `license.md` for the full text.
+---
 
-## Credits
+<div align="center">
 
-This project began as an adaptation inspired by Nelson Lai's website and has evolved significantly since then.
+**[yuricunha.com](https://yuricunha.com)** · [GitHub](https://github.com/isyuricunha) · [Email](mailto:me@yuricunha.com)
 
-Thank you to Nelson for the original inspiration.
-
-## Contact
-
-- **Email**: <me@yuricunha.com>
-- **GitHub**: <https://github.com/isyuricunha>
-- **Website**: <https://yuricunha.com>
+</div>
