@@ -1,8 +1,8 @@
-import type { Post } from 'content-collections'
+import type { PostContextData } from '@/lib/content-card-data'
 
 import { createContext, use } from 'react'
 
-type PostContext = Post
+type PostContext = PostContextData
 
 const Context = createContext<PostContext | undefined>(undefined)
 Context.displayName = 'PostContext'

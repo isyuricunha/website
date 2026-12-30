@@ -12,6 +12,7 @@ import Mdx from '@/components/mdx'
 import Recommendations from '@/components/ui/recommendations'
 import { getContentOgPath } from '@/lib/content-og'
 import { SITE_NAME } from '@/lib/constants'
+import { toPostContextData } from '@/lib/content-card-data'
 import { getRecommendedPosts } from '@/lib/recommendations'
 import { generateBlogPostJsonLd, generateSEO } from '@/lib/seo'
 import { getLocalizedPath } from '@/utils/get-localized-path'
@@ -120,7 +121,7 @@ const Page = async (props: PageProps) => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <Providers post={post}>
+      <Providers post={toPostContextData(post)}>
         <Header />
 
         <div className='mt-8 flex flex-col justify-between lg:flex-row'>

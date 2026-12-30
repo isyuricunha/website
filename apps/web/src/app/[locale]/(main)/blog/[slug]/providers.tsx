@@ -1,12 +1,12 @@
 'use client'
 
-import type { Post } from 'content-collections'
+import type { PostContextData } from '@/lib/content-card-data'
 
 import { PostProvider } from '@/contexts/post'
 
 type ProvidersProps = {
   children: React.ReactNode
-  post: Post
+  post: PostContextData
 }
 
 const Providers = (props: ProvidersProps) => {

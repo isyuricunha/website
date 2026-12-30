@@ -53,6 +53,7 @@ vi.mock('next-intl/navigation', () => {
       return {
         Link: (props: any) => {
           const { href, children, ...rest } = props ?? {}
+          delete rest.prefetch
           return React.createElement('a', { href, ...rest }, children)
         },
         useRouter: () => ({

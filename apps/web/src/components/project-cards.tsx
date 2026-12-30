@@ -1,6 +1,6 @@
 'use client'
 
-import type { Project } from 'content-collections'
+import type { ProjectCardData } from '@/lib/content-card-data'
 
 import {
   BlurImage,
@@ -31,9 +31,9 @@ import { useTranslations } from '@isyuricunha/i18n/client'
 import Link from './link'
 import { EnhancedCard, EnhancedCardContent, EnhancedCardHeader } from './ui/enhanced-card'
 
-type ProjectCardProps = Project
+type ProjectCardProps = ProjectCardData
 type ProjectCardsProps = {
-  projects: Project[]
+  projects: ProjectCardData[]
 }
 
 const statusConfig = {

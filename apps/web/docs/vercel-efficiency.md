@@ -187,7 +187,7 @@ document requests, the existing next-intl proxy can identify missing first
 segments from a conservative build-time inventory of App Router route families
 and public assets. It rewrites only definitely absent paths to one of seven
 pre-rendered locale-specific /404 pages with HTTP status 404. The original URL
-is retained; locale redirects, real routes, protected assets, unknown slugs
+is retained; locale redirects, real routes, protected assets, ambiguous slugs
 inside valid route families, and React Server Component navigations continue
 through their existing routing. The reserved /404 endpoint also returns 404.
 
@@ -223,3 +223,117 @@ The tRPC rate-limit guard denies protected operations when Redis times out or fa
 The guestbook page no longer reads request cookies or server sessions during rendering. Its composer resolves the existing Better Auth client session and displays the original authenticated form or sign-in action. Mutation authorization remains server-side. The public message query stops pagination when a short page is returned; message cards share one session subscription.
 
 The mascot fetches a locale-specific prerendered route at `/api/mascot/latest-post/[locale]`. All supported locales are built from compiled posts; the legacy query-string route remains compatible. Both use the same selector. A known rate-limit rejection no longer makes an unnecessary telemetry limiter call. No authentication cache policy or security threshold was changed.
+
+## P0 cost audit (2026-12-30)
+
+The rolling 30-day team usage was 4.3 h Active CPU (Hobby allowance 4 h) and
+14.74 GB Fast Origin Transfer (allowance 10 GB). The website-web project
+accounted for 3.28 h and 14.03 GB, respectively, with 330,117 CDN requests
+and 211,796 function invocations. An earlier usage snapshot showed 1.65 M
+ISR Read Units against a 1 M allowance. ISR accounting uses 8 KB units, not
+request counts; cache compression, cache hits and deployment traffic matter.
+The site was paused. Historical per-route CPU and ISR breakdowns were not
+available on the current plan, and the current short window had no CPU
+route samples. Do not attribute these totals to individual routes.
+
+The November audit had identified the dynamic catch-all, OG rendering,
+Guestbook, tRPC and prefetched route segments as substantial CPU consumers;
+that ranking is historical, not a new production measurement. Existing
+scanner-deny firewall rules and the managed Bot Protection Challenge were
+verified and preserved; AI Crawlers and AI Assistants remained in Log.
+No firewall, billing, authentication, or production configuration changed.
+
+### Changes
+
+- Localized links opt out of automatic speculative prefetch by default.
+  A targeted caller may explicitly opt in if justified by navigation
+  measurements. First navigation can take longer on a cold cache;
+  browser navigations, locale handling and external links remain intact.
+- Blog/project card data and the article context are projected to the fields
+  their consumers actually use. Compiled MDX, raw body and other unused
+  data are no longer passed into these client components.
+- Build-time content slug inventories extend the existing static 404
+  shortcut for a definitely missing, simple literal slug in blog, projects
+  or snippet. Only eligible document requests qualify. Dynamic aliases,
+  encoded/ambiguous slugs, RSC requests and nested paths retain normal
+  routing. The inventory is disabled for a family with new static siblings,
+  ambiguous content directories or unreadable data. Known slugs must
+  continue to resolve; the conventional dynamic fallback is preserved.
+- No ISR freshness policy changed: the build manifest still contains 982
+  prerendered routes, with 14 timed routes (now/projects in seven locales,
+  revalidation every 3,600 seconds).
+
+### Local measurements
+
+Using the same repo and Next.js version, with synthetic environment
+variables and a headless Chromium browser serving prerendered build
+artifacts offline, the full blog RSC payload size decreased as follows.
+These are uncompressed artifact bytes, not traffic bills.
+
+| Locale | Baseline bytes | Candidate bytes | Reduction |
+| ------ | -------------: | --------------: | --------: |
+| de     |         842511 |          155749 |     81.5% |
+| en     |         707664 |          140938 |     80.1% |
+| es     |         798092 |          155936 |     80.5% |
+| fr     |         866242 |          160503 |     81.5% |
+| ja     |        1198535 |          174143 |     85.5% |
+| pt     |         768004 |          150075 |     80.5% |
+| zh-CN  |         895993 |          139428 |     84.4% |
+| Total  |        6077041 |         1076772 |     82.3% |
+
+The same viewport and scroll scenarios observed these unique speculative
+request path/segment keys:
+
+| Page      | Desktop before | Desktop after | Mobile before | Mobile after |
+| --------- | -------------: | ------------: | ------------: | -----------: |
+| /blog     |             32 |             0 |            15 |            0 |
+| /pt/blog  |             24 |             0 |            11 |            0 |
+| /projects |             45 |             0 |            12 |            0 |
+
+Browser QA at 1440 × 900 and 390 × 844: no page errors or horizontal
+overflow in these scenarios. Blog headings, link counts and page height
+were unchanged; visual comparison allowed normal mascot text and animation
+differences. The projects build also received different upstream GitHub
+data (the baseline fetched no public repositories, the candidate fetched
+100), so its content count/height is not directly comparable. No real
+database, session, Redis or Vercel cache was exercised in this offline
+browser test.
+
+### Real local HTTP verification
+
+The production-mode Next server was run on an isolated loopback socket
+using synthetic integration credentials. Matching its listen hostname and
+request hostname (localhost) was necessary for internal middleware rewrites.
+Eleven HTTP checks passed: English and Portuguese blog lists, valid
+localized blog/project/snippet documents, missing slugs and unknown route
+families, HEAD, and robots.txt. Missing document URLs returned status 404
+with localized noindex HTML and the static 404 rewrite showed a cache HIT.
+No real database or production integration was exercised.
+
+Using Chromium against this actual server, desktop English and mobile
+Portuguese search narrowed eight article cards to one, clicked the
+matching article, and confirmed its URL and title. Both viewports had zero
+page errors, zero horizontal overflow and zero speculative requests.
+External integrations were intercepted with unavailable responses.
+The final lint, production build and 639 Vitest tests passed (one existing
+skip).
+
+### Production verification gate
+
+Once the deployment is active, verify Preview with real environment
+configuration: valid localized pages and missing slugs (HTTP status,
+locale-specific noindex, headers and hydration), legacy routes, RSC
+navigation, blog search/filter/pagination, project links, authentication,
+and actual cache behavior. Compare usage over equivalent active traffic
+windows before deciding whether to adjust additional caching or ISR
+intervals. Monitor requests/invocations, active CPU, ISR Read Units and
+Fast Origin Transfer together; do not infer production quota savings from
+local uncompressed artifacts or speculative request counts.
+
+References:
+
+- https://nextjs.org/docs/app/guides/prefetching
+- https://nextjs.org/docs/app/api-reference/functions/next-response
+- https://vercel.com/docs/incremental-static-regeneration/limits-and-pricing
+- https://vercel.com/docs/observability
+- https://vercel.com/docs/bots

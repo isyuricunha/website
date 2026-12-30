@@ -1,6 +1,6 @@
 'use client'
 
-import type { Post } from 'content-collections'
+import type { PostCardData } from '@/lib/content-card-data'
 
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { BlurImage, Badge, Skeleton } from '@isyuricunha/ui'
@@ -12,10 +12,10 @@ import { api } from '@/trpc/react'
 import Link from './link'
 
 type PostCardsProps = {
-  posts: Post[]
+  posts: PostCardData[]
 }
 
-type PostCardProps = Post & {
+type PostCardProps = PostCardData & {
   stats?: { views: number; likes: number }
   statsStatus: 'pending' | 'error' | 'success'
 }

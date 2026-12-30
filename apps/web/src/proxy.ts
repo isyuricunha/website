@@ -6,8 +6,12 @@ import { env } from '@isyuricunha/env'
 import { i18n } from '@isyuricunha/i18n/config'
 
 import { getStaticNotFoundUrl } from '@/lib/static-not-found-routing'
+import type { LocalizedContentSlugs } from '@/lib/localized-content-slugs'
 
 const localizedRouteRoots: string[] | null = JSON.parse(process.env.LOCALIZED_ROUTE_ROOTS ?? 'null')
+const localizedContentSlugs: LocalizedContentSlugs = JSON.parse(
+  process.env.LOCALIZED_CONTENT_SLUGS ?? '{}'
+)
 
 export default function proxy(request: NextRequest) {
   const is_production = env.NODE_ENV === 'production'
@@ -45,7 +49,13 @@ export default function proxy(request: NextRequest) {
 
   let response = i18nMiddleware(request)
 
-  const notFoundUrl = getStaticNotFoundUrl(request, response, i18n.locales, localizedRouteRoots)
+  const notFoundUrl = getStaticNotFoundUrl(
+    request,
+    response,
+    i18n.locales,
+    localizedRouteRoots,
+    localizedContentSlugs
+  )
   if (notFoundUrl) {
     response = NextResponse.rewrite(notFoundUrl, { headers: response.headers, status: 404 })
   }

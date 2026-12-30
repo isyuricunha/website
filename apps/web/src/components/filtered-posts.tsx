@@ -1,6 +1,6 @@
 'use client'
 
-import type { Post } from 'content-collections'
+import type { PostCardData } from '@/lib/content-card-data'
 import type { ReactNode } from 'react'
 
 import { useTranslations } from '@isyuricunha/i18n/client'
@@ -29,7 +29,7 @@ import PostCards from './post-cards'
 import Link from './link'
 
 type FilteredPostsProps = {
-  posts: Post[]
+  posts: PostCardData[]
 }
 
 const compareStrings = (a: string, b: string) => {

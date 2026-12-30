@@ -8,6 +8,7 @@ import { allPosts } from 'content-collections'
 import FilteredPosts from '@/components/filtered-posts'
 import PageTitle from '@/components/page-title'
 import { SITE_NAME, SITE_URL } from '@/lib/constants'
+import { toPostCardData } from '@/lib/content-card-data'
 import { build_alternates } from '@/lib/seo'
 import { getLocalizedPath } from '@/utils/get-localized-path'
 
@@ -95,7 +96,7 @@ const Page = async (props: PageProps) => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <PageTitle title={title} description={description} />
-      <FilteredPosts posts={posts} />
+      <FilteredPosts posts={posts.map((post) => toPostCardData(post))} />
     </>
   )
 }

@@ -9,6 +9,7 @@ import GithubRepos from '@/components/github-repos'
 import PageTitle from '@/components/page-title'
 import ProjectCards from '@/components/project-cards'
 import { SITE_URL } from '@/lib/constants'
+import { toProjectCardData } from '@/lib/content-card-data'
 import { build_alternates } from '@/lib/seo'
 import { getPublicGithubRepos } from '@/lib/public-github-repos'
 import { getLocalizedPath } from '@/utils/get-localized-path'
@@ -99,7 +100,7 @@ const Page = async (props: PageProps) => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <PageTitle title={title} description={description} />
-      <ProjectCards projects={projects} />
+      <ProjectCards projects={projects.map((project) => toProjectCardData(project))} />
 
       <section className='mt-12'>
         <h2 className='mb-6 text-lg font-medium tracking-tighter sm:text-xl'>

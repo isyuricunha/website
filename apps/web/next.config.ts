@@ -2,6 +2,7 @@ import type { NextConfig } from 'next'
 import path from 'node:path'
 
 import { discoverLocalizedRouteRoots } from './src/lib/localized-route-roots'
+import { discoverLocalizedContentSlugs } from './src/lib/localized-content-slugs'
 
 import { env } from '@isyuricunha/env'
 
@@ -21,6 +22,12 @@ const config: NextConfig = {
   env: {
     LOCALIZED_ROUTE_ROOTS: JSON.stringify(
       discoverLocalizedRouteRoots(path.resolve('src/app'), path.resolve('public'))
+    ),
+    LOCALIZED_CONTENT_SLUGS: JSON.stringify(
+      discoverLocalizedContentSlugs(
+        path.resolve('src/content'),
+        path.resolve('src/app/[locale]/(main)')
+      )
     )
   },
 

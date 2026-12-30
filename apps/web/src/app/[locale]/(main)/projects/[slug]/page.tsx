@@ -115,7 +115,7 @@ const Page = async (props: PageProps) => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className='mx-auto max-w-3xl'>
-        <Header {...project} />
+        <Header name={name} description={description} homepage={project.homepage} github={github} />
         <div className='my-12'>
           <ProjectCoverImage slug={slug} name={name} priority />
         </div>

@@ -11,10 +11,12 @@ const route = (
   path: string,
   {
     internalPath = path,
-    init
+    init,
+    contentSlugs
   }: {
     internalPath?: string
     init?: ConstructorParameters<typeof NextRequest>[1]
+    contentSlugs?: Record<string, Record<string, string[]>>
   } = {}
 ) => {
   const request = new NextRequest(origin + path, init)
@@ -22,7 +24,8 @@ const route = (
     request,
     NextResponse.rewrite(new URL(internalPath, origin)),
     locales,
-    roots
+    roots,
+    contentSlugs
   )
 }
 
@@ -94,6 +97,19 @@ describe('localized static 404 routing', () => {
     expect(getStaticNotFoundUrl(request, NextResponse.next(), locales, null)?.pathname).toBe(
       '/pt/404'
     )
+  })
+
+  it('rewrites only proven missing canonical content slugs to the static error page', () => {
+    const contentSlugs = { pt: { blog: ['known-post'], projects: ['known-project'] } }
+    expect(route('/pt/blog/scanner-123', { contentSlugs })?.pathname).toBe('/pt/404')
+    expect(route('/pt/projects/no-such-project', { contentSlugs })?.pathname).toBe('/pt/404')
+    expect(route('/pt/blog/known-post', { contentSlugs })).toBeNull()
+    expect(route('/pt/projects/known-project', { contentSlugs })).toBeNull()
+    expect(route('/en/blog/unknown', { contentSlugs })).toBeNull()
+    expect(route('/pt/blog/nested/unknown', { contentSlugs })).toBeNull()
+    expect(route('/pt/blog/%6bnown-post', { contentSlugs })).toBeNull()
+    expect(route('/pt/blog/unknown?_rsc=xyz', { contentSlugs })).toBeNull()
+    expect(route('/pt/u/unknown', { contentSlugs })).toBeNull()
   })
 
   it('supports HEAD without redirecting', () => {

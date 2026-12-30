@@ -1,9 +1,12 @@
 import { Link as LocalizedLink } from '@isyuricunha/i18n/routing'
 
-type LinkProps = React.ComponentProps<'a'>
+type LinkProps = React.ComponentProps<'a'> & {
+  /** Opt in only where speculative navigation has a measured benefit. */
+  prefetch?: boolean | null
+}
 
 const Link = (props: LinkProps) => {
-  const { href, children, ...rest } = props
+  const { href, children, prefetch = false, ...rest } = props
 
   if (!href) {
     throw new Error('Link must have an href')
@@ -18,7 +21,7 @@ const Link = (props: LinkProps) => {
   }
 
   return (
-    <LocalizedLink href={href} {...rest}>
+    <LocalizedLink href={href} prefetch={prefetch} {...rest}>
       {children}
     </LocalizedLink>
   )

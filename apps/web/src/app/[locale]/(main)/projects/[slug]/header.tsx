@@ -20,7 +20,7 @@ const animation = {
   }
 }
 
-type HeaderProps = Project
+type HeaderProps = Pick<Project, 'name' | 'description' | 'homepage' | 'github'>
 
 const Header = (props: HeaderProps) => {
   const { name, description, homepage, github } = props
