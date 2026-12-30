@@ -14,6 +14,8 @@ const formatItem = ({
   return `- [${title}](${href})${description ? `: ${description}` : ''}`
 }
 
+export const dynamic = 'force-static'
+
 export const GET = () => {
   const docs = allDocs.map((doc) =>
     formatItem({

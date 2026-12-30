@@ -10,11 +10,10 @@
     "prebuild": "pnpm -C ../.. build:packages",
     "build:mdx": "content-collections build",
     "bundle-analyzer": "cross-env ANALYZE=true pnpm run build",
-    "clean": "rm -rf .next .turbo .content-collections",
+    "clean": "rm -rf .next .turbo .content-collections out",
     "dev": "next dev --turbo -p 3002",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint --fix .",
-    "start": "next start -p 3002",
     "type-check": "pnpm build:mdx && tsc --noEmit"
   },
   "dependencies": {
@@ -55,5 +54,5 @@
   "lint-staged": {
     "*.{cjs,mjs,js,jsx,cts,mts,ts,tsx}": "pnpm -w exec eslint --fix --max-warnings 999"
   },
-  "packageManager": "pnpm@12.3.4"
+  "packageManager": "pnpm@12.31.0"
 }

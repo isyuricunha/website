@@ -24,9 +24,11 @@ const getDoc = (params: Awaited<PageProps['params']>) => {
   return doc
 }
 
+export const dynamicParams = false
+
 export const generateStaticParams = (): Array<{ slug: string[] }> => {
   return allDocs.map((doc) => ({
-    slug: doc.slug.split('/')
+    slug: doc.slug ? doc.slug.split('/') : []
   }))
 }
 

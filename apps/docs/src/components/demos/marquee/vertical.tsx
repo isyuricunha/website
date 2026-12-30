@@ -6,37 +6,37 @@ const reviews = [
     name: 'Alice',
     username: '@alice',
     body: 'This product exceeded all my expectations. Highly recommended!',
-    img: 'https://yuricunha.com/api/avatar/alice'
+    img: '/images/demo-avatars/alice.svg'
   },
   {
     name: 'Bob',
     username: '@bob',
     body: 'A fantastic experience from start to finish. Will definitely use it again.',
-    img: 'https://yuricunha.com/api/avatar/bob'
+    img: '/images/demo-avatars/bob.svg'
   },
   {
     name: 'Charlie',
     username: '@charlie',
     body: "Absolutely phenomenal! The best I've ever used.",
-    img: 'https://yuricunha.com/api/avatar/charlie'
+    img: '/images/demo-avatars/charlie.svg'
   },
   {
     name: 'Mary',
     username: '@mary',
     body: "I'm thoroughly impressed. This is a game-changer.",
-    img: 'https://yuricunha.com/api/avatar/mary'
+    img: '/images/demo-avatars/mary.svg'
   },
   {
     name: 'Evan',
     username: '@evan',
     body: 'Remarkable quality and outstanding service. Five stars!',
-    img: 'https://yuricunha.com/api/avatar/evan'
+    img: '/images/demo-avatars/evan.svg'
   },
   {
     name: 'Fiona',
     username: '@fiona',
     body: "I can't believe how good this is. Absolutely worth every penny.",
-    img: 'https://yuricunha.com/api/avatar/fiona'
+    img: '/images/demo-avatars/fiona.svg'
   }
 ]
 

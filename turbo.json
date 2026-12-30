@@ -74,6 +74,7 @@
       "dependsOn": ["^build", "build:mdx"],
       "outputs": [
         ".next/**",
+        "out/**",
         "!.next/cache/**",
         "!.next/dev/**",
         "dist/**",
@@ -86,7 +87,13 @@
     },
     "build:apps": {
       "dependsOn": ["^build:apps"],
-      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", ".content-collections/**"]
+      "outputs": [
+        ".next/**",
+        "out/**",
+        "!.next/cache/**",
+        "!.next/dev/**",
+        ".content-collections/**"
+      ]
     },
     "build:mdx": {
       "dependsOn": ["^build"],

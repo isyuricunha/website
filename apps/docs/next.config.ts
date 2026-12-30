@@ -2,13 +2,13 @@ import type { NextConfig } from 'next'
 
 import { withContentCollections } from '@content-collections/next'
 import bundleAnalyzer from '@next/bundle-analyzer'
-import { NextConfigHeaders } from '@isyuricunha/shared'
 
 const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === 'true'
 })
 
 const config: NextConfig = {
+  output: 'export',
   experimental: {
     optimizePackageImports: ['shiki']
   },
@@ -17,34 +17,11 @@ const config: NextConfig = {
     ignoreBuildErrors: false
   },
 
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com'
-      },
-      {
-        protocol: 'https',
-        hostname: 'yuricunha.com'
-      }
-    ]
-  },
+  // Static exports have no Next.js image-optimization server.
+  images: { unoptimized: true },
 
-  transpilePackages: ['@isyuricunha/*'],
-
-  async headers() {
-    return NextConfigHeaders
-  },
-
-  async redirects() {
-    return [
-      {
-        source: '/ui/components',
-        destination: '/ui/components/accordion',
-        permanent: true
-      }
-    ]
-  }
+  // Hosting headers and redirects are declared in vercel.json for the static export.
+  transpilePackages: ['@isyuricunha/*']
 }
 
 export default withContentCollections(withBundleAnalyzer(config))

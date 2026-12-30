@@ -4,6 +4,8 @@ import { allDocs } from 'content-collections'
 
 import { SITE_URL } from '@/lib/constants'
 
+export const dynamic = 'force-static'
+
 const sitemap = (): MetadataRoute.Sitemap => {
   const buildTime = new Date()
 

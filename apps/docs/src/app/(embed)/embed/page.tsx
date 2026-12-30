@@ -1,35 +1,25 @@
-import * as React from 'react'
+import { readdirSync } from 'node:fs'
+import path from 'node:path'
+import { Suspense } from 'react'
 
-import { getErrorMessage } from '@isyuricunha/utils'
+import EmbedPreview from './embed-preview'
 
-type PageProps = {
-  params: Promise<Record<string, string | string[] | undefined>>
-  searchParams: Promise<Record<string, string | string[] | undefined>>
-}
+// These are public demo entry points, not arbitrary modules selected by a request.
+const demoRoot = path.join(process.cwd(), 'src/components/demos')
 
-const Page = async (props: PageProps) => {
-  const { component } = await props.searchParams
+const getDemoNames = () =>
+  readdirSync(demoRoot, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .flatMap((entry) =>
+      readdirSync(path.join(demoRoot, entry.name), { withFileTypes: true })
+        .filter((demo) => demo.isFile() && demo.name.endsWith('.tsx'))
+        .map((demo) => `${entry.name}/${demo.name.slice(0, -4)}`)
+    )
 
-  if (!component || typeof component !== 'string') {
-    return <div>Error: Invalid component name</div>
-  }
-
-  // Separate the dynamic import from JSX rendering — JSX inside try/catch
-  // cannot be caught by React's error boundaries and is flagged by the linter.
-  let Component: React.ComponentType | null = null
-  let importError: string | null = null
-
-  try {
-    Component = (await import(`@/components/demos/${component}`)).default
-  } catch (error) {
-    importError = getErrorMessage(error)
-  }
-
-  if (importError !== null || Component === null) {
-    return <div>Error: {importError}</div>
-  }
-
-  return <Component />
-}
+const Page = () => (
+  <Suspense fallback={<div role='status'>Loading preview…</div>}>
+    <EmbedPreview demoNames={getDemoNames()} />
+  </Suspense>
+)
 
 export default Page

@@ -258,6 +258,8 @@ pnpm check
 pnpm test:unit
 ```
 
+The docs build exports HTML, assets, sitemap, robots and llms.txt into `apps/docs/out/`. Use `pnpm dev:docs` for interactive development. For the built version, use a static host that supports clean URLs, not `next start`.
+
 For full verification:
 
 ```bash
@@ -290,7 +292,7 @@ If upgrades introduce runtime issues, prefer debugging in development mode (`pnp
 The project deploys on Vercel as two monorepo-aware projects with Node.js 24.x:
 
 - `website-web`: Root Directory `apps/web`, serving `yuricunha.com`
-- `website-docs`: Root Directory `apps/docs`, serving `docs.yuricunha.com`
+- `website-docs`: Root Directory `apps/docs`, serving `docs.yuricunha.com` from a static Next.js export in `out/` (no runtime functions).
 
 The repository is mirrored across three git sources. GitHub is the primary source, where GitHub Actions CI runs; GitLab is the deploy source connected to Vercel's Git integration:
 
