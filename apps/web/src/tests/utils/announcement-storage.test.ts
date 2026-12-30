@@ -1,9 +1,9 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
   addDismissedAnnouncementId,
   addShownAnnouncementToastId,
-  addViewedAnnouncementId,
+  claimAnnouncementView,
   getDismissedAnnouncementIds,
   getShownAnnouncementToastIds,
   getViewedAnnouncementIds,
@@ -51,16 +51,34 @@ describe('announcement-storage', () => {
     setViewedAnnouncementIds(['v1'])
     expect(getViewedAnnouncementIds()).toEqual(['v1'])
 
-    const next = addViewedAnnouncementId(getViewedAnnouncementIds(), 'v2')
-    expect(next).toEqual(['v1', 'v2'])
+    expect(claimAnnouncementView('v2')).toBe(true)
     expect(getViewedAnnouncementIds()).toEqual(['v1', 'v2'])
   })
 
   it('deduplicates viewed ids when appending', () => {
     setViewedAnnouncementIds(['v1'])
-    const next = addViewedAnnouncementId(getViewedAnnouncementIds(), 'v1')
-    expect(next).toEqual(['v1'])
+    expect(claimAnnouncementView('v1')).toBe(false)
     expect(getViewedAnnouncementIds()).toEqual(['v1'])
+  })
+
+  it('shares view claims across banner, toast and widget without overwriting prior IDs', () => {
+    expect(claimAnnouncementView('first')).toBe(true)
+    expect(claimAnnouncementView('second')).toBe(true)
+    expect(claimAnnouncementView('first')).toBe(false)
+    expect(claimAnnouncementView('second')).toBe(false)
+    expect(getViewedAnnouncementIds()).toEqual(['first', 'second'])
+  })
+
+  it('deduplicates in the current tab if writing local storage fails', () => {
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('storage unavailable')
+    })
+    try {
+      expect(claimAnnouncementView('blocked-storage')).toBe(true)
+      expect(claimAnnouncementView('blocked-storage')).toBe(false)
+    } finally {
+      write.mockRestore()
+    }
   })
 
   it('tolerates corrupted or invalid json by returning empty arrays', () => {

@@ -5,15 +5,17 @@ import { describe, expect, it, vi } from 'vitest'
 
 import NotificationsDropdown from '@/components/layout/notifications-dropdown'
 
-const { setIsSignInOpenMock } = vi.hoisted(() => {
+const { setIsSignInOpenMock, notificationQueryMock, sessionMock } = vi.hoisted(() => {
   return {
-    setIsSignInOpenMock: vi.fn()
+    setIsSignInOpenMock: vi.fn(),
+    notificationQueryMock: vi.fn(),
+    sessionMock: vi.fn()
   }
 })
 
 vi.mock('@/lib/auth-client', () => {
   return {
-    useSession: () => ({ data: null, isPending: false })
+    useSession: sessionMock
   }
 })
 
@@ -29,7 +31,7 @@ vi.mock('@/trpc/react', () => {
       useUtils: () => ({ communication: { getNotifications: { invalidate: vi.fn() } } }),
       communication: {
         getNotifications: {
-          useQuery: () => ({ data: undefined })
+          useQuery: notificationQueryMock
         },
         markNotificationRead: {
           useMutation: () => ({ mutate: vi.fn() })
@@ -44,6 +46,8 @@ vi.mock('@/trpc/react', () => {
 
 describe('<NotificationsDropdown />', () => {
   it('should not open sign-in dialog on bell click when logged out', async () => {
+    sessionMock.mockReturnValue({ data: null, isPending: false })
+    notificationQueryMock.mockReturnValue({ data: undefined })
     render(
       <NextIntlClientProvider locale='en' messages={messages}>
         <NotificationsDropdown />
@@ -58,5 +62,24 @@ describe('<NotificationsDropdown />', () => {
 
     expect(await screen.findByText('Sign in to view your notifications.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Sign in' })).toBeInTheDocument()
+  })
+
+  it('uses one authenticated query for the unread badge and dropdown', () => {
+    sessionMock.mockReturnValue({ data: { user: { id: 'user-1' } }, isPending: false })
+    notificationQueryMock.mockClear()
+    notificationQueryMock.mockReturnValue({ data: { notifications: [], total: 7, unreadCount: 3 } })
+
+    render(
+      <NextIntlClientProvider locale='en' messages={messages}>
+        <NotificationsDropdown />
+      </NextIntlClientProvider>
+    )
+
+    expect(screen.getByText('3')).toBeInTheDocument()
+    expect(notificationQueryMock).toHaveBeenCalledTimes(1)
+    expect(notificationQueryMock).toHaveBeenCalledWith(
+      { unreadOnly: false, limit: 10, offset: 0 },
+      expect.objectContaining({ enabled: true })
+    )
   })
 })

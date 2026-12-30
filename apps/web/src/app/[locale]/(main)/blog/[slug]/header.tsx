@@ -25,26 +25,31 @@ const Header = () => {
     .filter(Boolean)
 
   const incrementMutation = api.views.increment.useMutation({
-    onSettled: () => utils.views.get.invalidate()
+    onSuccess: (result, input) => {
+      if (result) utils.views.get.setData({ slug: input.slug }, result)
+    }
   })
 
-  const viewsCountQuery = api.views.get.useQuery({
-    slug
-  })
+  // Wait for the increment to return the current count. If a bot, duplicate
+  // view or failed mutation returns no count, fall back to the read query.
+  const viewsCountQuery = api.views.get.useQuery(
+    { slug },
+    {
+      enabled:
+        incrementMutation.variables?.slug === slug &&
+        (incrementMutation.isError || (incrementMutation.isSuccess && !incrementMutation.data))
+    }
+  )
 
-  const commentsCountQuery = api.comments.getTotalCommentsCount.useQuery({
-    slug
-  })
+  const commentsCountQuery = api.comments.getCounts.useQuery({ slug })
 
-  const incrementedRef = useRef(false)
+  const incrementedRef = useRef<string | null>(null)
 
   useEffect(() => {
-    if (incrementedRef.current) {
-      return
-    }
+    if (incrementedRef.current === slug) return
 
+    incrementedRef.current = slug
     incrementMutation.mutate({ slug })
-    incrementedRef.current = true
   }, [incrementMutation, slug])
 
   return (
@@ -84,11 +89,7 @@ const Header = () => {
             {commentsCountQuery.status === 'pending' ? <Skeleton className='h-4 w-14' /> : null}
             {commentsCountQuery.status === 'error' ? t('common.error') : null}
             {commentsCountQuery.status === 'success' ? (
-              <NumberFlow
-                willChange
-                plugins={[continuous]}
-                value={commentsCountQuery.data.comments}
-              />
+              <NumberFlow willChange plugins={[continuous]} value={commentsCountQuery.data.total} />
             ) : null}
           </div>
         </div>

@@ -1,7 +1,9 @@
 'use client'
 import * as React from 'react'
 import { Star, GitFork, ExternalLink } from 'lucide-react'
-import { Badge } from '@isyuricunha/ui'
+import { Badge, Skeleton } from '@isyuricunha/ui'
+import { useTranslations } from '@isyuricunha/i18n/client'
+import { usePublicGithubRepos } from '@/hooks/use-public-github-data'
 import Link from './link'
 
 type Repo = {
@@ -16,10 +18,24 @@ type Repo = {
 }
 
 type GithubReposProps = {
-  repos: Repo[]
+  initialRepos: Repo[]
 }
 
-const GithubRepos = ({ repos }: GithubReposProps) => {
+const GithubRepos = ({ initialRepos }: GithubReposProps) => {
+  const t = useTranslations()
+  const query = usePublicGithubRepos()
+  const repos =
+    query.data?.repos?.map((repo) => ({
+      ...repo,
+      stargazersCount: repo.stargazersCount ?? 0
+    })) ?? initialRepos
+
+  if (repos.length === 0) {
+    if (query.isPending) return <Skeleton className='h-24 w-full' aria-busy='true' />
+
+    return <p className='text-muted-foreground text-sm sm:text-base'>{t('projects.repos.empty')}</p>
+  }
+
   return (
     <div className='grid gap-3 md:grid-cols-3 lg:grid-cols-4'>
       {repos.map((repo) => (

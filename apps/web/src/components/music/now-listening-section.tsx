@@ -3,7 +3,7 @@
 import { useTranslations } from '@isyuricunha/i18n/client'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@isyuricunha/ui'
 import { Music, PlayIcon } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import { api } from '@/trpc/react'
 
@@ -20,8 +20,9 @@ const NowListeningSection = () => {
     isLoading,
     error
   } = api.lastfm.getCurrentlyPlaying.useQuery(undefined, {
-    refetchInterval: 60_000, // Refresh every 60 seconds
-    staleTime: 30_000 // Consider data stale after 30 seconds
+    refetchInterval: 60_000,
+    refetchIntervalInBackground: false,
+    staleTime: 60_000
   })
 
   const handleRefresh = async () => {
@@ -29,15 +30,6 @@ const NowListeningSection = () => {
     await refetch()
     setIsRefreshing(false)
   }
-
-  // Auto-refresh when component mounts
-  useEffect(() => {
-    const interval = setInterval(() => {
-      refetch()
-    }, 60_000)
-
-    return () => clearInterval(interval)
-  }, [refetch])
 
   if (isLoading) {
     return (

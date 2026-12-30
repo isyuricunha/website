@@ -219,7 +219,7 @@ describe('viewsRouter', () => {
       headers
     } as unknown as Parameters<typeof viewsRouter.createCaller>[0])
 
-    await expect(caller.increment({ slug: 'ok-post' })).resolves.toBeUndefined()
+    await expect(caller.increment({ slug: 'ok-post' })).resolves.toEqual({ views: 42 })
 
     expect(redisSetMock).toHaveBeenCalledWith('post:views:ok-post', 42, { ex: 60 })
     // The site-wide total is invalidated so the next getCount recomputes it.

@@ -1,10 +1,13 @@
 import { env } from '@isyuricunha/env'
 
 import { GITHUB_USERNAME } from '@/lib/constants'
+import { GITHUB_DATA_TTL_SECONDS, type PublicGithubRepo } from './public-github-data'
 
 // Public GitHub data is the same for every visitor. The Next.js Data Cache
 // prevents a server-side GitHub request for every page view / tRPC query.
-export const getPublicGithubRepos = async () => {
+export const fetchPublicGithubRepos = async (
+  mode: 'build' | 'refresh' = 'refresh'
+): Promise<PublicGithubRepo[] | null> => {
   try {
     const response = await fetch(
       `https://api.github.com/users/${encodeURIComponent(GITHUB_USERNAME)}/repos?per_page=100`,
@@ -14,7 +17,9 @@ export const getPublicGithubRepos = async () => {
           'X-GitHub-Api-Version': '2022-11-28',
           ...(env.GITHUB_TOKEN && { Authorization: `Bearer ${env.GITHUB_TOKEN}` })
         },
-        next: { revalidate: 3600 }
+        ...(mode === 'build'
+          ? { cache: 'force-cache' as const }
+          : { next: { revalidate: GITHUB_DATA_TTL_SECONDS } })
       }
     )
 
@@ -28,7 +33,7 @@ export const getPublicGithubRepos = async () => {
       html_url: string
       stargazers_count: number | null
       language: string | null
-      private: boolean
+      private: unknown
     }
 
     const data = (await response.json()) as GithubRepo[]
@@ -37,7 +42,7 @@ export const getPublicGithubRepos = async () => {
     }
 
     return data
-      .filter((repo) => !repo.private)
+      .filter((repo) => repo.private === false)
       .map((repo) => ({
         name: repo.name,
         description: repo.description,
@@ -47,6 +52,9 @@ export const getPublicGithubRepos = async () => {
       }))
   } catch {
     // An upstream outage should not break the pre-rendered public portfolio.
-    return []
+    return null
   }
 }
+
+export const getPublicGithubRepos = async (mode: 'build' | 'refresh' = 'refresh') =>
+  (await fetchPublicGithubRepos(mode)) ?? []

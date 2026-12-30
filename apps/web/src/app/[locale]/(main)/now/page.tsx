@@ -18,6 +18,8 @@ type PageProps = {
   }>
 }
 
+export const dynamic = 'error'
+
 export const generateStaticParams = (): Array<{ locale: string }> => {
   return i18n.locales.map((locale) => ({ locale }))
 }

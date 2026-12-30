@@ -740,14 +740,14 @@ export const communicationRouter = createTRPCRouter({
     .query(async ({ ctx, input }) => {
       try {
         const now = new Date()
-        const conditions = [
+        const activeConditions = [
           eq(notifications.userId, ctx.session.user.id),
           or(isNull(notifications.expiresAt), gte(notifications.expiresAt, now))
         ]
 
-        if (input.unreadOnly) {
-          conditions.push(eq(notifications.read, false))
-        }
+        const conditions = input.unreadOnly
+          ? [...activeConditions, eq(notifications.read, false)]
+          : activeConditions
 
         const userNotifications = await ctx.db.query.notifications.findMany({
           where: and(...conditions),
@@ -757,25 +757,28 @@ export const communicationRouter = createTRPCRouter({
         })
 
         const totalCount = await ctx.db.query.notifications.findMany({
-          where: and(...conditions),
+          where: and(...activeConditions),
           columns: { id: true, userId: true, read: true, expiresAt: true }
         })
 
         const applyFilters = <
           T extends { userId?: string | null; expiresAt?: Date | null; read?: boolean }
         >(
-          items: T[]
+          items: T[],
+          unreadOnly = input.unreadOnly
         ): T[] => {
           return items.filter((notification) => {
             const sameUser = notification.userId === ctx.session.user.id
             const notExpired = !notification.expiresAt || notification.expiresAt >= now
-            const matchesUnread = !input.unreadOnly || notification.read === false
+            const matchesUnread = !unreadOnly || notification.read === false
             return sameUser && notExpired && matchesUnread
           })
         }
 
         const visibleNotifications = applyFilters(userNotifications)
-        const visibleTotalCount = applyFilters(totalCount).length
+        const activeNotifications = applyFilters(totalCount, false)
+        const unreadCount = activeNotifications.filter((notification) => !notification.read).length
+        const visibleTotalCount = input.unreadOnly ? unreadCount : activeNotifications.length
 
         return {
           notifications: visibleNotifications.map((notification) => ({
@@ -784,6 +787,7 @@ export const communicationRouter = createTRPCRouter({
             severity: getNotificationSeverity(notification.type)
           })),
           total: visibleTotalCount,
+          unreadCount,
           hasMore: visibleTotalCount > input.offset + input.limit
         }
       } catch (error) {

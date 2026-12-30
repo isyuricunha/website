@@ -8,13 +8,13 @@ import { api } from '@/trpc/react'
 import Link from '../link'
 
 const NowPlaying = () => {
-  const { status, data } = api.lastfm.get.useQuery(undefined, {
+  const { status, data } = api.lastfm.getCurrentlyPlaying.useQuery(undefined, {
     staleTime: 1000 * 60
   })
   const t = useTranslations()
 
-  const isPlaying = status === 'success' && data.isPlaying && data.songUrl
-  const notListening = status === 'success' && (!data.isPlaying || !data.songUrl)
+  const isPlaying = status === 'success' && data?.isPlaying && data.songUrl
+  const notListening = status === 'success' && (!data?.isPlaying || !data.songUrl)
 
   return (
     <div className='flex items-center gap-4'>

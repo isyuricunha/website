@@ -240,6 +240,7 @@ describe('communicationRouter notifications', () => {
     expect(result.notifications.every((n) => n.userId === 'user-1')).toBe(true)
     expect(result.notifications.some((n) => n.id === 'n-expired')).toBe(false)
     expect(result.total).toBe(2)
+    expect(result.unreadCount).toBe(1)
     expect(result.hasMore).toBe(true)
   })
 
@@ -290,6 +291,7 @@ describe('communicationRouter notifications', () => {
     expect(result.notifications.some((n) => n.id === 'n-expired')).toBe(false)
     expect(result.notifications.some((n) => n.read)).toBe(false)
     expect(result.total).toBe(1)
+    expect(result.unreadCount).toBe(1)
     expect(result.hasMore).toBe(false)
   })
 

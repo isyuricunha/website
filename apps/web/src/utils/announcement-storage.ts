@@ -94,8 +94,25 @@ export const setViewedAnnouncementIds = (ids: string[]): void => {
   }
 }
 
-export const addViewedAnnouncementId = (current: string[], announcementId: string): string[] => {
-  const next = uniqueAppend(current, announcementId)
-  setViewedAnnouncementIds(next)
-  return next
+// All announcement surfaces share the same synchronous claim. Read storage at
+// the time of the claim rather than using a component's stale render snapshot.
+const fallbackViewedIds = new Set<string>()
+
+export const claimAnnouncementView = (announcementId: string): boolean => {
+  if (globalThis.window === undefined || fallbackViewedIds.has(announcementId)) return false
+
+  try {
+    const storage = safeGetStorage()
+    if (storage) {
+      const viewed = parseStringArray(storage.getItem(viewedAnnouncementsKey))
+      if (viewed.includes(announcementId)) return false
+      storage.setItem(viewedAnnouncementsKey, JSON.stringify([...viewed, announcementId]))
+      return true
+    }
+  } catch {
+    // Storage may be blocked or full. Still deduplicate within the current tab.
+  }
+
+  fallbackViewedIds.add(announcementId)
+  return true
 }

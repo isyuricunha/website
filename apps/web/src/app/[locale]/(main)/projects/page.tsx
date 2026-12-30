@@ -21,7 +21,7 @@ type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
-export const revalidate = 3600
+export const dynamic = 'error'
 
 export const generateStaticParams = (): Array<{ locale: string }> => {
   return i18n.locales.map((locale) => ({ locale }))
@@ -66,7 +66,7 @@ const Page = async (props: PageProps) => {
   const description = t('projects.description')
   const url = `${SITE_URL}${getLocalizedPath({ slug: '/projects', locale })}`
 
-  const repos = (await getPublicGithubRepos()).map((repo) => ({
+  const repos = (await getPublicGithubRepos('build')).map((repo) => ({
     ...repo,
     stargazersCount: repo.stargazersCount ?? 0
   }))
@@ -106,11 +106,7 @@ const Page = async (props: PageProps) => {
         <h2 className='mb-6 text-lg font-medium tracking-tighter sm:text-xl'>
           {t('projects.all-repos')}
         </h2>
-        {repos.length === 0 ? (
-          <p className='text-muted-foreground text-sm sm:text-base'>{t('projects.repos.empty')}</p>
-        ) : (
-          <GithubRepos repos={repos} />
-        )}
+        <GithubRepos initialRepos={repos} />
       </section>
     </>
   )

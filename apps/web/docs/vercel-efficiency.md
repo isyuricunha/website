@@ -337,3 +337,123 @@ References:
 - https://vercel.com/docs/incremental-static-regeneration/limits-and-pricing
 - https://vercel.com/docs/observability
 - https://vercel.com/docs/bots
+
+## P1: static delivery and duplicate backend work
+
+### Static route inventory
+
+The docs application now uses the Next.js static export in `out/`,
+explicitly deployed as static output by its Vercel project configuration.
+The component embed keeps its query-string URL, a validated build-time demo
+registry and client-side interaction. Documentation metadata, search
+content, redirects and security headers remain available. The build
+produced 72 prerendered routes (69 HTML files; 438 files, approximately
+20 MiB overall), including HTML for all 66 documentation sitemap entries.
+There is no runtime ISR, server-side rendering or image optimization in
+the docs application. All 18 isolated browser checks passed, including
+desktop/mobile navigation, embed and invalid component handling, accordion
+interaction, metadata and the legacy redirect (as implemented in the
+local static host harness). The actual Vercel redirect/header processing
+must still be checked in Preview.
+
+The web application separates the public GitHub metadata from localized
+HTML. After P0, the build manifest had 982 prerendered routes, 14 with
+a timed revalidation interval. The P1 manifest has 984 prerendered routes.
+All 14 now/projects HTML routes are static with no timed revalidation.
+Only the two shared JSON route handlers have a timed interval (3,600 s):
+
+| Route family             | Timed before | Timed after |
+| ------------------------ | -----------: | ----------: |
+| Now (seven locales)      |            7 |           0 |
+| Projects (seven locales) |            7 |           0 |
+| Public GitHub JSON       |            0 |           2 |
+| Total                    |           14 |           2 |
+
+The initial build snapshot remains visible, including on an upstream
+failure. One additional small same-origin JSON request per data family
+on the first client visit provides freshness, and observers share the
+same locale-independent query cache for one hour. The response exposes
+only explicitly public repositories and allowlisted Now project metadata;
+there is no caller-specified repository, session-dependent data or
+credential in the payload. A new deploy is needed for updated static
+HTML snapshots; the client can refresh the displayed public metadata
+without rebuilding a page. Failure since the last successful snapshot
+can leave the public metadata stale until GitHub recovers. The user
+experience may show a short loading state when no build snapshot exists.
+
+### Duplicate backend requests
+
+- Blog header and comment section share a single comment-count query
+  (rather than one total count and two separate root/reply counts).
+  The backend aggregates root comments and replies in one SELECT.
+  Existing procedures remain available for callers that use them.
+- A successful blog view increment returns the current value and populates
+  the exact client cache entry. A read is enabled only if the mutation
+  fails or returns no result. Existing bot checks, deduplication,
+  rate limiting and database/Redis behavior are preserved.
+- Notification preview and unread badge are supplied by one protected
+  procedure instead of separate unread-only and preview requests. Counts
+  retain user and expiration constraints; unread count is independent
+  of preview pagination. No public/session-shared caching was introduced.
+- Last.fm footer, listening card and social sharing use the same current
+  track query; one owner polls every 60 seconds only in the foreground.
+  Manual refresh is retained. The previous API remains compatible.
+- The announcement banner, toast and admin widget claim the view at
+  display time using current storage, instead of independent stale
+  snapshots. Already viewed interactions are skipped; an in-memory
+  tab-local fallback handles blocked storage. The claim is not a
+  cross-device or cross-tab idempotency guarantee. Dismissal and
+  rendering rules are unchanged.
+
+### Final validation
+
+Next.js production builds succeeded both with default QA flags and with
+comments/Last.fm enabled using synthetic credentials. All 105 Vitest
+files passed (651 tests passed, one existing skip); lint of changed
+TypeScript/TSX files, build-time types and diff checks passed. Targeted
+router tests check per-user notification counts, grouped count SELECT,
+public GitHub filtering and view increment results.
+
+The real local production-mode Next server returned HTTP 200 and
+`x-nextjs-cache: HIT` for /now, /pt/now, /projects, /pt/projects and the
+two JSON routes. HTML returned `s-maxage=31536000`; JSON returned
+`s-maxage=3600`. These are local Next.js responses, not observations of
+Vercel edge behavior. The unauthenticated build's JSON results included
+two of four Now records; the repos endpoint returned null. No claim is
+made that all real upstream data was populated without credentials.
+
+Eight Chromium scenarios on this actual server used isolated fixtures
+for GitHub metadata and tRPC responses (not an actual database session).
+English desktop and Portuguese mobile Now and Projects each made one
+JSON request, including four Now cards sharing the same response.
+The home banner and toast displayed together and made one announcement
+view mutation. The article header and comment area made one count call;
+a successful increment made zero read calls and the no-result fallback
+made one read. With the music feature enabled, the current-track
+procedure was called once initially, exactly once more after a
+simulated 61 seconds, and the legacy procedure was not called.
+No scenario showed a page error or horizontal overflow. Desktop/mobile
+documentation, website pages, announcement, article counters and music
+card were visually inspected. Authenticated notification preview
+deduplication is covered by component and router tests using mocks.
+
+### Production verification gate
+
+No push, deployment, real DB/Redis/Last.fm session or Vercel usage
+measurement was performed for P1. In a Vercel Preview with the
+configured environment, verify static docs HTTP headers, clean URLs and
+redirects, all public GitHub records and availability fallback, current
+track and comment counters, signed-in notifications and announcements.
+Compare sustained ISR Read Units, fast origin transfer, invocation and
+CPU usage against an equivalent active traffic window before claiming
+quota or cost reductions. The reduction from 14 timed HTML pages to
+two data endpoints is about 86% in **route count**, not necessarily
+a corresponding reduction in requests or Vercel billing.
+
+References:
+
+- https://nextjs.org/docs/app/guides/static-exports
+- https://nextjs.org/docs/app/api-reference/functions/fetch
+- https://vercel.com/docs/project-configuration
+- https://tanstack.com/query/latest/docs/framework/react/guides/disabling-queries
+- https://orm.drizzle.team/docs/guides/count-rows

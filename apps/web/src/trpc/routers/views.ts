@@ -132,5 +132,7 @@ export const viewsRouter = createTRPCRouter({
     // The global counter caches SUM(posts.views); dropping it makes the next
     // getCount recompute from the database instead of serving a stale total.
     await redis.del(redisKeys.postViewCount)
+
+    return typeof nextViews === 'number' ? { views: nextViews } : undefined
   })
 })

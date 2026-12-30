@@ -19,36 +19,35 @@ const CommentHeader = () => {
   const { slug, sort, setSort } = useCommentsContext()
   const t = useTranslations()
 
-  const commentsCountQuery = api.comments.getCommentsCount.useQuery({ slug })
-  const repliesCountQuery = api.comments.getRepliesCount.useQuery({ slug })
+  const countsQuery = api.comments.getCounts.useQuery({ slug })
 
   return (
     <div className='flex items-center justify-between px-1'>
       <NumberFlowGroup>
         <div>
-          {commentsCountQuery.status === 'pending'
+          {countsQuery.status === 'pending'
             ? `-- ${t('blog.comments.comments', { count: 0 })}`
             : null}
-          {commentsCountQuery.status === 'error' ? t('common.error') : null}
-          {commentsCountQuery.status === 'success' ? (
+          {countsQuery.status === 'error' ? t('common.error') : null}
+          {countsQuery.status === 'success' ? (
             <NumberFlow
               willChange
               plugins={[continuous]}
-              value={commentsCountQuery.data.comments}
-              suffix={` ${t('blog.comments.comments', { count: commentsCountQuery.data.comments })}`}
+              value={countsQuery.data.comments}
+              suffix={` ${t('blog.comments.comments', { count: countsQuery.data.comments })}`}
             />
           ) : null}
           {' · '}
-          {repliesCountQuery.status === 'pending'
+          {countsQuery.status === 'pending'
             ? `-- ${t('blog.comments.replies', { count: 0 })}`
             : null}
-          {repliesCountQuery.status === 'error' ? t('common.error') : null}
-          {repliesCountQuery.status === 'success' ? (
+          {countsQuery.status === 'error' ? t('common.error') : null}
+          {countsQuery.status === 'success' ? (
             <NumberFlow
               willChange
               plugins={[continuous]}
-              value={repliesCountQuery.data.replies}
-              suffix={` ${t('blog.comments.replies', { count: repliesCountQuery.data.replies })}`}
+              value={countsQuery.data.replies}
+              suffix={` ${t('blog.comments.replies', { count: countsQuery.data.replies })}`}
             />
           ) : null}
         </div>

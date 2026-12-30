@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { X, Bell } from 'lucide-react'
 import {
   Card,
@@ -18,9 +18,8 @@ import { getAnnouncementUi } from '@/lib/announcement-ui'
 import { hasHighPriorityBadge } from '@/lib/announcement-priority'
 import {
   addDismissedAnnouncementId,
-  addViewedAnnouncementId,
-  getDismissedAnnouncementIds,
-  getViewedAnnouncementIds
+  claimAnnouncementView,
+  getDismissedAnnouncementIds
 } from '@/utils/announcement-storage'
 
 interface AnnouncementWidgetProps {
@@ -34,7 +33,6 @@ export default function AnnouncementWidget({ className, maxItems = 5 }: Announce
   const date_locale = locale === 'pt' ? 'pt-BR' : 'en-US'
 
   const [dismissedItems, setDismissedItems] = useState(getDismissedAnnouncementIds)
-  const viewedAnnouncementsRef = useRef(getViewedAnnouncementIds())
 
   // Get active announcements
   const { data: announcementsData, isLoading } = api.announcements.getAnnouncements.useQuery({
@@ -67,21 +65,11 @@ export default function AnnouncementWidget({ className, maxItems = 5 }: Announce
   useEffect(() => {
     if (activeAnnouncements.length === 0) return
 
-    const toMark = activeAnnouncements.filter(
-      (announcement) => !viewedAnnouncementsRef.current.includes(announcement.id)
-    )
-
-    if (toMark.length === 0) return
-
-    for (const announcement of toMark) {
-      markViewedMutation.mutate({ announcementId: announcement.id })
+    for (const announcement of activeAnnouncements) {
+      if (!announcement.userInteraction?.viewed && claimAnnouncementView(announcement.id)) {
+        markViewedMutation.mutate({ announcementId: announcement.id })
+      }
     }
-
-    const nextViewed = toMark.reduce<string[]>(
-      (acc, announcement) => addViewedAnnouncementId(acc, announcement.id),
-      viewedAnnouncementsRef.current
-    )
-    viewedAnnouncementsRef.current = nextViewed
   }, [activeAnnouncements, markViewedMutation])
 
   if (isLoading) {

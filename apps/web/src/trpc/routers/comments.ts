@@ -15,7 +15,8 @@ import {
   isNull,
   lt,
   ne,
-  rates
+  rates,
+  sql
 } from '@isyuricunha/db'
 import { Comment, Reply } from '@isyuricunha/emails'
 import { env } from '@isyuricunha/env'
@@ -231,6 +232,25 @@ export const commentsRouter = createTRPCRouter({
         nextCursor: result.at(-1)?.createdAt ?? null
       }
     }),
+  getCounts: publicProcedure.input(slugSchema).query(async ({ ctx, input }) => {
+    const ip = getIp(ctx.headers)
+    await enforceRateLimit(ratelimit, getKey(`getCounts:${ip}`))
+
+    const [counts] = await ctx.db
+      .select({
+        comments: sql<number>`count(*) filter (where ${comments.parentId} is null)`.mapWith(Number),
+        replies: sql<number>`count(*) filter (where ${comments.parentId} is not null)`.mapWith(
+          Number
+        )
+      })
+      .from(comments)
+      .where(eq(comments.postId, input.slug))
+
+    const rootComments = counts?.comments ?? 0
+    const replies = counts?.replies ?? 0
+
+    return { comments: rootComments, replies, total: rootComments + replies }
+  }),
   getTotalCommentsCount: publicProcedure.input(slugSchema).query(async ({ ctx, input }) => {
     const ip = getIp(ctx.headers)
 

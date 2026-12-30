@@ -39,17 +39,12 @@ export default function NotificationsDropdown() {
 
   const enabled = Boolean(session)
 
-  const { data: unreadMeta } = api.communication.getNotifications.useQuery(
-    { unreadOnly: true, limit: 1, offset: 0 },
-    { enabled, staleTime: 20_000, refetchOnWindowFocus: false }
-  )
-
-  const unreadCount = unreadMeta?.total ?? 0
-
   const { data } = api.communication.getNotifications.useQuery(
     { unreadOnly: false, limit: 10, offset: 0 },
     { enabled, staleTime: 20_000, refetchOnWindowFocus: false }
   )
+
+  const unreadCount = data?.unreadCount ?? 0
 
   const markReadMutation = api.communication.markNotificationRead.useMutation({
     onSuccess: async () => {

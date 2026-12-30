@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { getPublicGithubRepos } from '@/lib/public-github-repos'
+import { fetchPublicGithubRepos, getPublicGithubRepos } from '@/lib/public-github-repos'
 
 vi.mock('@isyuricunha/env', () => ({
   env: { GITHUB_TOKEN: 'test-token' }
@@ -41,6 +41,21 @@ describe('public GitHub repository cache', () => {
       expect.stringContaining('/users/isyuricunha/repos?per_page=100'),
       expect.objectContaining({ next: { revalidate: 3600 } })
     )
+  })
+
+  it('uses an indefinite build snapshot rather than making the document ISR', async () => {
+    const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json([]))
+    await expect(getPublicGithubRepos('build')).resolves.toEqual([])
+    expect(request).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({ cache: 'force-cache' })
+    )
+    expect(request.mock.calls[0]?.[1]?.next).toBeUndefined()
+  })
+
+  it('distinguishes successful empty responses from an upstream failure', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 503 }))
+    await expect(fetchPublicGithubRepos()).resolves.toBeNull()
   })
 
   it('does not make public page rendering fail when GitHub is unavailable', async () => {

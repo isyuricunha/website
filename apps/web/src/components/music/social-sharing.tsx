@@ -15,7 +15,9 @@ const SocialSharing = () => {
   const t = useTranslations()
   const [copiedTrack, setCopiedTrack] = useState<string | null>(null)
 
-  const { data: currentTrack } = api.lastfm.getCurrentlyPlaying.useQuery()
+  const { data: currentTrack } = api.lastfm.getCurrentlyPlaying.useQuery(undefined, {
+    staleTime: 60_000
+  })
   const { data: topTracks } = api.lastfm.getTopTracks.useQuery()
 
   const shareTrack = async (track: any, platform: 'twitter' | 'facebook' | 'copy') => {
