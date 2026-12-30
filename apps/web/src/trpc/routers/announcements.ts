@@ -317,12 +317,8 @@ ${input.content}
         return {
           announcements: filteredAnnouncements.map((announcement) => ({
             ...announcement,
-            title: adminView
-              ? announcement.title
-              : getLocalizedField(announcement as unknown as Record<string, unknown>, 'title'),
-            content: adminView
-              ? announcement.content
-              : getLocalizedField(announcement as unknown as Record<string, unknown>, 'content'),
+            title: adminView ? announcement.title : getLocalizedField(announcement, 'title'),
+            content: adminView ? announcement.content : getLocalizedField(announcement, 'content'),
             targetAudience: announcement.targetAudience
               ? (() => {
                   const parsed = parseTargetAudience(announcement.targetAudience)
